@@ -1061,9 +1061,9 @@ ol.legend.one li b { display: inline-grid; place-items: center; width: 22px; hei
 .vs-text h4 { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .vs-text p { font-size: 14.5px; line-height: 1.7; color: var(--text-dim); }
 .vs-side .blk + .blk { margin-top: 20px; }
-.vs-text .blk.catch { background: var(--novel-bg); border-left: 3px solid var(--novel); border-radius: 0 10px 10px 0; padding: 16px 20px 18px; }
-.vs-text .blk.catch h4 { color: var(--novel); }
-.vs-text .blk.catch p { color: #5a3a2c; }
+.vs-text .blk.catch { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px 20px; }
+.vs-text .blk.catch h4 { color: var(--text-faint); }
+.vs-text .blk.catch p { color: var(--text-dim); }
 .vs-text .blk.known p { font-size: 13.5px; color: var(--text-faint); }
 .vs-text .blk.known h4 { color: var(--text-faint); }
 .vs-foot { color: var(--text-dim); font-size: 13px; margin-top: 22px; }
