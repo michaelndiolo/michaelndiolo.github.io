@@ -269,7 +269,7 @@
   var PASSIVE_THRESHOLD = 10/30;           // heuristic: design load (10 t/day) is "~30x" the largest passive-bed load (row69)
   var S1_ANNUITY_MULT = 3027519.81651898 / 310657.824045301; // 20 yr @ 8.1%
   var LIME_CAPITAL_PER_TDAY = 7496280.08379302 / 10; // row73, central of 4 bottom-up/reference-plant methods, scaled linearly per the register's own method
-  var RETROFIT_CAPITAL_PER_TDAY = { p10: 2040263.45/10, p50: 3236136.67/10, p90: 5240067.32/10 }; // rows 150-152, modeled bottom-up
+  var RETROFIT_CAPITAL_PER_TDAY = { p10: 2107754/10, p50: 2953766/10, p90: 4144180/10 }; // rows 208-210, modeled bottom-up v2 (installation factor + impeller sourced; slag feed still a placeholder)
   var DESIGN_HAUL_KM = 50; // the haul distance the design-case reagent cost above assumes
 
   var $ = function(id){ return document.getElementById(id); };
