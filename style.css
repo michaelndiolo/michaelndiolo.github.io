@@ -572,9 +572,18 @@ footer { padding: 26px 48px; display: flex; justify-content: space-between; font
 .sidebar nav a::before { content:none !important; }
 .nav-dot { position:absolute; left:-14px; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:var(--accent); pointer-events:none; will-change:transform; transition: transform .45s cubic-bezier(.4,0,.2,1); }
 .subnav .nav-dot { left:-11px; }
-.subnav a.tool { font-size:11.5px; font-weight:500; color:var(--text-faint); margin:-6px 0 2px 14px; }
-.subnav a.tool:hover { color:var(--text-dim); }
-.subnav a.tool.active { color:var(--accent); }
+/* Deploy check, nested one level deeper as a tool under Mine drainage */
+.subnav-item { display:flex; flex-direction:column; }
+.subnav-item .subnav-wrap { display:grid; grid-template-rows:0fr; opacity:0; margin-top:0; transition: grid-template-rows .32s cubic-bezier(.4,0,.2,1), opacity .22s ease, margin-top .32s cubic-bezier(.4,0,.2,1); }
+.subnav-item .subnav-wrap.open { grid-template-rows:1fr; opacity:1; margin-top:8px; }
+.subnav2 { overflow:hidden; min-height:0; margin-left:11px; padding-left:12px; border-left:1px dashed var(--border); display:flex; flex-direction:column; gap:4px; }
+.subnav-wrap:not(.open) .subnav2 { visibility:hidden; transition: visibility 0s .32s; }
+.subnav2-tag { font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--text-faint); opacity:.7; margin-bottom:1px; }
+.subnav2 a.tool { font-size:11.5px; font-weight:500; color:var(--text-faint); }
+.subnav2 a.tool:hover { color:var(--text-dim); }
+.subnav2 a.tool.active { color:var(--accent); font-weight:600; }
+.sidebar nav .subnav .subnav2 .nav-dot { left:-15px; }
+@media (prefers-reduced-motion: reduce) { .subnav-wrap, .subnav-wrap.open { transition:none; } }
 .main { animation: pageIn .38s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes pageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 .main.page-out { opacity:0; transform:translateY(-6px); transition: opacity .19s ease, transform .19s ease; }
