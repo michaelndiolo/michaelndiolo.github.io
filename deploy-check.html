@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deploy check - Michael Ndiolo</title>
+<meta name="description" content="Project 02 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deploy check - Michael Ndiolo">
+<meta property="og:description" content="Project 02 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
+<meta property="og:image" content="assets/olivair-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Deploy check - Michael Ndiolo">
+<meta name="twitter:description" content="Project 02 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
+<meta name="twitter:image" content="assets/olivair-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261126e">
+<script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+
+<aside class="sidebar">
+  <div class="name"><a href="index.html">Michael Ndiolo</a></div>
+  <nav id="sidenav">
+<a class="" href="index.html">Home</a>
+<a class="" href="about.html">About</a>
+<a class="parent" href="olivair.html">OlivAir</a>
+<div class="subnav"><a class="" href="fines-lung.html">Fines lung</a><a class="" href="mine-drainage.html">Mine drainage</a><a class="active" href="deploy-check.html">Deploy check<i class="nav-dot" aria-hidden="true"></i></a><a class="" href="gas-rule.html">Gas rule</a></div>
+<a class="" href="engineering.html">Engineering</a>
+<a class="" href="contact.html">Contact</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="status-pill"><span class="dot"></span>Open to research collaboration</div>
+    <a class="sidebar-link" href="olivair.html">View OlivAir &rarr;</a>
+    <a class="sidebar-link" href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Download resume &rarr;</a>
+    <div class="sidebar-cta">Have a project in mind?<strong>Let's talk</strong></div>
+    <a class="social" href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  </div>
+</aside>
+<!--rx--><script>
+(function(){
+  var doc=document,w=doc.querySelector('.subnav-wrap'),nav=doc.getElementById('sidenav');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
+  var dot=nav&&nav.querySelector('.nav-dot');
+  function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+  function saveDot(){ if(dot){var c=center(dot); set('rxDot',c.x.toFixed(1)+','+c.y.toFixed(1)); set('rxOpen',w&&w.classList.contains('open')?'1':'0');} }
+  if(w&&nav&&!reduce){
+    var target=w.classList.contains('open'),prev=get('rxOpen');
+    if(prev!==null&&(prev==='1')!==target){
+      w.style.transition='none'; w.classList.toggle('open',prev==='1'); void w.offsetHeight; w.style.transition='';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.toggle('open',target);});});
+    }
+  }
+  if(dot&&!reduce){
+    var pd=get('rxDot');
+    if(pd){
+      var a=pd.split(','),c=center(dot),dx=parseFloat(a[0])-c.x,dy=parseFloat(a[1])-c.y;
+      if(isFinite(dx)&&isFinite(dy)&&(Math.abs(dx)>.5||Math.abs(dy)>.5)){
+        dot.style.transition='none'; dot.style.transform='translate('+dx+'px,'+dy+'px)'; void dot.offsetHeight; dot.style.transition='';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){dot.style.transform='';});});
+      }
+    }
+  }
+  window.addEventListener('pagehide',saveDot);
+  doc.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(a.target&&a.target!=='_self') return; if(a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||!/\.html?$|\/$/.test(u.pathname)) return;
+    if(u.pathname===location.pathname&&u.search===location.search) return;
+    saveDot(); if(reduce) return;
+    var m=doc.querySelector('.main'); if(!m) return;
+    e.preventDefault(); m.classList.add('page-out');
+    setTimeout(function(){location.href=a.href;},190);
+  });
+  window.addEventListener('pageshow',function(e){ if(e.persisted){var m=doc.querySelector('.main'); if(m) m.classList.remove('page-out');} });
+})();
+</script><!--/rx-->
+<div class="main">
+  <div class="top-row">
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class=" sub" href="mine-drainage.html">Mine drainage</a><a class="active sub" href="deploy-check.html">Deploy check</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <span>Chemical Engineering &middot; Hamilton College</span>
+    <span class="status"><span class="dot"></span>Available for research work</span>
+  </div>
+
+<header class="hero small reveal">
+  <div class="eyebrow">Project 02 &middot; at the mine</div>
+  <h1>Does this reactor make sense at your site?</h1>
+  <p class="lead">A screening calculator built from the same deploy rule and cost model as the rest of this project. Not a quote. A quick way to see whether the idea is worth a closer look.</p>
+  <div class="hero-cta"><a class="link-btn magnet" href="mine-drainage.html">&larr; Mine drainage</a><a class="link-btn magnet" href="engineering.html">See what's checked on paper &rarr;</a></div>
+</header>
+
+<section id="dc-tool">
+  <div class="wrap">
+    <style>
+      .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+      @media (max-width:760px){.dc-grid{grid-template-columns:1fr}}
+      .dc-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+      .dc-field.span2{grid-column:1/-1}
+      .dc-field label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim)}
+      .dc-field label .h{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-faint);margin-top:2px}
+      .dc-field input[type=number], .dc-field select{font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);outline:none;width:100%;font-variant-numeric:tabular-nums}
+      .dc-field input:focus, .dc-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+      .dc-sub{font-size:13px;color:var(--text-dim);margin-top:2px}
+      .dc-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
+      .dc-toggle:first-child{border-top:none}
+      .dc-toggle>div{flex:1;min-width:0}
+      .dc-toggle b{font-size:14.5px;font-weight:700;display:block}
+      .dc-toggle span.dsc{font-size:13px;color:var(--text-dim)}
+      .switch{position:relative;width:42px;height:24px;flex:none}
+      .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+      .switch .track{position:absolute;inset:0;background:var(--border);border-radius:99px;transition:.15s}
+      .switch .thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+      .switch input:checked + .track{background:var(--accent)}
+      .switch input:checked + .track .thumb{transform:translateX(18px)}
+      .dc-radios{display:flex;flex-direction:column;gap:8px}
+      .dc-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+      .dc-opt input{margin-top:3px;flex:none}
+      .dc-opt>span{flex:1;min-width:0}
+      .dc-opt b{font-size:14px;display:block}
+      .dc-opt span.dsc{font-size:12.5px;color:var(--text-dim)}
+      .dc-verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+      .dc-pill{font-weight:800;font-size:15px;padding:9px 18px;border-radius:99px;border:1px solid;white-space:nowrap}
+      .dc-pill.good{background:var(--accent-bg);color:var(--accent-dark);border-color:var(--hi)}
+      .dc-pill.bad{background:var(--novel-bg);color:var(--novel);border-color:#e7c2b0}
+      .dc-lede{font-size:14.5px;color:var(--text-dim);min-width:0}
+      .dc-checks{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+      .dc-check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;padding:11px 14px;border-radius:10px;border:1px solid var(--border)}
+      .dc-check>span{flex:1;min-width:0}
+      .dc-check .m{flex:none;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px}
+      .dc-check.pass{background:var(--accent-bg)}
+      .dc-check.pass .m{background:var(--accent-dark);color:#fff}
+      .dc-check.fail{background:var(--novel-bg)}
+      .dc-check.fail .m{background:var(--novel);color:#fff}
+      .dc-check b{display:block;font-weight:700}
+      .dc-check span.dsc{color:var(--text-dim)}
+      .dc-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+      @media (max-width:620px){.dc-stats{grid-template-columns:1fr}}
+      .dc-stat{border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+      .dc-stat .k{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;font-weight:700}
+      .dc-stat .v{font-weight:800;font-size:22px;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+      .dc-stat .u{font-size:13px;color:var(--text-dim);font-weight:500;margin-left:3px}
+      .dc-stat .n{font-size:12.5px;color:var(--text-dim);margin-top:5px}
+      .dc-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px 34px 34px;margin-bottom:22px}
+      .dc-card h3{font-size:17px;font-weight:800;margin-bottom:4px}
+      .dc-card p.dc-sub-head{font-size:14px;color:var(--text-dim);margin-bottom:20px}
+      @media (max-width:860px){.dc-card{padding:22px 20px 26px}}
+    </style>
+
+    <div class="dc-card reveal">
+      <h3>Your site</h3>
+      <p class="dc-sub-head">Fill in what you know. Defaults match this project's own design case (10,000 m&sup3;/day at 1,000 mg/L).</p>
+      <div class="dc-grid">
+        <div class="dc-field">
+          <label>Flow rate <span class="h">m&sup3;/day</span></label>
+          <input type="number" id="dc-flow" value="10000" min="0" step="any">
+        </div>
+        <div class="dc-field">
+          <label>Acidity <span class="h">mg/L CaCO&#8323;-eq</span></label>
+          <input type="number" id="dc-acidity" value="1000" min="0" step="any">
+        </div>
+        <div class="dc-field span2"><div class="dc-sub">Acid load: <b id="dc-acidload" style="color:var(--text)"></b></div></div>
+
+        <div class="dc-field">
+          <label>Haul distance to a steel mill <span class="h">km, one way</span></label>
+          <input type="number" id="dc-haul" value="50" min="0" step="any">
+        </div>
+        <div class="dc-field">
+          <label>Existing lime or caustic plant on site?</label>
+          <select id="dc-existing">
+            <option value="yes">Yes, retrofit</option>
+            <option value="no">No, new build</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:6px">
+        <div class="dc-toggle">
+          <div><b>Someone must pay, or will soon be ordered, to treat this discharge</b><span class="dsc">A permit, a bond-forfeiture fund, or an AML program, not a voluntary cleanup</span></div>
+          <label class="switch"><input type="checkbox" id="dc-musttreat" checked><span class="track"><span class="thumb"></span></span></label>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <label style="display:block;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim)">Outlet for the reactor's spent slag</label>
+        <div class="dc-radios">
+          <label class="dc-opt"><input type="radio" name="dc-outlet" value="reuse" checked><span><b>An affordable local outlet</b><span class="dsc">Reused on site or nearby. Proven as a practice for slag before it goes through the reactor, not yet for slag that already has.</span></span></label>
+          <label class="dc-opt"><input type="radio" name="dc-outlet" value="mill"><span><b>Returned to the mill</b><span class="dsc">Rides back on the same truck that brought the fresh slag</span></span></label>
+          <label class="dc-opt"><input type="radio" name="dc-outlet" value="landfill"><span><b>Landfilled at a local rate</b><span class="dsc">Spent slag has tested as ordinary, non-hazardous solid waste</span></span></label>
+        </div>
+        <div class="dc-field" id="dc-landfillfield" style="margin-top:12px;max-width:220px;display:none">
+          <label>Local landfill rate <span class="h">$/t</span></label>
+          <input type="number" id="dc-landfillprice" value="40" min="0" step="any">
+        </div>
+      </div>
+
+      <div class="dc-field span2" style="margin-top:18px;max-width:260px">
+        <label>Retrofit quote, if you have one <span class="h">$, optional</span></label>
+        <input type="number" id="dc-quote" placeholder="e.g. 1000000" min="0" step="any">
+      </div>
+    </div>
+
+    <div class="dc-card reveal">
+      <h3>Result</h3>
+      <div class="dc-verdict" id="dc-verdict"></div>
+      <div class="dc-checks" id="dc-checks"></div>
+      <div class="dc-stats" id="dc-stats"></div>
+    </div>
+
+    <p class="dim small reveal">Working estimate for screening only, not a quote. Pulled from the same cost model as <a href="mine-drainage.html" class="ul">the mine drainage reactor page</a> and <a href="engineering.html" class="ul">the engineering status board</a>.</p>
+  </div>
+</section>
+
+<section id="more" class="alt-bg">
+  <div class="wrap">
+    <div class="callout reveal">
+      <div>
+        <h4>Next: the gas rule.</h4>
+        <p>The third project works at the tailings stack and asks a different question, about the energy it takes.</p>
+      </div>
+      <a class="link-btn magnet" href="gas-rule.html">Open the gas rule &rarr;</a>
+    </div>
+  </div>
+</section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-title">Let's build together</span><span class="sec-line"></span></div>
+      <div class="contact-inner reveal">
+        <div>
+          <h2>Let's talk.</h2>
+          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, slag, mine water, or anything OlivAir related.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
+          <a href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton County, NY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Ndiolo &copy; 2026</span>
+    <span>TRL 2 &middot; still reacting</span>
+  </footer>
+</div>
+
+<script src="gate.js?v=20261126e"></script>
+<script src="script.js?v=20261126e"></script>
+<script>
+(function(){
+  // Deploy-rule constants, straight from the OlivAir Parameter Register's "Reactor market" sheet.
+  var LIME_DAY = 1617.77777777778;        // $/day, lime reagent at design flow (row4)
+  var HANDLING = 5;                        // $/t slag (row5)
+  var HAUL_RATE = 0.150403977625855;       // $/t/km (row8)
+  var NP = 0.6;                            // BOF neutralizing power, middle case (row10)
+  var REUSE_COST_PER_T = 6.50403977625855; // $/t spent slag, on-site reuse (row91)
+  var HAUL_LIMIT_KM = 185.813002754821;    // row109
+  var LANDFILL_LIMIT = 29.1000749838207;   // row110
+  var PASSIVE_THRESHOLD = 10/30;           // heuristic: design load (10 t/day) is "~30x" the largest passive-bed load (row69)
+  var S1_ANNUITY_MULT = 3027519.81651898 / 310657.824045301; // 20 yr @ 8.1%
+  var LIME_CAPITAL_PER_TDAY = 7496280.08379302 / 10; // row73, central of 4 bottom-up/reference-plant methods, scaled linearly per the register's own method
+  var RETROFIT_CAPITAL_PER_TDAY = { p10: 2040263.45/10, p50: 3236136.67/10, p90: 5240067.32/10 }; // rows 150-152, modeled bottom-up
+  var DESIGN_HAUL_KM = 50; // the haul distance the design-case reagent cost above assumes
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt$ = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  var fmt1 = function(n){ return (Math.round(n*10)/10).toLocaleString('en-US'); };
+
+  function slagCostPerDay(acidLoad, share, haulKm){
+    var slagNeeded = acidLoad/(NP*share);
+    return slagNeeded*(HANDLING + HAUL_RATE*haulKm);
+  }
+  function residuePerDay(acidLoad, share){
+    return acidLoad/(NP*share) - acidLoad*share;
+  }
+  function outletCostPerT(choice, landfillPrice){
+    if (choice === 'reuse') return REUSE_COST_PER_T;
+    if (choice === 'mill') return 0;
+    return landfillPrice;
+  }
+
+  function compute(){
+    var flow = parseFloat($('dc-flow').value) || 0;
+    var acidity = parseFloat($('dc-acidity').value) || 0;
+    var acidLoad = flow*acidity/1e6;
+    $('dc-acidload').textContent = fmt1(acidLoad)+' t/day ('+fmt1(acidLoad*365)+' t/yr)';
+
+    var haul = parseFloat($('dc-haul').value) || 0;
+    var existing = $('dc-existing').value;
+    var mustTreat = $('dc-musttreat').checked;
+    var outlet = document.querySelector('input[name=dc-outlet]:checked').value;
+    var landfillPrice = parseFloat($('dc-landfillprice').value) || 0;
+    $('dc-landfillfield').style.display = outlet === 'landfill' ? '' : 'none';
+    var quote = parseFloat($('dc-quote').value);
+
+    var share = 0.4; // the register's working middle-case assumption, pending test W2b
+    var slagDeliveryCost = slagCostPerDay(acidLoad, share, DESIGN_HAUL_KM);
+    var residue = residuePerDay(acidLoad, share);
+    var outletCost = outletCostPerT(outlet, landfillPrice);
+    var spentSlagCost = outletCost*residue;
+    var runningCost = slagDeliveryCost + spentSlagCost;
+    var dailySaving = LIME_DAY*(acidLoad/10) - runningCost; // lime cost scales with acid load
+    var annualSaving = dailySaving*365;
+
+    var check1 = mustTreat;
+    var check2 = acidLoad >= PASSIVE_THRESHOLD;
+    var check3 = dailySaving > 0;
+    var haulOK = haul <= HAUL_LIMIT_KM;
+    var allPass = check1 && check2 && check3 && haulOK;
+
+    var vr = $('dc-verdict'), pillClass='bad', pillText="Don't pursue", lede='';
+    if (allPass){
+      pillClass='good'; pillText='Worth a closer look';
+      lede = existing==='yes' ? 'Clears the deploy rule. As a retrofit, the running-cost saving funds real capital headroom.' : 'Clears the deploy rule. As a new build, the reactor can cost more than a comparable lime plant and still win.';
+    } else if (!check2){
+      pillClass='bad'; pillText='Passive bed instead';
+      lede='This load is small enough that a passive steel-slag leach bed likely beats any active plant, this one included.';
+    } else if (!check1){
+      lede='No one is currently required or paying to treat this discharge, so there is no active-treatment budget to displace yet.';
+    } else if (!haulOK){
+      lede='Slag has to travel too far to beat lime at these reagent prices.';
+    } else {
+      lede='The spent slag has nowhere affordable to go, which erases the saving at this acid load.';
+    }
+    vr.innerHTML = '<span class="dc-pill '+pillClass+'">'+pillText+'</span><span class="dc-lede">'+lede+'</span>';
+
+    var checks = [
+      {ok: check1, t:'Someone must pay to treat', d: check1 ? 'Confirmed.' : 'Without a permit, bond-forfeiture fund, or AML program, there is no lime bill to displace.'},
+      {ok: check2, t:'Acid load above the passive range', d: check2 ? fmt1(acidLoad)+' t/day is above the rough '+fmt1(PASSIVE_THRESHOLD)+' t/day passive-bed ceiling.' : fmt1(acidLoad)+' t/day is inside passive-bed range, where a leach bed is cheaper.'},
+      {ok: haulOK, t:'Slag haul distance', d: fmt1(haul)+' km one-way, vs a ~'+fmt1(HAUL_LIMIT_KM)+' km limit before trucked-in slag stops beating lime.'},
+      {ok: check3, t:'Spent slag has an affordable outlet', d: outlet==='landfill' ? ('At $'+fmt1(landfillPrice)+'/t landfill, vs a ~$'+fmt1(LANDFILL_LIMIT)+'/t break-even, '+(check3?'this still saves money.':'the saving is gone.')) : (check3 ? 'This outlet keeps the running-cost saving positive.' : 'This outlet erases the running-cost saving.')}
+    ];
+    $('dc-checks').innerHTML = checks.map(function(c){
+      return '<div class="dc-check '+(c.ok?'pass':'fail')+'"><span class="m">'+(c.ok?'✓':'✕')+'</span><span><b>'+c.t+'</b><span class="dsc">'+c.d+'</span></span></div>';
+    }).join('');
+
+    var stats = [];
+    stats.push({k:'Running-cost saving', v: fmt$(dailySaving), u:'/day', n:'vs. lime reagent, 40% slag use'});
+    stats.push({k:'Estimated annual saving', v: annualSaving>=0 ? fmt$(annualSaving) : ('−'+fmt$(Math.abs(annualSaving))), u:'/yr', n: fmt1(acidLoad)+' t/day, 365 d/yr'});
+    if (existing==='yes'){
+      var breakeven = annualSaving*S1_ANNUITY_MULT;
+      var modeledRetrofit = RETROFIT_CAPITAL_PER_TDAY.p50*acidLoad;
+      stats.push({k:'Retrofit break-even capital', v: breakeven>=0?fmt$(breakeven):('&minus;'+fmt$(Math.abs(breakeven))), u:'', n:'20 yr @ 8.1%, install below this and still break even'});
+      stats.push({k:'Modeled retrofit cost', v: fmt$(modeledRetrofit), u:'', n:'central estimate, range '+fmt$(RETROFIT_CAPITAL_PER_TDAY.p10*acidLoad)+' to '+fmt$(RETROFIT_CAPITAL_PER_TDAY.p90*acidLoad)});
+      var paybackBasis = (quote && quote>0) ? quote : modeledRetrofit;
+      var paybackLabel = (quote && quote>0) ? ('at your '+fmt$(quote)+' quote') : 'at the modeled central estimate';
+      if (annualSaving>0){
+        stats.push({k:'Payback', v: fmt1(paybackBasis/annualSaving), u:'yr', n: paybackLabel});
+      } else {
+        stats.push({k:'Payback', v:'n/a', u:'', n:'no running-cost saving to pay it back with'});
+      }
+    } else {
+      var limeCapital = LIME_CAPITAL_PER_TDAY*acidLoad;
+      var ratio = annualSaving>0 ? 1+(annualSaving*S1_ANNUITY_MULT)/limeCapital : 1;
+      stats.push({k:'Comparable lime plant, capital', v: fmt$(limeCapital), u:'', n:'scaled to your flow'});
+      stats.push({k:'Reactor can cost up to', v: fmt$(limeCapital*ratio), u:'', n: fmt1(ratio)+'&times; the lime plant\'s capital and still tie it'});
+    }
+    $('dc-stats').innerHTML = stats.map(function(s){
+      return '<div class="dc-stat"><div class="k">'+s.k+'</div><div class="v">'+s.v+'<span class="u">'+s.u+'</span></div><div class="n">'+s.n+'</div></div>';
+    }).join('');
+  }
+
+  ['dc-flow','dc-acidity','dc-haul','dc-existing','dc-musttreat','dc-landfillprice','dc-quote'].forEach(function(id){
+    $(id).addEventListener('input', compute);
+    $(id).addEventListener('change', compute);
+  });
+  document.querySelectorAll('input[name=dc-outlet]').forEach(function(r){ r.addEventListener('change', compute); });
+  compute();
+})();
+</script>
+
+</body>
+</html>
