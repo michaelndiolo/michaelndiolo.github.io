@@ -345,7 +345,7 @@
     }).join('');
 
     var stats = [];
-    stats.push({k:'Running-cost saving', v: fmt$(dailySaving), u:'/day', n:'vs. lime reagent, 40% slag use'});
+    stats.push({k:'Running-cost saving', v: fmt$(dailySaving), u:'/day', n:'vs. lime reagent, 40% slag use (a conservative design case; literature suggests up to 59%, pending test W2b)'});
     stats.push({k:'Estimated annual saving', v: annualSaving>=0 ? fmt$(annualSaving) : ('−'+fmt$(Math.abs(annualSaving))), u:'/yr', n: fmt1(acidLoad)+' t/day, 365 d/yr'});
     if (existing==='yes'){
       var breakeven = annualSaving*S1_ANNUITY_MULT;
