@@ -269,7 +269,7 @@
   var PASSIVE_THRESHOLD = 10/30;           // heuristic: design load (10 t/day) is "~30x" the largest passive-bed load (row69)
   var S1_ANNUITY_MULT = 3027519.81651898 / 310657.824045301; // 20 yr @ 8.1%
   var LIME_CAPITAL_PER_TDAY = 7496280.08379302 / 10; // row73, central of 4 bottom-up/reference-plant methods, scaled linearly per the register's own method
-  var RETROFIT_CAPITAL_PER_TDAY = { p10: 2107754/10, p50: 2953766/10, p90: 4144180/10 }; // rows 208-210, modeled bottom-up v2 (installation factor + impeller sourced; slag feed still a placeholder)
+  var RETROFIT_CAPITAL_PER_TDAY = { p10: 1635000/10, p50: 2221000/10, p90: 2947000/10 }; // Reactor market rows 303-304, modeled bottom-up (installation factor sourced; slag feed still a placeholder)
   var DESIGN_HAUL_KM = 50; // the haul distance the design-case reagent cost above assumes
 
   var $ = function(id){ return document.getElementById(id); };
@@ -328,7 +328,7 @@
     } else if (!check1){
       lede='No one is currently required or paying to treat this discharge, so there is no active-treatment budget to displace yet.';
     } else if (!haulOK){
-      lede='Slag has to travel too far to beat lime at these reagent prices.';
+      lede='Slag has to travel too far for slag alone to beat lime at these reagent prices. Running limestone in Stage 1 and slag only in Stage 2 cuts the slag needed about threefold, which is worth a closer look if manganese must come out.';
     } else {
       lede='The spent slag has nowhere affordable to go, which erases the saving at this acid load.';
     }
