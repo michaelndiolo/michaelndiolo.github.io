@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The reactor in CFD - Michael Ndiolo</title>
+<meta name="description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The reactor in CFD - Michael Ndiolo">
+<meta property="og:description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<meta property="og:image" content="assets/olivair-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The reactor in CFD - Michael Ndiolo">
+<meta name="twitter:description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<meta name="twitter:image" content="assets/olivair-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261126e">
+<script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+
+<aside class="sidebar">
+  <div class="name"><a href="index.html">Michael Ndiolo</a></div>
+  <nav id="sidenav">
+<a class="" href="index.html">Home</a>
+<a class="" href="about.html">About</a>
+<a class="parent" href="olivair.html">OlivAir</a>
+<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool" href="deploy-check.html">Deploy check</a><span class="subnav2-tag">Simulation</span><a class="tool active" href="cfd.html">CFD<i class="nav-dot" aria-hidden="true"></i></a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
+<a class="" href="engineering.html">Engineering</a>
+<a class="" href="contact.html">Contact</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="status-pill"><span class="dot"></span>Open to research collaboration</div>
+    <a class="sidebar-link" href="olivair.html">View OlivAir &rarr;</a>
+    <a class="sidebar-link" href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Download resume &rarr;</a>
+    <div class="sidebar-cta">Have a project in mind?<strong>Let's talk</strong></div>
+    <a class="social" href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  </div>
+</aside>
+<!--rx--><script>
+(function(){
+  var doc=document,w=doc.querySelector('.subnav-wrap'),nav=doc.getElementById('sidenav');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
+  var dot=nav&&nav.querySelector('.nav-dot');
+  function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+  function saveDot(){ if(dot){var c=center(dot); set('rxDot',c.x.toFixed(1)+','+c.y.toFixed(1)); set('rxOpen',w&&w.classList.contains('open')?'1':'0');} }
+  if(w&&nav&&!reduce){
+    var target=w.classList.contains('open'),prev=get('rxOpen');
+    if(prev!==null&&(prev==='1')!==target){
+      w.style.transition='none'; w.classList.toggle('open',prev==='1'); void w.offsetHeight; w.style.transition='';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.toggle('open',target);});});
+    }
+  }
+  if(dot&&!reduce){
+    var pd=get('rxDot');
+    if(pd){
+      var a=pd.split(','),c=center(dot),dx=parseFloat(a[0])-c.x,dy=parseFloat(a[1])-c.y;
+      if(isFinite(dx)&&isFinite(dy)&&(Math.abs(dx)>.5||Math.abs(dy)>.5)){
+        dot.style.transition='none'; dot.style.transform='translate('+dx+'px,'+dy+'px)'; void dot.offsetHeight; dot.style.transition='';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){dot.style.transform='';});});
+      }
+    }
+  }
+  window.addEventListener('pagehide',saveDot);
+  doc.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(a.target&&a.target!=='_self') return; if(a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||!/\.html?$|\/$/.test(u.pathname)) return;
+    if(u.pathname===location.pathname&&u.search===location.search) return;
+    saveDot(); if(reduce) return;
+    var m=doc.querySelector('.main'); if(!m) return;
+    e.preventDefault(); m.classList.add('page-out');
+    setTimeout(function(){location.href=a.href;},190);
+  });
+  window.addEventListener('pageshow',function(e){ if(e.persisted){var m=doc.querySelector('.main'); if(m) m.classList.remove('page-out');} });
+})();
+</script><!--/rx-->
+<div class="main">
+  <div class="top-row">
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub" href="deploy-check.html">Deploy check</a><a class="tool sub active" href="cfd.html">CFD</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <span>Chemical Engineering &middot; Hamilton College</span>
+    <span class="status"><span class="dot"></span>Available for research work</span>
+  </div>
+
+<header class="hero small reveal">
+  <div class="eyebrow">Project 01 &middot; at the mine</div>
+  <h1>The reactor in CFD</h1>
+  <p class="lead">The whole tank simulated, from the inlet pipe to the overflow, and why each part is built the way it is. Each choice was tested against the alternatives in the same model. Modeled, not measured.</p>
+  <div class="hero-cta"><a class="link-btn magnet" href="mine-drainage.html">&larr; Mine drainage</a><a class="link-btn magnet" href="engineering.html">See what's checked on paper &rarr;</a></div>
+</header>
+
+<section id="cfd-facts">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">What was simulated</span><span class="sec-line"></span></div>
+    <div class="facts reveal">
+      <div class="fact"><div class="v">8.5 m</div><div class="l">Of tank in one model, inlet pipe to overflow</div></div>
+      <div class="fact"><div class="v">10</div><div class="l">Design choices, each tested against alternatives</div></div>
+      <div class="fact"><div class="v">8 cycles</div><div class="l">Of 60 s on, 30 s off pulses for every grain track</div></div>
+      <div class="fact"><div class="v">TRL 2</div><div class="l">Desk model: nothing built or measured yet</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="locked" data-src="assets/x-cfd.enc" data-kind="html">
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">The simulations</span><span class="sec-line"></span></div>
+    <div class="lockbox reveal">
+      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The animated tank, each design choice and the checks</h3><p>A live cut through the tank you can switch between the design and the alternatives, the reason behind each part from the inlet to the overflow, and how the numbers were checked.</p></div>
+      <form class="lb-f" autocomplete="off">
+        <label for="pw-x-cfd">Password</label>
+        <div class="lb-row"><input type="password" id="pw-x-cfd" autocomplete="off" spellcheck="false" placeholder="Enter password"><button type="submit">Unlock</button></div>
+        <div class="err" role="alert"></div>
+        <div class="ask">No password? <a href="#contact">Email me to ask</a>. One password opens every locked section on the site, and it stays unlocked as you move between pages.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="more">
+  <div class="wrap">
+    <div class="callout reveal">
+      <div>
+        <h4>Back to the reactor.</h4>
+        <p>How it works, the drawings and the 3D model are on the mine drainage page.</p>
+      </div>
+      <a class="link-btn magnet" href="mine-drainage.html">Open mine drainage &rarr;</a>
+    </div>
+  </div>
+</section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-title">Let's build together</span><span class="sec-line"></span></div>
+      <div class="contact-inner reveal">
+        <div>
+          <h2>Let's talk.</h2>
+          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, slag, mine water, or anything OlivAir related.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
+          <a href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton County, NY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Ndiolo &copy; 2026</span>
+    <span>TRL 2 &middot; still reacting</span>
+  </footer>
+</div>
+
+<script>
+/* CFD page: tank viewer + charts. Runs once the locked block has been opened (data lives inside it). */
+(function () {
+  var C = { ink: '#17324f', acc: '#2f5fa3', hi: '#a9cdf2', dim: '#5b6472', faint: '#98a0ac', line: '#e3e7ee', alt: '#9c4a2f', bg: '#f4f6fa' };
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e); return e;
+  }
+  function txt(parent, x, y, s, o) {
+    o = o || {}; var t = el('text', { x: x, y: y, 'font-size': o.size || 11, fill: o.fill || C.dim, 'text-anchor': o.anchor || 'start', 'font-weight': o.weight || 500, 'font-family': 'Manrope, sans-serif' }, parent);
+    t.textContent = s; return t;
+  }
+  function nice(lo, hi, n) {
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = n / span * step;
+    if (err <= 0.15) step *= 10; else if (err <= 0.35) step *= 5; else if (err <= 0.75) step *= 2;
+    var a = []; for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) a.push(+v.toFixed(10)); return a;
+  }
+  /* line chart: spec {x:{label,min,max}, y:{label,min,max,pct}, series:[{name,pts:[[x,y]],color,dash,dot}], marks:[{x,label}], legend:true} */
+  function lineChart(host, s) {
+    var W = 460, H = 270, L = 48, R = 14, T = 16, B = 40;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
+    var X = function (v) { return L + (v - s.x.min) / (s.x.max - s.x.min) * (W - L - R); };
+    var Y = function (v) { return H - B - (v - s.y.min) / (s.y.max - s.y.min) * (H - T - B); };
+    nice(s.y.min, s.y.max, 4).forEach(function (v) {
+      el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: C.line, 'stroke-width': 1 }, svg);
+      txt(svg, L - 6, Y(v) + 4, s.y.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'end', size: 10, fill: C.faint });
+    });
+    (s.x.ticks || nice(s.x.min, s.x.max, 5)).forEach(function (v) {
+      txt(svg, X(v), H - B + 15, String(v), { anchor: 'middle', size: 10, fill: C.faint });
+    });
+    el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: C.faint, 'stroke-width': 1 }, svg);
+    txt(svg, (L + W - R) / 2, H - 6, s.x.label, { anchor: 'middle', size: 11, fill: C.dim });
+    var yl = txt(svg, 12, (T + H - B) / 2, s.y.label, { anchor: 'middle', size: 11, fill: C.dim }); yl.setAttribute('transform', 'rotate(-90 12 ' + (T + H - B) / 2 + ')');
+    (s.bands || []).forEach(function (b) {
+      el('rect', { x: X(b.x0), y: T, width: X(b.x1) - X(b.x0), height: H - T - B, fill: b.color || C.bg }, svg);
+      if (b.label) txt(svg, (X(b.x0) + X(b.x1)) / 2, T + 12, b.label, { anchor: 'middle', size: 10, fill: C.faint });
+    });
+    (s.marks || []).forEach(function (m) {
+      if (!m.noline) el('line', { x1: X(m.x), x2: X(m.x), y1: T, y2: H - B, stroke: m.color || C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
+      if (m.label) txt(svg, X(m.x) + (m.left ? -5 : 5), T + 12 + (m.dy || 0), m.label, { size: 10, fill: m.color || C.ink, anchor: m.left ? 'end' : 'start', weight: 600 });
+    });
+    var tip = document.createElement('div'); tip.className = 'cc-tip';
+    s.series.forEach(function (sr) {
+      var d = sr.pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ');
+      if (sr.line !== false) el('path', { d: d, fill: 'none', stroke: sr.color, 'stroke-width': sr.w || 2, 'stroke-dasharray': sr.dash || '', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (sr.dot !== false) sr.pts.forEach(function (p) {
+        var c = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: sr.line === false ? 5 : 3.4, fill: sr.line === false ? '#fff' : sr.color, stroke: sr.line === false ? sr.color : '#fff', 'stroke-width': sr.line === false ? 2.2 : 1.5 }, svg);
+        var hit = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 10, fill: 'transparent' }, svg);
+        hit.addEventListener('mouseenter', function () { tip.textContent = sr.name + ': ' + (s.fmtx ? s.fmtx(p[0]) : p[0]) + ' \u2192 ' + (s.y.pct ? Math.round(p[1] * 100) + '%' : (s.fmty ? s.fmty(p[1]) : p[1])); tip.style.opacity = 1; });
+        hit.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+      });
+      if (sr.label) { var lp = sr.pts[sr.labelAt != null ? sr.labelAt : sr.pts.length - 1]; txt(svg, X(lp[0]) + (sr.ldx || 6), Y(lp[1]) + (sr.ldy || 4), sr.label, { size: 10.5, fill: sr.color, weight: 700, anchor: sr.lanchor || 'start' }); }
+    });
+    host.appendChild(svg);
+    if (s.legend !== false && s.series.length > 1) {
+      var lg = document.createElement('div'); lg.className = 'cc-leg';
+      s.series.forEach(function (sr) { var i = document.createElement('span'); i.innerHTML = (sr.line === false ? '<i style="width:9px;height:9px;border-radius:50%;border:2px solid ' + sr.color + ';background:#fff"></i>' : '<i style="background:' + sr.color + (sr.dash ? ';opacity:.6' : '') + '"></i>') + sr.name; lg.appendChild(i); });
+      host.appendChild(lg);
+    }
+    host.appendChild(tip);
+  }
+  /* bar chart: spec {rows:[{label, v, color, note}], max, pct, unit} horizontal */
+  function barChart(host, s) {
+    var W = 460, rowH = 30, L = s.left || 168, R = 50, T = 8;
+    var H = T + s.rows.length * rowH + 22;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
+    var X = function (v) { return L + v / s.max * (W - L - R); };
+    nice(0, s.max, 4).forEach(function (v) {
+      el('line', { x1: X(v), x2: X(v), y1: T, y2: H - 22, stroke: C.line }, svg);
+      txt(svg, X(v), H - 8, s.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'middle', size: 10, fill: C.faint });
+    });
+    s.rows.forEach(function (r, i) {
+      var y = T + i * rowH;
+      txt(svg, L - 8, y + rowH / 2 + 4, r.label, { anchor: 'end', size: 11, fill: r.bold ? C.ink : C.dim, weight: r.bold ? 700 : 500 });
+      var w = Math.max(X(r.v) - L, r.v > 0 ? 2 : 0);
+      el('rect', { x: L, y: y + 6, width: w, height: rowH - 12, rx: 3, fill: r.color || C.acc }, svg);
+      txt(svg, L + w + 6, y + rowH / 2 + 4, s.pct ? Math.round(r.v * 100) + '%' : (r.vt || String(r.v)), { size: 11, fill: C.ink, weight: 700 });
+    });
+    host.appendChild(svg);
+    if (s.caption) { var c = document.createElement('div'); c.className = 'cc-cap'; c.textContent = s.caption; host.appendChild(c); }
+  }
+
+  /* -------- tank viewer -------- */
+  function decode(b64, n, signed) {
+    var bin = atob(b64), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    if (signed) { var a = new Int16Array(u.buffer); var f = new Float32Array(a.length); for (var j = 0; j < a.length; j++) f[j] = a[j] / 1e4; return f; }
+    var bits = new Uint8Array(n); for (var k = 0; k < n; k++) bits[k] = (u[k >> 3] >> (7 - (k & 7))) & 1; return bits;
+  }
+  function ramp(t) {   // white -> hi -> acc -> ink
+    var st = [[255, 255, 255], [214, 230, 248], [169, 205, 242], [47, 95, 163], [23, 50, 79]], p = [0, .22, .45, .75, 1];
+    t = Math.max(0, Math.min(1, t));
+    for (var i = 1; i < p.length; i++) if (t <= p[i]) { var f = (t - p[i - 1]) / (p[i] - p[i - 1]), a = st[i - 1], b = st[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+    return st[4];
+  }
+  function tank(D) {
+    var host = document.getElementById('cfd-tank'); if (!host) return;
+    var cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
+    var G = D.geom, Vs = {};
+    Object.keys(D.grids).forEach(function (k) {
+      var g = D.grids[k], n = g.nr * g.nz;
+      Vs[k] = { g: g, ur: decode(g.ur, n, true), uz: decode(g.uz, n, true), solid: decode(g.solid, n, false) };
+    });
+    var cur = D.viewer.start, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var zmin = G.z_pipe, zmax = G.z_surf + 0.15, rmax = 2.12;
+    var Wc, Hc, sc, ox, oy, bg = document.createElement('canvas'), trail = document.createElement('canvas');
+    function size() {
+      var w = host.querySelector('.tk-stage').clientWidth; Wc = Math.min(w, 420); Hc = Math.round(Wc * (zmax - zmin) / (2 * rmax));
+      cv.width = Wc * dpr; cv.height = Hc * dpr; cv.style.width = Wc + 'px'; cv.style.height = Hc + 'px';
+      bg.width = trail.width = cv.width; bg.height = trail.height = cv.height;
+      sc = cv.width / (2 * rmax); ox = cv.width / 2; oy = cv.height;
+      paintBg();
+    }
+    function px(r, z) { return [ox + r * sc, oy - (z - zmin) * sc]; }
+    function sample(V, r, z) {
+      var g = V.g, fr = Math.abs(r) / g.dr, fz = (z - g.z0) / g.dz;
+      var i = Math.floor(fr), j = Math.floor(fz);
+      if (i < 0 || j < 0 || i >= g.nr - 1 || j >= g.nz - 1) return null;
+      var a = fr - i, b = fz - j, k = j * g.nr + i;
+      if (V.solid[k] && V.solid[k + 1] && V.solid[k + g.nr] && V.solid[k + g.nr + 1]) return null;
+      function L(A) { return (A[k] * (1 - a) + A[k + 1] * a) * (1 - b) + (A[k + g.nr] * (1 - a) + A[k + g.nr + 1] * a) * b; }
+      var ur = L(V.ur), uz = L(V.uz);
+      return [r < 0 ? -ur : ur, uz, V.solid[k]];
+    }
+    function inside(r, z) {
+      var a = Math.abs(r);
+      if (z < G.z_pipe || z > G.z_surf) return false;
+      if (z < G.z_cb) return a < G.r_pipe;
+      if (z < G.z_d0) return a < G.r_cb + (z - G.z_cb) * (G.r_wall - G.r_cb) / (G.z_d0 - G.z_cb);
+      if (a > G.r_wall) return false;
+      if (a >= G.r_ring) { var zf = G.zf0 + (G.r_face - a) * G.slope; if (z < zf && z > zf - 0.04) return false; }
+      return true;
+    }
+    function paintBg() {
+      var V = Vs[cur], b = bg.getContext('2d'), img = b.createImageData(bg.width, bg.height), d = img.data;
+      var lo = Math.log(0.001), hi = Math.log(0.25);
+      for (var y = 0; y < bg.height; y++) for (var x = 0; x < bg.width; x++) {
+        var r = (x - ox) / sc, z = zmin + (oy - y) / sc, o = (y * bg.width + x) * 4;
+        if (!inside(r, z)) { d[o + 3] = 0; continue; }
+        var s = sample(V, r, z); if (!s) { d[o + 3] = 0; continue; }
+        var m = Math.hypot(s[0], s[1]), c = ramp((Math.log(Math.max(m, 1e-4)) - lo) / (hi - lo));
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 235;
+      }
+      b.putImageData(img, 0, 0);
+      outline(b);
+      trail.getContext('2d').clearRect(0, 0, trail.width, trail.height);
+    }
+    function outline(b) {
+      b.save(); b.strokeStyle = C.ink; b.lineWidth = 1.6 * dpr; b.lineJoin = 'round';
+      [1, -1].forEach(function (s) {
+        b.beginPath(); var p = px(s * G.r_pipe, G.z_pipe); b.moveTo(p[0], p[1]);
+        [[G.r_pipe, G.z_cb], [G.r_cb, G.z_cb], [G.r_wall, G.z_d0], [G.r_wall, G.z_surf]].forEach(function (q) { var pp = px(s * q[0], q[1]); b.lineTo(pp[0], pp[1]); });
+        b.stroke();
+        b.lineWidth = 2.4 * dpr; b.beginPath(); p = px(s * G.r_ring, G.zf0 + (G.r_face - G.r_ring) * G.slope); b.moveTo(p[0], p[1]);
+        p = px(s * G.r_wall, G.zf0 + (G.r_face - G.r_wall) * G.slope); b.lineTo(p[0], p[1]); b.stroke();
+        b.lineWidth = 1 * dpr; b.setLineDash([3 * dpr, 3 * dpr]);
+        b.beginPath(); p = px(s * G.r_face, G.z_lb); b.moveTo(p[0], p[1]); p = px(s * G.r_face, G.z_plate); b.lineTo(p[0], p[1]); b.stroke();
+        b.setLineDash([]);
+        b.fillStyle = C.acc; p = px(s * 1.59, G.z_surf); var p2 = px(s * 1.91, G.z_surf); b.fillRect(Math.min(p[0], p2[0]), p[1] - 3 * dpr, Math.abs(p2[0] - p[0]), 5 * dpr);
+      });
+      b.setLineDash([2 * dpr, 2.5 * dpr]); b.lineWidth = 1.1 * dpr;
+      var a = px(-G.r_wall, 0), c = px(G.r_wall, 0); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke();
+      if (D.viewer.variants[cur].restrictor !== false) { a = px(-G.r_face, G.z_plate + .05); c = px(G.r_face, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke(); }
+      a = px(-G.r_wall, G.z_plate + .05); c = px(-G.r_face, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke();
+      a = px(G.r_face, G.z_plate + .05); c = px(G.r_wall, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke();
+      b.setLineDash([]);
+      if (D.viewer.variants[cur].plates !== false) {
+        b.strokeStyle = 'rgba(23,50,79,.35)'; b.lineWidth = 1 * dpr;
+        for (var x0 = -2.4; x0 < 2.0; x0 += 0.24) {
+          var r0 = x0, r1 = x0 + 0.65, z0 = G.z_pk0, z1 = G.z_pk1;
+          if (r1 < -G.r_wall || r0 > G.r_wall) continue;
+          var t0 = Math.max(0, (-G.r_wall - r0) / (r1 - r0)), t1 = Math.min(1, (G.r_wall - r0) / (r1 - r0));
+          var A = px(r0 + (r1 - r0) * t0, z0 + (z1 - z0) * t0), B2 = px(r0 + (r1 - r0) * t1, z0 + (z1 - z0) * t1);
+          b.beginPath(); b.moveTo(A[0], A[1]); b.lineTo(B2[0], B2[1]); b.stroke();
+        }
+      }
+      b.restore();
+    }
+    var N = 1500, P = [];
+    function seed(p) {
+      for (var k = 0; k < 40; k++) {
+        var r = (Math.random() * 2 - 1) * G.r_wall, z = zmin + Math.random() * (G.z_surf - zmin);
+        if (Math.random() < 0.08) { r = (Math.random() * 2 - 1) * G.r_pipe; z = G.z_pipe + 0.02; }
+        if (inside(r, z) && sample(Vs[cur], r, z)) { p.r = r; p.z = z; p.age = 0; p.life = 80 + Math.random() * 160; return; }
+      }
+      p.life = 0;
+    }
+    for (var i = 0; i < N; i++) { var p = {}; seed(p); p.age = Math.random() * p.life; P.push(p); }
+    var running = true, last = 0, raf;
+    function frame(t) {
+      raf = requestAnimationFrame(frame);
+      if (!running) return;
+      var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+      var tc = trail.getContext('2d');
+      tc.globalCompositeOperation = 'destination-out'; tc.fillStyle = 'rgba(0,0,0,0.08)'; tc.fillRect(0, 0, trail.width, trail.height);
+      tc.globalCompositeOperation = 'source-over'; tc.strokeStyle = 'rgba(23,50,79,0.75)'; tc.lineWidth = 1.1 * dpr;
+      tc.beginPath();
+      var V = Vs[cur];
+      for (var i = 0; i < N; i++) {
+        var p = P[i];
+        if (p.age > p.life) { seed(p); continue; }
+        var s = sample(V, p.r, p.z);
+        if (!s) { seed(p); continue; }
+        var m = Math.hypot(s[0], s[1]);
+        if (m < 2e-4) { p.age += 4; }
+        var f = 3.6 * Math.sqrt(m) / Math.max(m, 1e-6);          // display speed ~ sqrt(real speed)
+        var nr = p.r + s[0] * f * dt, nz = p.z + s[1] * f * dt;
+        if (!inside(nr, nz)) { seed(p); continue; }
+        var a = px(p.r, p.z), b = px(nr, nz);
+        tc.moveTo(a[0], a[1]); tc.lineTo(b[0], b[1]);
+        p.r = nr; p.z = nz; p.age += 1;
+      }
+      tc.stroke();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(bg, 0, 0); ctx.drawImage(trail, 0, 0);
+    }
+    function setVariant(k) {
+      cur = k;
+      Array.prototype.forEach.call(host.querySelectorAll('.tk-v button'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+      var v = D.viewer.variants[k];
+      host.querySelector('.tk-note').innerHTML = v.note;
+      var tb = host.querySelector('.tk-nums'); tb.innerHTML = '';
+      v.nums.forEach(function (n) { var d = document.createElement('div'); d.className = 'fact' + (n.bad ? ' bad' : ''); d.innerHTML = '<div class="v">' + n.v + '</div><div class="l">' + n.l + '</div>'; tb.appendChild(d); });
+      paintBg();
+      P.forEach(function (p) { seed(p); p.age = Math.random() * p.life; });
+    }
+    Array.prototype.forEach.call(host.querySelectorAll('.tk-v button'), function (b) { b.addEventListener('click', function () { setVariant(b.getAttribute('data-k')); }); });
+    var pb = host.querySelector('.tk-pause'); if (pb) pb.addEventListener('click', function () { running = !running; pb.textContent = running ? 'Pause' : 'Play'; });
+    cv.addEventListener('click', function (e) {
+      var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin);
+      var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
+      if (hit) { var t = document.getElementById(hit.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    cv.addEventListener('mousemove', function (e) {
+      var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin), lab = host.querySelector('.tk-hover');
+      var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
+      lab.textContent = hit ? hit.name + ' \u00b7 click to read why' : ''; cv.style.cursor = hit ? 'pointer' : 'default';
+    });
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { running = false; if (pb) pb.textContent = 'Play'; }
+    size(); setVariant(cur); window.addEventListener('resize', function () { size(); });
+    raf = requestAnimationFrame(frame);
+  }
+
+  function charts(D) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-chart]'), function (h) {
+      var s = D.charts[h.getAttribute('data-chart')]; if (!s) return;
+      if (s.type === 'bar') barChart(h, s); else lineChart(h, s);
+    });
+  }
+  function init() {
+    var root = document.getElementById('cfd-root'); if (!root || root._init) return; root._init = 1;
+    var D = JSON.parse(document.getElementById('cfd-data').textContent);
+    charts(D); tank(D);
+  }
+  document.addEventListener('olx:unlocked', function () { setTimeout(init, 30); });
+  if (document.getElementById('cfd-root')) init();
+})();
+
+</script>
+<script src="gate.js?v=20261126e"></script>
+<script src="script.js?v=20261126e"></script>
+
+</body>
+</html>
