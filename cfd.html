@@ -102,7 +102,7 @@
     <div class="sec-head reveal"><span class="sec-title">What was simulated</span><span class="sec-line"></span></div>
     <div class="facts reveal">
       <div class="fact"><div class="v">8.5 m</div><div class="l">Of tank in one model, inlet pipe to overflow</div></div>
-      <div class="fact"><div class="v">10</div><div class="l">Design choices, each tested against alternatives</div></div>
+      <div class="fact"><div class="v">11</div><div class="l">Parts, each tested against alternatives</div></div>
       <div class="fact"><div class="v">8 cycles</div><div class="l">Of 60 s on, 30 s off pulses for every grain track</div></div>
       <div class="fact"><div class="v">TRL 2</div><div class="l">Desk model: nothing built or measured yet</div></div>
     </div>
@@ -114,7 +114,7 @@
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-title">The simulations</span><span class="sec-line"></span></div>
     <div class="lockbox reveal">
-      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The animated tank, each design choice and the checks</h3><p>A live cut through the tank that switches between the design and its alternatives, the reason behind each part from inlet to overflow, a particle simulation of the bed, and how the numbers were checked.</p></div>
+      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The animated tank, each design choice and the checks</h3><p>A live cut through the tank you can switch between the design and its alternatives, and the test behind each of its 11 parts.</p></div>
       <form class="lb-f" autocomplete="off">
         <label for="pw-x-cfd">Password</label>
         <div class="lb-row"><input type="password" id="pw-x-cfd" autocomplete="off" spellcheck="false" placeholder="Enter password"><button type="submit">Unlock</button></div>
@@ -398,7 +398,7 @@
     cv.addEventListener('click', function (e) {
       var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin);
       var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
-      if (hit && window.cfdSelect) window.cfdSelect(hit.id, true);
+      if (hit && window.cfdSelect) window.cfdSelect(hit.id);
     });
     cv.addEventListener('mousemove', function (e) {
       var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin), lab = host.querySelector('.tk-hover');
@@ -412,7 +412,8 @@
   }
 
   function charts(D) {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-chart]'), function (h) {
+    Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-chart]'), function (h) {
+      if (h.closest && h.closest('.pm-src, .pm')) return;
       var s = D.charts[h.getAttribute('data-chart')]; if (!s) return;
       if (s.type === 'bar') barChart(h, s); else lineChart(h, s);
     });
@@ -427,27 +428,43 @@
       requestAnimationFrame(step);
     });
   }
-  function explorer() {
-    var px = document.querySelector('#cfd-root .px'); if (!px) return;
-    var btns = Array.prototype.slice.call(px.querySelectorAll('.px-nav button')), panels = Array.prototype.slice.call(px.querySelectorAll('.px-p'));
-    var ids = panels.map(function (p) { return p.id; });
-    function sel(id, scroll) {
-      if (ids.indexOf(id) < 0) return;
-      panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
-      btns.forEach(function (b) { var on = b.getAttribute('data-p') === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && b.scrollIntoView && window.innerWidth < 900) b.parentNode.scrollLeft = b.offsetLeft - 20; });
-      var p = document.getElementById(id); play(p);
-      if (scroll) { var top = px.getBoundingClientRect().top + window.pageYOffset - 20; window.scrollTo({ top: top, behavior: 'smooth' }); }
+  function explorer(D) {
+    var pm = document.querySelector('#cfd-root .pm'); if (!pm) return;
+    var body = pm.querySelector('.pm-body'), cards = Array.prototype.slice.call(document.querySelectorAll('#cfd-root .pc'));
+    var ids = cards.map(function (c) { return c.getAttribute('data-p'); }), cur = -1, lastFocus = null;
+    function show(k) {
+      cur = (k + ids.length) % ids.length;
+      var src = document.getElementById('pd-' + ids[cur]); if (!src) return;
+      body.innerHTML = src.innerHTML;
+      Array.prototype.forEach.call(body.querySelectorAll('[data-chart]'), function (h) {
+        var s = D.charts[h.getAttribute('data-chart')]; if (!s) return;
+        if (s.type === 'bar') barChart(h, s); else lineChart(h, s);
+      });
+      play(body); pm.scrollTop = 0;
     }
-    window.cfdSelect = sel;
-    btns.forEach(function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-p'), window.innerWidth < 900 ? false : px.getBoundingClientRect().top < 0); }); });
-    Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-go]'), function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-go'), true); }); });
-    Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-jump]'), function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-jump'), true); }); });
-    sel(ids[0], false);
+    function open(id) {
+      var k = ids.indexOf(id); if (k < 0) return;
+      lastFocus = document.activeElement; show(k); pm.classList.add('on');
+      document.documentElement.style.overflow = 'hidden'; pm.querySelector('.pm-x').focus();
+    }
+    function close() { pm.classList.remove('on'); document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    window.cfdSelect = function (id) { open(id); };
+    cards.forEach(function (c) { c.addEventListener('click', function () { open(c.getAttribute('data-p')); }); });
+    pm.querySelector('.pm-x').addEventListener('click', close);
+    pm.querySelector('.pm-prev').addEventListener('click', function () { show(cur - 1); });
+    pm.querySelector('.pm-next').addEventListener('click', function () { show(cur + 1); });
+    pm.addEventListener('click', function (e) { if (e.target === pm) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!pm.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+    });
   }
   function init() {
     var root = document.getElementById('cfd-root'); if (!root || root._init) return; root._init = 1;
     var D = JSON.parse(document.getElementById('cfd-data').textContent);
-    charts(D); tank(D); explorer();
+    try { explorer(D); } catch (e) { if (window.console) console.error(e); }
+    try { charts(D); } catch (e) { if (window.console) console.error(e); }
+    try { tank(D); } catch (e) { if (window.console) console.error(e); }
   }
   document.addEventListener('olx:unlocked', function () { setTimeout(init, 30); });
   if (document.getElementById('cfd-root')) init();
