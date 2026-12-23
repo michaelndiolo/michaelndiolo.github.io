@@ -114,7 +114,7 @@
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-title">The simulations</span><span class="sec-line"></span></div>
     <div class="lockbox reveal">
-      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The animated tank, each design choice and the checks</h3><p>A live cut through the tank you can switch between the design and the alternatives, the reason behind each part from the inlet to the overflow, and how the numbers were checked.</p></div>
+      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The animated tank, each design choice and the checks</h3><p>A live cut through the tank that switches between the design and its alternatives, the reason behind each part from inlet to overflow, a particle simulation of the bed, and how the numbers were checked.</p></div>
       <form class="lb-f" autocomplete="off">
         <label for="pw-x-cfd">Password</label>
         <div class="lb-row"><input type="password" id="pw-x-cfd" autocomplete="off" spellcheck="false" placeholder="Enter password"><button type="submit">Unlock</button></div>
@@ -182,39 +182,41 @@
   }
   /* line chart: spec {x:{label,min,max}, y:{label,min,max,pct}, series:[{name,pts:[[x,y]],color,dash,dot}], marks:[{x,label}], legend:true} */
   function lineChart(host, s) {
-    var W = 460, H = 270, L = 48, R = 14, T = 16, B = 40;
+    var sm = window.innerWidth < 700, W = sm ? 440 : 680, H = sm ? 300 : 340, L = 62, R = 18, T = 22, B = 50, uid = 'cc' + Math.random().toString(36).slice(2, 8);
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
     var X = function (v) { return L + (v - s.x.min) / (s.x.max - s.x.min) * (W - L - R); };
     var Y = function (v) { return H - B - (v - s.y.min) / (s.y.max - s.y.min) * (H - T - B); };
     nice(s.y.min, s.y.max, 4).forEach(function (v) {
       el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: C.line, 'stroke-width': 1 }, svg);
-      txt(svg, L - 6, Y(v) + 4, s.y.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'end', size: 10, fill: C.faint });
+      txt(svg, L - 8, Y(v) + 4, s.y.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'end', size: 12.5, fill: C.faint });
     });
     (s.x.ticks || nice(s.x.min, s.x.max, 5)).forEach(function (v) {
-      txt(svg, X(v), H - B + 15, String(v), { anchor: 'middle', size: 10, fill: C.faint });
+      txt(svg, X(v), H - B + 19, String(v), { anchor: 'middle', size: 12.5, fill: C.faint });
     });
     el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: C.faint, 'stroke-width': 1 }, svg);
-    txt(svg, (L + W - R) / 2, H - 6, s.x.label, { anchor: 'middle', size: 11, fill: C.dim });
-    var yl = txt(svg, 12, (T + H - B) / 2, s.y.label, { anchor: 'middle', size: 11, fill: C.dim }); yl.setAttribute('transform', 'rotate(-90 12 ' + (T + H - B) / 2 + ')');
+    txt(svg, (L + W - R) / 2, H - 8, s.x.label, { anchor: 'middle', size: 13.5, fill: C.dim });
+    var yl = txt(svg, 15, (T + H - B) / 2, s.y.label, { anchor: 'middle', size: 13.5, fill: C.dim }); yl.setAttribute('transform', 'rotate(-90 15 ' + (T + H - B) / 2 + ')');
     (s.bands || []).forEach(function (b) {
       el('rect', { x: X(b.x0), y: T, width: X(b.x1) - X(b.x0), height: H - T - B, fill: b.color || C.bg }, svg);
-      if (b.label) txt(svg, (X(b.x0) + X(b.x1)) / 2, T + 12, b.label, { anchor: 'middle', size: 10, fill: C.faint });
+      if (b.label) txt(svg, (X(b.x0) + X(b.x1)) / 2, T + 14, b.label, { anchor: 'middle', size: 12, fill: C.faint });
     });
     (s.marks || []).forEach(function (m) {
       if (!m.noline) el('line', { x1: X(m.x), x2: X(m.x), y1: T, y2: H - B, stroke: m.color || C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, svg);
-      if (m.label) txt(svg, X(m.x) + (m.left ? -5 : 5), T + 12 + (m.dy || 0), m.label, { size: 10, fill: m.color || C.ink, anchor: m.left ? 'end' : 'start', weight: 600 });
+      if (m.label) { var my = m.bottom ? H - B - 10 : T + 14 + (m.dy || 0), mx = m.at != null ? X(m.at) : X(m.x) + (m.left ? -7 : 7); var mt = txt(svg, mx, my, m.label, { size: 12.5, fill: m.color || C.ink, anchor: m.left ? 'end' : 'start', weight: 700 }); mt.setAttribute('paint-order', 'stroke'); mt.setAttribute('stroke', '#fff'); mt.setAttribute('stroke-width', '4'); mt.setAttribute('stroke-linejoin', 'round'); }
     });
     var tip = document.createElement('div'); tip.className = 'cc-tip';
+    var cp = el('clipPath', { id: uid }, el('defs', {}, svg)); var cr = el('rect', { x: 0, y: 0, width: W, height: H }, cp); svg._clip = cr; svg._w = W;
+    var G = el('g', { 'clip-path': 'url(#' + uid + ')' }, svg);
     s.series.forEach(function (sr) {
       var d = sr.pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ');
-      if (sr.line !== false) el('path', { d: d, fill: 'none', stroke: sr.color, 'stroke-width': sr.w || 2, 'stroke-dasharray': sr.dash || '', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      if (sr.line !== false) el('path', { d: d, fill: 'none', stroke: sr.color, 'stroke-width': (sr.w || 2) * 1.25, 'stroke-dasharray': sr.dash || '', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, G);
       if (sr.dot !== false) sr.pts.forEach(function (p) {
-        var c = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: sr.line === false ? 5 : 3.4, fill: sr.line === false ? '#fff' : sr.color, stroke: sr.line === false ? sr.color : '#fff', 'stroke-width': sr.line === false ? 2.2 : 1.5 }, svg);
-        var hit = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 10, fill: 'transparent' }, svg);
+        var c = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: sr.line === false ? 6.5 : 4.2, fill: sr.line === false ? '#fff' : sr.color, stroke: sr.line === false ? sr.color : '#fff', 'stroke-width': sr.line === false ? 2.6 : 1.8 }, G);
+        var hit = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 13, fill: 'transparent' }, svg);
         hit.addEventListener('mouseenter', function () { tip.textContent = sr.name + ': ' + (s.fmtx ? s.fmtx(p[0]) : p[0]) + ' \u2192 ' + (s.y.pct ? Math.round(p[1] * 100) + '%' : (s.fmty ? s.fmty(p[1]) : p[1])); tip.style.opacity = 1; });
         hit.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
       });
-      if (sr.label) { var lp = sr.pts[sr.labelAt != null ? sr.labelAt : sr.pts.length - 1]; txt(svg, X(lp[0]) + (sr.ldx || 6), Y(lp[1]) + (sr.ldy || 4), sr.label, { size: 10.5, fill: sr.color, weight: 700, anchor: sr.lanchor || 'start' }); }
+      if (sr.label) { var lp = sr.pts[sr.labelAt != null ? sr.labelAt : sr.pts.length - 1]; txt(G, X(lp[0]) + (sr.ldx || 6), Y(lp[1]) + (sr.ldy || 4), sr.label, { size: 12.5, fill: sr.color, weight: 700, anchor: sr.lanchor || 'start' }); }
     });
     host.appendChild(svg);
     if (s.legend !== false && s.series.length > 1) {
@@ -226,20 +228,22 @@
   }
   /* bar chart: spec {rows:[{label, v, color, note}], max, pct, unit} horizontal */
   function barChart(host, s) {
-    var W = 460, rowH = 30, L = s.left || 168, R = 50, T = 8;
-    var H = T + s.rows.length * rowH + 22;
+    var sm = window.innerWidth < 700, W = sm ? 440 : 680, rowH = 42, L = sm ? 184 : Math.round((s.left || 168) * 1.32), R = 56, T = 8, uid = 'cb' + Math.random().toString(36).slice(2, 8);
+    var H = T + s.rows.length * rowH + 28;
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
     var X = function (v) { return L + v / s.max * (W - L - R); };
     nice(0, s.max, 4).forEach(function (v) {
-      el('line', { x1: X(v), x2: X(v), y1: T, y2: H - 22, stroke: C.line }, svg);
-      txt(svg, X(v), H - 8, s.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'middle', size: 10, fill: C.faint });
+      el('line', { x1: X(v), x2: X(v), y1: T, y2: H - 28, stroke: C.line }, svg);
+      txt(svg, X(v), H - 8, s.pct ? Math.round(v * 100) + '%' : String(v), { anchor: 'middle', size: 12.5, fill: C.faint });
     });
+    var cp = el('clipPath', { id: uid }, el('defs', {}, svg)); var cr = el('rect', { x: 0, y: 0, width: W, height: H }, cp); svg._clip = cr; svg._w = W; svg._x0 = L;
+    var G = el('g', { 'clip-path': 'url(#' + uid + ')' }, svg);
     s.rows.forEach(function (r, i) {
       var y = T + i * rowH;
-      txt(svg, L - 8, y + rowH / 2 + 4, r.label, { anchor: 'end', size: 11, fill: r.bold ? C.ink : C.dim, weight: r.bold ? 700 : 500 });
+      txt(svg, L - 10, y + rowH / 2 + 5, r.label, { anchor: 'end', size: 13.5, fill: r.bold ? C.ink : C.dim, weight: r.bold ? 700 : 500 });
       var w = Math.max(X(r.v) - L, r.v > 0 ? 2 : 0);
-      el('rect', { x: L, y: y + 6, width: w, height: rowH - 12, rx: 3, fill: r.color || C.acc }, svg);
-      txt(svg, L + w + 6, y + rowH / 2 + 4, s.pct ? Math.round(r.v * 100) + '%' : (r.vt || String(r.v)), { size: 11, fill: C.ink, weight: 700 });
+      el('rect', { x: L, y: y + 8, width: w, height: rowH - 16, rx: 4, fill: r.color || C.acc }, G);
+      txt(G, L + w + 8, y + rowH / 2 + 5, s.pct ? Math.round(r.v * 100) + '%' : (r.vt || String(r.v)), { size: 13.5, fill: C.ink, weight: 700 });
     });
     host.appendChild(svg);
     if (s.caption) { var c = document.createElement('div'); c.className = 'cc-cap'; c.textContent = s.caption; host.appendChild(c); }
@@ -394,12 +398,12 @@
     cv.addEventListener('click', function (e) {
       var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin);
       var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
-      if (hit) { var t = document.getElementById(hit.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (hit && window.cfdSelect) window.cfdSelect(hit.id, true);
     });
     cv.addEventListener('mousemove', function (e) {
       var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin), lab = host.querySelector('.tk-hover');
       var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
-      lab.textContent = hit ? hit.name + ' \u00b7 click to read why' : ''; cv.style.cursor = hit ? 'pointer' : 'default';
+      lab.textContent = hit ? hit.name + ' \u00b7 click to see why' : ''; cv.style.cursor = hit ? 'pointer' : 'default';
     });
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { running = false; if (pb) pb.textContent = 'Play'; }
@@ -413,10 +417,37 @@
       if (s.type === 'bar') barChart(h, s); else lineChart(h, s);
     });
   }
+  function play(panel) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Array.prototype.forEach.call(panel.querySelectorAll('.cc-svg'), function (svg) {
+      var r = svg._clip; if (!r) return; var x0 = svg._x0 || 0, W = svg._w;
+      if (reduce) { r.setAttribute('width', W); return; }
+      var t0 = null; r.setAttribute('width', x0);
+      function step(t) { if (!t0) t0 = t; var f = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - f, 3); r.setAttribute('width', x0 + (W - x0) * e); if (f < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  function explorer() {
+    var px = document.querySelector('#cfd-root .px'); if (!px) return;
+    var btns = Array.prototype.slice.call(px.querySelectorAll('.px-nav button')), panels = Array.prototype.slice.call(px.querySelectorAll('.px-p'));
+    var ids = panels.map(function (p) { return p.id; });
+    function sel(id, scroll) {
+      if (ids.indexOf(id) < 0) return;
+      panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+      btns.forEach(function (b) { var on = b.getAttribute('data-p') === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && b.scrollIntoView && window.innerWidth < 900) b.parentNode.scrollLeft = b.offsetLeft - 20; });
+      var p = document.getElementById(id); play(p);
+      if (scroll) { var top = px.getBoundingClientRect().top + window.pageYOffset - 20; window.scrollTo({ top: top, behavior: 'smooth' }); }
+    }
+    window.cfdSelect = sel;
+    btns.forEach(function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-p'), window.innerWidth < 900 ? false : px.getBoundingClientRect().top < 0); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-go]'), function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-go'), true); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-jump]'), function (b) { b.addEventListener('click', function () { sel(b.getAttribute('data-jump'), true); }); });
+    sel(ids[0], false);
+  }
   function init() {
     var root = document.getElementById('cfd-root'); if (!root || root._init) return; root._init = 1;
     var D = JSON.parse(document.getElementById('cfd-data').textContent);
-    charts(D); tank(D);
+    charts(D); tank(D); explorer();
   }
   document.addEventListener('olx:unlocked', function () { setTimeout(init, 30); });
   if (document.getElementById('cfd-root')) init();
