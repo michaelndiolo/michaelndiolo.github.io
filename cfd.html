@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The reactor in CFD - Michael Ndiolo</title>
-<meta name="description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<title>The reactor tank - Michael Ndiolo</title>
+<meta name="description" content="Project 01 of the OlivAir study: the mine drainage reactor tank in 3D, the water simulated through it, and why each part is built the way it is. Modeled, not built.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The reactor in CFD - Michael Ndiolo">
-<meta property="og:description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<meta property="og:title" content="The reactor tank - Michael Ndiolo">
+<meta property="og:description" content="Project 01 of the OlivAir study: the mine drainage reactor tank in 3D, the water simulated through it, and why each part is built the way it is. Modeled, not built.">
 <meta property="og:image" content="assets/olivair-logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The reactor in CFD - Michael Ndiolo">
-<meta name="twitter:description" content="Project 01 of the OlivAir study: the mine drainage reactor simulated from inlet to overflow, and why each part is built the way it is. Modeled, not built.">
+<meta name="twitter:title" content="The reactor tank - Michael Ndiolo">
+<meta name="twitter:description" content="Project 01 of the OlivAir study: the mine drainage reactor tank in 3D, the water simulated through it, and why each part is built the way it is. Modeled, not built.">
 <meta name="twitter:image" content="assets/olivair-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
 <a class="" href="index.html">Home</a>
 <a class="" href="about.html">About</a>
 <a class="parent" href="olivair.html">OlivAir</a>
-<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool" href="deploy-check.html">Deploy check</a><span class="subnav2-tag">Simulation</span><a class="tool active" href="cfd.html">CFD<i class="nav-dot" aria-hidden="true"></i></a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
+<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool" href="deploy-check.html">Deploy check</a><span class="subnav2-tag">3D model</span><a class="tool active" href="cfd.html">Reactor tank<i class="nav-dot" aria-hidden="true"></i></a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
 <a class="" href="engineering.html">Engineering</a>
 <a class="" href="contact.html">Contact</a>
   </nav>
@@ -85,15 +85,15 @@
 </script><!--/rx-->
 <div class="main">
   <div class="top-row">
-    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub" href="deploy-check.html">Deploy check</a><a class="tool sub active" href="cfd.html">CFD</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub" href="deploy-check.html">Deploy check</a><a class="tool sub active" href="cfd.html">Reactor tank</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
     <span>Chemical Engineering &middot; Hamilton College</span>
     <span class="status"><span class="dot"></span>Available for research work</span>
   </div>
 
 <header class="hero small reveal">
   <div class="eyebrow">Project 01 &middot; at the mine</div>
-  <h1>The reactor in CFD</h1>
-  <p class="lead">The whole tank simulated, from the inlet pipe to the overflow, and why each part is built the way it is. Each choice was tested against the alternatives in the same model. Modeled, not measured.</p>
+  <h1>The reactor tank</h1>
+  <p class="lead">The tank in 3D, the water simulated through it from the inlet pipe to the overflow, and why each part is built the way it is. Each part was tested against its alternatives in the same flow model. Modeled, not measured.</p>
   <div class="hero-cta"><a class="link-btn magnet" href="mine-drainage.html">&larr; Mine drainage</a><a class="link-btn magnet" href="engineering.html">See what's checked on paper &rarr;</a></div>
 </header>
 
@@ -182,7 +182,7 @@
   }
   /* line chart: spec {x:{label,min,max}, y:{label,min,max,pct}, series:[{name,pts:[[x,y]],color,dash,dot}], marks:[{x,label}], legend:true} */
   function lineChart(host, s) {
-    var sm = window.innerWidth < 700, W = sm ? 440 : 680, H = sm ? 300 : 340, L = 62, R = 18, T = 22, B = 50, uid = 'cc' + Math.random().toString(36).slice(2, 8);
+    var sm = window.innerWidth < 700 || !!(host.closest && host.closest('.tx-pane')), W = sm ? 440 : 680, H = sm ? 300 : 340, L = 62, R = 18, T = 22, B = 50, uid = 'cc' + Math.random().toString(36).slice(2, 8);
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
     var X = function (v) { return L + (v - s.x.min) / (s.x.max - s.x.min) * (W - L - R); };
     var Y = function (v) { return H - B - (v - s.y.min) / (s.y.max - s.y.min) * (H - T - B); };
@@ -228,7 +228,7 @@
   }
   /* bar chart: spec {rows:[{label, v, color, note}], max, pct, unit} horizontal */
   function barChart(host, s) {
-    var sm = window.innerWidth < 700, W = sm ? 440 : 680, rowH = 42, L = sm ? 184 : Math.round((s.left || 168) * 1.32), R = 56, T = 8, uid = 'cb' + Math.random().toString(36).slice(2, 8);
+    var sm = window.innerWidth < 700 || !!(host.closest && host.closest('.tx-pane')), W = sm ? 440 : 680, rowH = 42, L = sm ? 184 : Math.round((s.left || 168) * 1.32), R = 56, T = 8, uid = 'cb' + Math.random().toString(36).slice(2, 8);
     var H = T + s.rows.length * rowH + 28;
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cc-svg', role: 'img', 'aria-label': s.aria || '' }, null);
     var X = function (v) { return L + v / s.max * (W - L - R); };
@@ -270,16 +270,26 @@
       var g = D.grids[k], n = g.nr * g.nz;
       Vs[k] = { g: g, ur: decode(g.ur, n, true), uz: decode(g.uz, n, true), solid: decode(g.solid, n, false) };
     });
-    var cur = D.viewer.start, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cur = D.viewer.start, dpr = Math.min(window.devicePixelRatio || 1, 2), gutter = 0;
     var zmin = G.z_pipe, zmax = G.z_surf + 0.15, rmax = 2.12;
     var Wc, Hc, sc, ox, oy, bg = document.createElement('canvas'), trail = document.createElement('canvas');
     function size() {
-      var w = host.querySelector('.tk-stage').clientWidth; Wc = Math.min(w, 420); Hc = Math.round(Wc * (zmax - zmin) / (2 * rmax));
+      var stg = host.querySelector('.tv-stage'), tk = host.querySelector('.tv-tank'), asp = (zmax - zmin) / (2 * rmax);
+      var w = stg.clientWidth - 36, nar = window.innerWidth <= 600, stk = window.innerWidth <= 1100;
+      Wc = Math.round(Math.min(w - (nar ? 56 : 120), 400, (stk ? window.innerHeight * 0.5 : window.innerHeight - 190) / asp)); Wc = Math.max(Wc, 180); Hc = Math.round(Wc * asp);
+      tk.style.width = Wc + 'px'; tk.style.height = Hc + 'px'; tk.style.marginBottom = Math.round(Wc * 0.12) + 'px';
       cv.width = Wc * dpr; cv.height = Hc * dpr; cv.style.width = Wc + 'px'; cv.style.height = Hc + 'px';
       bg.width = trail.width = cv.width; bg.height = trail.height = cv.height;
       sc = cv.width / (2 * rmax); ox = cv.width / 2; oy = cv.height;
       paintBg();
+      if (host._onSize) host._onSize();
     }
+    host._tank = {
+      pt: function (r, z) { return [(ox + r * sc) / dpr, (oy - (z - zmin) * sc) / dpr]; },
+      rz: function (x, y) { return [(x * dpr - ox) / sc, zmin + (oy - y * dpr) / sc]; },
+      dims: function () { return { g: gutter, w: Wc, h: Hc, s: sc / dpr }; },
+      vel: function (r, z) { return sample(Vs[cur], r, z); }, inside: inside, running: function () { return running; }
+    };
     function px(r, z) { return [ox + r * sc, oy - (z - zmin) * sc]; }
     function sample(V, r, z) {
       var g = V.g, fr = Math.abs(r) / g.dr, fz = (z - g.z0) / g.dz;
@@ -298,6 +308,7 @@
       if (z < G.z_d0) return a < G.r_cb + (z - G.z_cb) * (G.r_wall - G.r_cb) / (G.z_d0 - G.z_cb);
       if (a > G.r_wall) return false;
       if (a >= G.r_ring) { var zf = G.zf0 + (G.r_face - a) * G.slope; if (z < zf && z > zf - 0.04) return false; }
+      if (G.baffle_r && a >= G.baffle_r && z > G.z_plate && z < G.z_plate + 0.03 + (a - G.baffle_r) / (G.r_wall - G.baffle_r) * (G.baffle_z1 - G.z_plate - 0.03) + 0.03) return false;
       return true;
     }
     function paintBg() {
@@ -325,6 +336,7 @@
         b.lineWidth = 1 * dpr; b.setLineDash([3 * dpr, 3 * dpr]);
         b.beginPath(); p = px(s * G.r_face, G.z_lb); b.moveTo(p[0], p[1]); p = px(s * G.r_face, G.z_plate); b.lineTo(p[0], p[1]); b.stroke();
         b.setLineDash([]);
+        if (G.baffle_r) { b.lineWidth = 2.4 * dpr; b.beginPath(); p = px(s * G.baffle_r, G.z_plate + 0.03); b.moveTo(p[0], p[1]); p = px(s * G.r_wall, G.baffle_z1); b.lineTo(p[0], p[1]); b.stroke(); b.lineWidth = 1.6 * dpr; }
         b.fillStyle = C.acc; p = px(s * 1.59, G.z_surf); var p2 = px(s * 1.91, G.z_surf); b.fillRect(Math.min(p[0], p2[0]), p[1] - 3 * dpr, Math.abs(p2[0] - p[0]), 5 * dpr);
       });
       b.setLineDash([2 * dpr, 2.5 * dpr]); b.lineWidth = 1.1 * dpr;
@@ -332,6 +344,7 @@
       if (D.viewer.variants[cur].restrictor !== false) { a = px(-G.r_face, G.z_plate + .05); c = px(G.r_face, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke(); }
       a = px(-G.r_wall, G.z_plate + .05); c = px(-G.r_face, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke();
       a = px(G.r_face, G.z_plate + .05); c = px(G.r_wall, G.z_plate + .05); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke();
+      if (G.cover_z) { b.setLineDash([5 * dpr, 2.5 * dpr]); b.lineWidth = 1.6 * dpr; a = px(-G.r_wall, G.cover_z + 0.01); c = px(G.r_wall, G.cover_z + 0.01); b.beginPath(); b.moveTo(a[0], a[1]); b.lineTo(c[0], c[1]); b.stroke(); }
       b.setLineDash([]);
       if (D.viewer.variants[cur].plates !== false) {
         b.strokeStyle = 'rgba(23,50,79,.35)'; b.lineWidth = 1 * dpr;
@@ -345,7 +358,7 @@
       }
       b.restore();
     }
-    var N = 1500, P = [];
+    var N = 1500, P = [], PKT = 1 / Math.tan(Math.PI / 3);   // plate pack: flow along 60-degree channels
     function seed(p) {
       for (var k = 0; k < 40; k++) {
         var r = (Math.random() * 2 - 1) * G.r_wall, z = zmin + Math.random() * (G.z_surf - zmin);
@@ -373,7 +386,8 @@
         var m = Math.hypot(s[0], s[1]);
         if (m < 2e-4) { p.age += 4; }
         var f = 3.6 * Math.sqrt(m) / Math.max(m, 1e-6);          // display speed ~ sqrt(real speed)
-        var nr = p.r + s[0] * f * dt, nz = p.z + s[1] * f * dt;
+        var inPk = D.viewer.variants[cur].plates !== false && p.z > G.z_pk0 && p.z < G.z_pk1;
+        var nr = p.r + (inPk ? s[1] * PKT : s[0]) * f * dt, nz = p.z + s[1] * f * dt;
         if (!inside(nr, nz)) { seed(p); continue; }
         var a = px(p.r, p.z), b = px(nr, nz);
         tc.moveTo(a[0], a[1]); tc.lineTo(b[0], b[1]);
@@ -381,32 +395,38 @@
       }
       tc.stroke();
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(bg, 0, 0); ctx.drawImage(trail, 0, 0);
+      var ff = fade0 ? Math.min(1, (performance.now() - fade0) / FADE) : 1;
+      if (ff < 1) { ctx.drawImage(prev, 0, 0); ctx.globalAlpha = ff * ff * (3 - 2 * ff); ctx.drawImage(bg, 0, 0); ctx.globalAlpha = 1; } else { fade0 = 0; ctx.drawImage(bg, 0, 0); }
+      ctx.drawImage(trail, 0, 0);
+    }
+    var prev = document.createElement('canvas'), fade0 = 0, FADE = 650, firstPaint = true, lastNums = [];
+    function countUp(el, txt) {
+      var m = /^(-?[\d.,]+)(.*)$/.exec(txt); if (!m) { el.textContent = txt; return; }
+      var to = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, suf = m[2], t0 = null;
+      function st(t) { if (!t0) t0 = t; var f = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - f, 3); el.textContent = (to * e).toFixed(dec) + suf; if (f < 1) requestAnimationFrame(st); else el.textContent = txt; }
+      requestAnimationFrame(st);
     }
     function setVariant(k) {
+      if (!firstPaint) { prev.width = bg.width; prev.height = bg.height; prev.getContext('2d').drawImage(bg, 0, 0); fade0 = performance.now(); }
       cur = k;
       Array.prototype.forEach.call(host.querySelectorAll('.tk-v button'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
       var v = D.viewer.variants[k];
       host.querySelector('.tk-note').innerHTML = v.note;
       var tb = host.querySelector('.tk-nums'); tb.innerHTML = '';
-      v.nums.forEach(function (n) { var d = document.createElement('div'); d.className = 'fact' + (n.bad ? ' bad' : ''); d.innerHTML = '<div class="v">' + n.v + '</div><div class="l">' + n.l + '</div>'; tb.appendChild(d); });
-      paintBg();
+      v.nums.forEach(function (n) { var d = document.createElement('div'); d.className = 'fact' + (n.bad ? ' bad' : ''); d.innerHTML = '<div class="v"></div><div class="l">' + n.l + '</div>'; tb.appendChild(d); var ve = d.querySelector('.v'); if (firstPaint) ve.textContent = n.v; else countUp(ve, n.v); });
+      var nt = host.querySelector('.tk-note');
+      [nt, tb].forEach(function (e) { e.classList.remove('tk-in'); void e.offsetWidth; e.classList.add('tk-in'); });
+      paintBg(); firstPaint = false;
+      if (!running) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(bg, 0, 0); }
       P.forEach(function (p) { seed(p); p.age = Math.random() * p.life; });
+      if (host._onVariant) host._onVariant();
     }
     Array.prototype.forEach.call(host.querySelectorAll('.tk-v button'), function (b) { b.addEventListener('click', function () { setVariant(b.getAttribute('data-k')); }); });
-    var pb = host.querySelector('.tk-pause'); if (pb) pb.addEventListener('click', function () { running = !running; pb.textContent = running ? 'Pause' : 'Play'; });
-    cv.addEventListener('click', function (e) {
-      var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin);
-      var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
-      if (hit && window.cfdSelect) window.cfdSelect(hit.id);
-    });
-    cv.addEventListener('mousemove', function (e) {
-      var rc = cv.getBoundingClientRect(), z = zmin + (rc.bottom - e.clientY) / rc.height * (zmax - zmin), lab = host.querySelector('.tk-hover');
-      var hit = null; D.viewer.zones.forEach(function (zn) { if (z >= zn.z0 && z < zn.z1) hit = zn; });
-      lab.textContent = hit ? hit.name + ' \u00b7 click to see why' : ''; cv.style.cursor = hit ? 'pointer' : 'default';
-    });
+    var pb = host.querySelector('.tk-pause'); function setPlay() { if (!pb) return; pb.classList.toggle('paused', !running); var sp = pb.querySelector('span'); if (sp) sp.textContent = running ? 'Pause' : 'Play'; pb.setAttribute('aria-label', running ? 'Pause the flow' : 'Play the flow'); } if (pb) pb.addEventListener('click', function () { running = !running; host._paused = !running; setPlay(); });
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { running = false; if (pb) pb.textContent = 'Play'; }
+    if (reduce) { running = false; } setPlay();
+    host._setVariant = function (k) { if (k !== cur) setVariant(k); };
+    host._onVariant = null;
     size(); setVariant(cur); window.addEventListener('resize', function () { size(); });
     raf = requestAnimationFrame(frame);
   }
@@ -428,43 +448,438 @@
       requestAnimationFrame(step);
     });
   }
-  function explorer(D) {
-    var pm = document.querySelector('#cfd-root .pm'); if (!pm) return;
-    var body = pm.querySelector('.pm-body'), cards = Array.prototype.slice.call(document.querySelectorAll('#cfd-root .pc'));
-    var ids = cards.map(function (c) { return c.getAttribute('data-p'); }), cur = -1, lastFocus = null;
-    function show(k) {
-      cur = (k + ids.length) % ids.length;
-      var src = document.getElementById('pd-' + ids[cur]); if (!src) return;
-      body.innerHTML = src.innerHTML;
-      Array.prototype.forEach.call(body.querySelectorAll('[data-chart]'), function (h) {
-        var s = D.charts[h.getAttribute('data-chart')]; if (!s) return;
-        if (s.type === 'bar') barChart(h, s); else lineChart(h, s);
+  function tv(D) {
+    var host = document.getElementById('cfd-tank'); if (!host || !host._tank) return;
+    var T = host._tank, G = D.geom, NS = 'http://www.w3.org/2000/svg';
+    var tk = host.querySelector('.tv-tank'), cv = tk.querySelector('canvas'), fill = tk.querySelector('.tv-fill'), lines = tk.querySelector('.tv-lines'), tag = tk.querySelector('.tv-tag');
+    var panes = {}; Array.prototype.forEach.call(host.querySelectorAll('.tx-pane'), function (p) { panes[p.getAttribute('data-pane')] = p; });
+    var lis = Array.prototype.slice.call(host.querySelectorAll('.tv-li'));
+    var NAME = {}; lis.forEach(function (b) { NAME[b.getAttribute('data-p')] = b.textContent.replace('\u2192', '').trim(); });
+    var mode = 'flow', sel = null, V3 = host._v3 || null;
+    // spotlights: [r, z, rx, ry] in metres, two per state (mirror pairs)
+    var SP = {
+      flow: [[0, 2.4, 7, 9], [0, 2.4, 7, 9]], none: [[0, 2.4, 0, 0], [0, 2.4, 0, 0]],
+      'c-pulse': [[0, -1.55, .75, .55], [0, -1.55, .75, .55]], 'c-inlet': [[0, -0.1, 2.3, .75], [0, -0.1, 2.3, .75]],
+      'c-bed': [[0, 1.25, 2.4, 1.45], [0, 1.25, 2.4, 1.45]], 'c-imp': [[0, 3.0, 1.35, .75], [0, 3.0, 1.35, .75]],
+      'c-ring': [[0, 4.45, 1.55, .7], [0, 4.45, 1.55, .7]], 'c-hop': [[-1.72, 4.25, .62, .95], [1.72, 4.25, .62, .95]],
+      'c-vent': [[-1.78, 5.07, .55, .38], [1.78, 5.07, .55, .38]], 'c-rest': [[0, 5.07, 1.85, .5], [0, 5.07, 1.85, .5]],
+      'c-plates': [[0, 5.9, 2.4, .8], [0, 5.9, 2.4, .8]], 'c-out': [[-1.75, 6.6, .5, .4], [1.75, 6.6, .5, .4]]
+    };
+    var TAGAT = { 'c-pulse': [.25, -1.75, 'R'], 'c-inlet': [1.3, .05, 'R'], 'c-bed': [1.3, 1.2, 'R'], 'c-imp': [.45, 3.3, 'R'], 'c-ring': [1.1, 4.58, 'R'],
+      'c-hop': [1.55, 3.85, 'L'], 'c-vent': [1.5, 5.3, 'L'], 'c-rest': [.6, 5.07, 'R'], 'c-plates': [1.0, 5.95, 'R'], 'c-out': [1.75, 6.66, 'L'] };
+    var spot = SP.flow.map(function (a) { return a.slice(); }), anim = null;
+    function applyMask() {
+      if (V3) return;
+      var d = T.dims(), m = spot.map(function (q) {
+        var c = T.pt(q[0], q[1]), rx = Math.max(.1, q[2] * d.s), ry = Math.max(.1, q[3] * d.s);
+        return 'radial-gradient(ellipse ' + rx.toFixed(1) + 'px ' + ry.toFixed(1) + 'px at ' + c[0].toFixed(1) + 'px ' + c[1].toFixed(1) + 'px, #000 62%, rgba(0,0,0,0) 100%)';
+      }).join(',');
+      cv.style.webkitMaskImage = m; cv.style.maskImage = m;
+    }
+    function spotTo(key, ms) {
+      var from = spot.map(function (a) { return a.slice(); }), to = SP[key], t0 = performance.now();
+      if (anim) cancelAnimationFrame(anim);
+      if (!ms) { spot = to.map(function (a) { return a.slice(); }); applyMask(); return; }
+      (function st(t) {
+        var f = Math.min(1, (t - t0) / ms), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+        spot = from.map(function (a, i) { return a.map(function (v, k) { return v + (to[i][k] - v) * e; }); });
+        applyMask(); if (f < 1) anim = requestAnimationFrame(st);
+      })(t0);
+    }
+    function el(tag, at, cls) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (cls) e.setAttribute('class', cls); return e; }
+    function P(r, z) { var p = T.pt(r, z); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+    function zf(r) { return G.zf0 + (G.r_face - r) * G.slope; }
+    function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    function draw() {
+      if (V3) return;
+      while (fill.firstChild) fill.removeChild(fill.firstChild); while (lines.firstChild) lines.removeChild(lines.firstChild);
+      var d = T.dims(); fill.setAttribute('width', d.w); fill.setAttribute('height', d.h); lines.setAttribute('width', d.w); lines.setAttribute('height', d.h);
+      var body = [[-G.r_pipe, G.z_pipe], [-G.r_pipe, G.z_cb], [-G.r_cb, G.z_cb], [-G.r_wall, G.z_d0], [-G.r_wall, G.z_surf], [G.r_wall, G.z_surf], [G.r_wall, G.z_d0], [G.r_cb, G.z_cb], [G.r_pipe, G.z_cb], [G.r_pipe, G.z_pipe]];
+      fill.appendChild(el('polygon', { points: body.map(function (q) { return P(q[0], q[1]); }).join(' '), fill: '#fbfcfe', stroke: 'none' }));
+      var grd = el('linearGradient', { id: 'tvw', x1: 0, y1: 0, x2: 0, y2: 1 }); grd.appendChild(el('stop', { offset: 0, 'stop-color': '#e9f1fa' })); grd.appendChild(el('stop', { offset: 1, 'stop-color': '#f7f9fc' }));
+      var defs = el('defs', {}); defs.appendChild(grd); fill.appendChild(defs);
+      fill.appendChild(el('rect', { x: T.pt(-G.r_wall, 0)[0], y: T.pt(0, G.z_surf)[1], width: T.pt(G.r_wall, 0)[0] - T.pt(-G.r_wall, 0)[0], height: T.pt(0, 2.5)[1] - T.pt(0, G.z_surf)[1], fill: 'url(#tvw)' }));
+      var hit = el('g', {}, 'tv-hit'), seq = 0;
+      function part(id) { var g = el('g', { 'data-p': id }, 'pt'); lines.appendChild(g); return g; }
+      function ln(g, pts, cls, delay) { var e = el('polyline', { points: pts.map(function (q) { return P(q[0], q[1]); }).join(' '), pathLength: 1 }, 'ln' + (cls ? ' ' + cls : '')); e.style.setProperty('--d', (delay != null ? delay : seq++ * .06) + 's'); g.appendChild(e); return e; }
+      function shape(g, pts) { g.appendChild(el('polygon', { points: pts.map(function (q) { return P(q[0], q[1]); }).join(' ') }, 'sh')); }
+      function fx(g, e, delay) { e.setAttribute('class', (e.getAttribute('class') || '') + ' fx'); e.style.setProperty('--d', delay + 's'); g.appendChild(e); return e; }
+      function hitbox(id, pts) { var e = el('polygon', { points: pts.map(function (q) { return P(q[0], q[1]); }).join(' '), 'data-p': id }); hit.appendChild(e); }
+      var s = d.s;
+      // body outline
+      var gb = el('g', {}, 'body'); lines.appendChild(gb);
+      [1, -1].forEach(function (k) { ln(gb, [[k * G.r_pipe, G.z_cb], [k * G.r_cb, G.z_cb], [k * G.r_wall, G.z_d0], [k * G.r_wall, G.z_surf + .08]], 'thick', 0); });
+      // pulsed inlet
+      var g = part('c-pulse'), zl = G.z_pipe - .42;
+      shape(g, [[-G.r_pipe, zl], [-G.r_pipe, G.z_cb], [G.r_pipe, G.z_cb], [G.r_pipe, zl]]);
+      ln(g, [[-G.r_pipe, zl], [-G.r_pipe, G.z_cb]], 'thick', .05); ln(g, [[G.r_pipe, zl], [G.r_pipe, G.z_cb]], 'thick', .05);
+      var vz = G.z_pipe - .22, vw = .2, vh = .12;
+      fx(g, el('polygon', { points: [P(-vw - .06, vz - vh), P(-vw - .06, vz + vh), P(vw + .06, vz - vh), P(vw + .06, vz + vh)].join(' '), fill: '#fff', stroke: '#17324f', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }), .25);
+      for (var c = 0; c < 3; c++) { var cy = zl + .14; var ch = el('polyline', { points: [P(-.09, cy), P(0, cy + .08), P(.09, cy)].join(' ') }, 'chev'); ch.style.animationDelay = (c * .25) + 's'; g.appendChild(ch); }
+      hitbox('c-pulse', [[-.45, zl - .1], [-.45, G.z_cb + .05], [.45, G.z_cb + .05], [.45, zl - .1]]);
+      // distributor plate
+      g = part('c-inlet'); var x0 = T.pt(-G.r_wall, 0)[0], x1 = T.pt(G.r_wall, 0)[0], py = T.pt(0, .02)[1], th = Math.max(3, .06 * s);
+      fx(g, el('rect', { x: x0, y: py - th / 2, width: x1 - x0, height: th, rx: 1 }, 'slat'), .3);
+      for (var hx = -G.r_wall + .14; hx < G.r_wall - .1; hx += .22) fx(g, el('circle', { cx: T.pt(hx, 0)[0], cy: py, r: Math.max(.8, th * .22), fill: '#fff' }), .55 + Math.abs(hx) * .08);
+      hitbox('c-inlet', [[-G.r_wall, -.22], [-G.r_wall, .2], [G.r_wall, .2], [G.r_wall, -.22]]);
+      // slag bed: graded grains
+      g = part('c-bed'); var R = rnd(7), z = .12;
+      shape(g, [[-G.r_wall, .05], [-G.r_wall, 2.5], [G.r_wall, 2.5], [G.r_wall, .05]]);
+      while (z < 2.45) {
+        var f = z / 2.5, gr = .085 - .055 * f, step = gr * 2.15;
+        for (var r = -G.r_wall + gr + R() * step * .5; r < G.r_wall - gr; r += step * (1 + R() * .35)) {
+          if (R() < f * .55) continue;
+          var p = T.pt(r + (R() - .5) * gr, z + (R() - .5) * gr * .8);
+          fx(g, el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: Math.max(.9, gr * s * (.75 + R() * .4)).toFixed(2) }, 'grain'), .2 + f * .7 + R() * .25);
+        }
+        z += step * .86;
+      }
+      ln(g, [[-G.r_wall, 2.5], [G.r_wall, 2.5]], 'ghost thin', .9).setAttribute('stroke-dasharray', '0.012 0.012');
+      hitbox('c-bed', [[-G.r_wall, .2], [-G.r_wall, 2.5], [G.r_wall, 2.5], [G.r_wall, .2]]);
+      // no impeller: ghost shaft + blades
+      g = part('c-imp');
+      fx(g, el('polyline', { points: [P(0, 3.95), P(0, 2.78)].join(' '), 'stroke-dasharray': '4 4' }, 'gh'), .5);
+      fx(g, el('ellipse', { cx: T.pt(-.3, 0)[0], cy: T.pt(0, 2.74)[1], rx: .28 * d.s, ry: .07 * d.s, 'stroke-dasharray': '3 3' }, 'gh'), .6);
+      fx(g, el('ellipse', { cx: T.pt(.3, 0)[0], cy: T.pt(0, 2.74)[1], rx: .28 * d.s, ry: .07 * d.s, 'stroke-dasharray': '3 3' }, 'gh'), .65);
+      hitbox('c-imp', [[-.9, 2.5], [-.9, 3.7], [.9, 3.7], [.9, 2.5]]);
+      // hoppers (pockets above the faces) + faces
+      g = part('c-hop');
+      [1, -1].forEach(function (k) {
+        shape(g, [[k * G.r_face, zf(G.r_face)], [k * G.r_wall, zf(G.r_wall)], [k * G.r_wall, G.z_plate], [k * G.r_face, G.z_plate]]);
+        ln(g, [[k * G.r_wall, zf(G.r_wall)], [k * G.r_ring, zf(G.r_ring)]], 'thick', .35);
+        ln(g, [[k * G.r_face, G.z_lb], [k * G.r_face, G.z_plate]], 'thin', .55);
+        hitbox('c-hop', [[k * G.r_face, zf(G.r_face) - .1], [k * G.r_wall, zf(G.r_wall) - .1], [k * G.r_wall, G.z_plate - .03], [k * G.r_face, G.z_plate - .03]]);
       });
-      play(body); pm.scrollTop = 0;
+      // ring opening: dimension across the gap
+      g = part('c-ring'); var zr = zf(G.r_ring) + .02;
+      ln(g, [[-G.r_ring + .04, zr], [G.r_ring - .04, zr]], 'thin', .7);
+      [1, -1].forEach(function (k) { ln(g, [[k * (G.r_ring - .16), zr + .08], [k * (G.r_ring - .04), zr], [k * (G.r_ring - .16), zr - .08]], 'thin', .8); fx(g, el('circle', { cx: T.pt(k * G.r_ring, 0)[0], cy: T.pt(0, zf(G.r_ring))[1], r: 3.2 }, 'slat'), .75); });
+      hitbox('c-ring', [[-G.r_ring, zr - .3], [-G.r_ring, zr + .3], [G.r_ring, zr + .3], [G.r_ring, zr - .3]]);
+      // restrictor plate: slats across the middle
+      g = part('c-rest'); var zp = G.z_plate + .05, sh2 = Math.max(2.5, .05 * s);
+      for (var sx = -G.r_face + .02; sx < G.r_face - .1; sx += .19) { var a1 = T.pt(sx, zp), a2 = T.pt(sx + .12, zp); fx(g, el('rect', { x: a1[0], y: a1[1] - sh2 / 2, width: a2[0] - a1[0], height: sh2, rx: .8 }, 'slat'), .8 + (sx + G.r_face) * .08); }
+      hitbox('c-rest', [[-G.r_face, zp - .18], [-G.r_face, zp + .18], [G.r_face, zp + .18], [G.r_face, zp - .18]]);
+      // hopper roofs: perforated, over the pockets
+      g = part('c-vent');
+      [1, -1].forEach(function (k) {
+        var b0 = T.pt(k > 0 ? G.r_face : -G.r_wall, zp), b1 = T.pt(k > 0 ? G.r_wall : -G.r_face, zp);
+        fx(g, el('rect', { x: b0[0], y: b0[1] - sh2 / 2, width: b1[0] - b0[0], height: sh2, rx: .8 }, 'slat'), .95);
+        for (var vx = G.r_face + .07; vx < G.r_wall - .04; vx += .1) { var q = T.pt(k * vx, zp); fx(g, el('circle', { cx: q[0], cy: q[1], r: Math.max(.6, sh2 * .28), fill: '#fff' }), 1.1); }
+        hitbox('c-vent', [[k * G.r_face, zp - .16], [k * G.r_face, zp + .16], [k * G.r_wall, zp + .16], [k * G.r_wall, zp - .16]]);
+      });
+      // settling plates
+      g = part('c-plates'); var pi = 0;
+      for (var xx = -2.4; xx < 2.0; xx += 0.24) {
+        var r0 = xx, r1 = xx + 0.65, zz0 = G.z_pk0, zz1 = G.z_pk1;
+        if (r1 < -G.r_wall || r0 > G.r_wall) continue;
+        var t0 = Math.max(0, (-G.r_wall - r0) / (r1 - r0)), t1 = Math.min(1, (G.r_wall - r0) / (r1 - r0));
+        ln(g, [[r0 + (r1 - r0) * t0, zz0 + (zz1 - zz0) * t0], [r0 + (r1 - r0) * t1, zz0 + (zz1 - zz0) * t1]], '', 1.0 + pi++ * .035);
+      }
+      if (G.baffle_r) [1, -1].forEach(function (k) { ln(g, [[k * G.baffle_r, G.z_plate + .03], [k * G.r_wall, G.baffle_z1]], 'thick', 1.25); });
+      if (G.cover_z) for (var cxx = -G.r_wall + .02; cxx < G.r_wall - .08; cxx += .16) { var c1 = T.pt(cxx, G.cover_z + .01), c2 = T.pt(cxx + .11, G.cover_z + .01); fx(g, el('rect', { x: c1[0], y: c1[1] - 1.2, width: c2[0] - c1[0], height: 2.4, rx: .6 }, 'slat'), 1.3 + (cxx + G.r_wall) * .05); }
+      hitbox('c-plates', [[-G.r_wall, G.z_pk0 - .05], [-G.r_wall, G.z_pk1 + .05], [G.r_wall, G.z_pk1 + .05], [G.r_wall, G.z_pk0 - .05]]);
+      // overflow trough
+      g = part('c-out');
+      [1, -1].forEach(function (k) {
+        var tr = [[k * 1.59, G.z_surf + .1], [k * 1.59, G.z_surf - .14], [k * 1.91, G.z_surf - .14], [k * 1.91, G.z_surf + .1]];
+        shape(g, tr); ln(g, tr, 'thick', 1.4);
+        hitbox('c-out', [[k * 1.45, G.z_surf - .3], [k * 1.45, G.z_surf + .25], [k * 2.05, G.z_surf + .25], [k * 2.05, G.z_surf - .3]]);
+      });
+      ln(gb, [[-G.r_wall + .02, G.z_surf - .03], [G.r_wall - .02, G.z_surf - .03]], 'ghost thin', 1.3).setAttribute('stroke-dasharray', '0.01 0.012');
+      lines.appendChild(hit);
+      Array.prototype.forEach.call(hit.childNodes, function (h) {
+        var id = h.getAttribute('data-p');
+        h.addEventListener('mouseenter', function () { hover(id); }); h.addEventListener('mouseleave', function () { hover(null); });
+        h.addEventListener('click', function () { select(id); });
+      });
+      mark();
     }
-    function open(id) {
-      var k = ids.indexOf(id); if (k < 0) return;
-      lastFocus = document.activeElement; show(k); pm.classList.add('on');
-      document.documentElement.style.overflow = 'hidden'; pm.querySelector('.pm-x').focus();
+    function mark() {
+      var on = sel || host.getAttribute('data-hov');
+      Array.prototype.forEach.call(lines.querySelectorAll('.pt'), function (g) { g.classList.toggle('hi', g.getAttribute('data-p') === on); });
+      lis.forEach(function (b) { b.classList.toggle('hi', b.getAttribute('data-p') === host.getAttribute('data-hov')); });
     }
-    function close() { pm.classList.remove('on'); document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-    window.cfdSelect = function (id) { open(id); };
-    cards.forEach(function (c) { c.addEventListener('click', function () { open(c.getAttribute('data-p')); }); });
-    pm.querySelector('.pm-x').addEventListener('click', close);
-    pm.querySelector('.pm-prev').addEventListener('click', function () { show(cur - 1); });
-    pm.querySelector('.pm-next').addEventListener('click', function () { show(cur + 1); });
-    pm.addEventListener('click', function (e) { if (e.target === pm) close(); });
-    document.addEventListener('keydown', function (e) {
-      if (!pm.classList.contains('on')) return;
-      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+    function hover(id) { if (mode !== 'parts' || sel) { host.removeAttribute('data-hov'); mark(); if (V3) V3.hover(null); return; } if (id) host.setAttribute('data-hov', id); else host.removeAttribute('data-hov'); mark(); if (V3) V3.hover(id); }
+    function placeTag() {
+      if (V3) return;
+      if (!sel) { tag.classList.remove('on'); return; }
+      var a = TAGAT[sel], p = T.pt(a[0], a[1]); tag.textContent = NAME[sel];
+      tag.style.top = (p[1] - 15) + 'px';
+      if (a[2] === 'R') { tag.style.right = ''; tag.style.left = (p[0] + 10) + 'px'; } else { tag.style.left = ''; tag.style.right = (T.dims().w - p[0] + 10) + 'px'; }
+      tag.classList.remove('on'); void tag.offsetWidth; tag.classList.add('on');
+    }
+    function show(key) {
+      Object.keys(panes).forEach(function (k) { panes[k].classList.toggle('on', k === key); });
+      var p = panes[key]; if (p) { play(p); Array.prototype.forEach.call(p.querySelectorAll('.tv-list li'), function (li, i) { li.style.animationDelay = (i * .04) + 's'; }); }
+    }
+    var mb = Array.prototype.slice.call(host.querySelectorAll('.tv-modes button')), bar = host.querySelector('.tv-bar');
+    function moveBar() { var b = mb.filter(function (x) { return x.getAttribute('data-mode') === mode; })[0]; if (!b) return; bar.style.width = b.offsetWidth + 'px'; bar.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
+    function setMode(m) {
+      if (m === mode && !sel) return;
+      mode = m; sel = null; host.removeAttribute('data-sel'); host.removeAttribute('data-hov'); host.setAttribute('data-mode', m);
+      mb.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); }); moveBar();
+      if (V3) V3.mode(m); else spotTo(m === 'flow' ? 'flow' : 'none', m === 'flow' ? 1100 : 700); placeTag(); mark();
+      show(m === 'flow' ? 'flow' : 'parts');
+    }
+    function select(id) {
+      if (!panes[id]) return;
+      if (mode !== 'parts') { mode = 'parts'; host.setAttribute('data-mode', 'parts'); mb.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === 'parts'); }); moveBar(); }
+      if (host._setVariant) host._setVariant('d01');
+      sel = id; host.setAttribute('data-sel', id); host.removeAttribute('data-hov');
+      if (V3) V3.select(id); else spotTo(id, 900); mark(); placeTag(); show(id);
+      if (window.innerWidth <= 1100) { var r = host.getBoundingClientRect(); if (r.top < -40 || r.top > 120) window.scrollTo({ top: window.scrollY + r.top - 12, behavior: 'smooth' }); }
+    }
+    window.cfdSelect = select;
+    mb.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+    Array.prototype.forEach.call(host.querySelectorAll('.tv-cta'), function (b) { b.addEventListener('click', function () { setMode('parts'); }); });
+    lis.forEach(function (b) {
+      var id = b.getAttribute('data-p');
+      b.addEventListener('mouseenter', function () { hover(id); }); b.addEventListener('mouseleave', function () { hover(null); });
+      b.addEventListener('focus', function () { hover(id); }); b.addEventListener('blur', function () { hover(null); });
+      b.addEventListener('click', function () { select(id); });
     });
+    Array.prototype.forEach.call(host.querySelectorAll('.tx-back'), function (b) { b.addEventListener('click', function () { setMode('parts'); }); });
+    Array.prototype.forEach.call(host.querySelectorAll('.tx-go'), function (b) { b.addEventListener('click', function () { select(b.getAttribute('data-go')); }); });
+    Array.prototype.forEach.call(host.querySelectorAll('.tx-sub'), function (tb) {
+      var pane = tb.parentNode;
+      Array.prototype.forEach.call(tb.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-sub');
+          Array.prototype.forEach.call(tb.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+          Array.prototype.forEach.call(pane.querySelectorAll('.tx-subp'), function (x) { var on = x.getAttribute('data-subp') === k; x.classList.toggle('on', on); if (on) play(x); });
+        });
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!sel) return; var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+      if (e.key === 'Escape') setMode('parts');
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var g = panes[sel].querySelectorAll('.tx-go'); for (var i = 0; i < g.length; i++) { var dir = g[i].textContent.indexOf('\u2192') >= 0 ? 'ArrowRight' : 'ArrowLeft'; if (dir === e.key) { select(g[i].getAttribute('data-go')); break; } } }
+    });
+    host._onSize = function () { draw(); applyMask(); placeTag(); moveBar(); if (V3) V3.resize(); };
+    if (V3) { host._pick = select; host._hov = hover; window.addEventListener('resize', function () { V3.resize(); moveBar(); }); }
+    draw(); applyMask(); moveBar();
+  }
+  function t3(D, done) {
+    var host = document.getElementById('cfd-tank'), L = window.T3, gl = document.getElementById('cfd-glb');
+    if (!host || !L || !gl || !host._tank) return done(false);
+    var view = host.querySelector('.tv-view'), flowCv = host.querySelector('.tv-tank canvas');
+    var renderer;
+    try { renderer = new L.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return done(false); }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputColorSpace = L.SRGBColorSpace;
+    renderer.toneMapping = L.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+    view.appendChild(renderer.domElement);
+    var scene = new L.Scene(), cam = new L.PerspectiveCamera(26, 1, 0.1, 200);
+    var pm = new L.PMREMGenerator(renderer); scene.environment = pm.fromScene(new L.RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+    scene.add(new L.HemisphereLight(0xffffff, 0xc9d2dc, 0.55));
+    var sun = new L.DirectionalLight(0xfff8ef, 2.4); sun.position.set(-7, 15, 11); scene.add(sun);
+    var fill = new L.DirectionalLight(0xdfe9f5, 0.6); fill.position.set(8, 4, 6); scene.add(fill);
+    var sh = document.createElement('canvas'); sh.width = sh.height = 256; var shx = sh.getContext('2d'), sg = shx.createRadialGradient(128, 128, 10, 128, 128, 128); sg.addColorStop(0, 'rgba(23,50,79,.28)'); sg.addColorStop(1, 'rgba(23,50,79,0)'); shx.fillStyle = sg; shx.fillRect(0, 0, 256, 256);
+    var shadow = new L.Mesh(new L.CircleGeometry(4.2, 48), new L.MeshBasicMaterial({ map: new L.CanvasTexture(sh), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.005; shadow.scale.set(1, 0.6, 1); scene.add(shadow);
+    var root = new L.Group(); var outer = new L.Group(); outer.rotation.y = Math.PI; outer.add(root); scene.add(outer);
+    var G = D.geom, YD = 2.55;
+    var PART = { inlet: 'c-pulse', distributor: 'c-inlet', ring_shelf: 'c-ring', louvred_faces: 'c-hop', hopper_seams: 'c-hop', purge_ports: 'c-hop', floor_draw: 'c-hop', hopper_roofs: 'c-vent', restrictor: 'c-rest', plate_pack: 'c-plates', wall_baffle: 'c-plates', pack_cover: 'c-plates', launder: 'c-out', outlet: 'c-out' };
+    var COL = { cone: 0xd8d0c0, shell: 0xd8d0c0, rim: 0xc4bba9, legs: 0x6c757f, inlet: 0x5f7ea3, distributor: 0x46525e, ring_shelf: 0x7d8995, louvred_faces: 0x93a0ad, hopper_seams: 0x7d8995, purge_ports: 0x5f6a75, floor_draw: 0x5f6a75, hopper_roofs: 0x6f7c89, restrictor: 0x4a5865, plate_pack: 0xaab6c2, wall_baffle: 0x6f7c89, pack_cover: 0x8d99a5, launder: 0x7d8a97, outlet: 0x7d8a97 };
+    var meshes = [], byPart = {}, ACC = new L.Color(0x2f5fa3), INK = 0x17324f;
+    function addMesh(m, name) {
+      var pid = PART[name] || null, c = COL[name] != null ? COL[name] : 0xb0b8c0;
+      m.material = new L.MeshStandardMaterial({ color: c, roughness: name === 'cone' || name === 'shell' || name === 'rim' ? 0.75 : 0.45, metalness: name === 'cone' || name === 'shell' || name === 'rim' ? 0.0 : 0.35, side: L.DoubleSide });
+      m.userData = { pid: pid, base: new L.Color(c) };
+      var eg = new L.LineSegments(new L.EdgesGeometry(m.geometry, 28), new L.LineBasicMaterial({ color: INK, transparent: true, opacity: name === 'plate_pack' || name === 'louvred_faces' ? 0.16 : 0.3 }));
+      m.add(eg); m.userData.edge = eg;
+      meshes.push(m); if (pid) (byPart[pid] = byPart[pid] || []).push(m);
+    }
+    // slag bed: half cylinder with grain texture on the cut face and the top
+    function grainTex(w, h, big, small, seed) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.fillStyle = '#8f8576'; x.fillRect(0, 0, w, h);
+      var r = seed; function R() { r = (r * 16807) % 2147483647; return (r - 1) / 2147483646; }
+      for (var i = 0; i < w * h / 26; i++) { var yy = R(), rad = small + (big - small) * Math.pow(yy, 1.6) * (0.7 + R() * 0.5), g = 110 + R() * 70 | 0;
+        x.fillStyle = 'rgb(' + (g + 14) + ',' + (g + 6) + ',' + (g - 8) + ')'; x.beginPath(); x.arc(R() * w, yy * h, rad, 0, 6.283); x.fill(); }
+      var t = new L.CanvasTexture(c); t.colorSpace = L.SRGBColorSpace; t.anisotropy = 4; return t;
+    }
+    var bedH = 2.45, bed = new L.Group(), R0 = G.r_wall - 0.01;
+    var face = new L.Mesh(new L.PlaneGeometry(2 * R0, bedH), new L.MeshStandardMaterial({ map: grainTex(1024, 640, 7, 1.6, 11), roughness: 0.95 }));
+    face.position.set(0, YD + 0.16 + bedH / 2, -0.004); face.rotation.y = 0; bed.add(face);
+    var topT = grainTex(1024, 512, 2.2, 1.2, 5); var top = new L.Mesh(new L.CircleGeometry(R0, 64, 0, Math.PI), new L.MeshStandardMaterial({ map: topT, roughness: 0.95, side: L.DoubleSide }));
+    top.rotation.x = -Math.PI / 2; top.position.set(0, YD + 0.16 + bedH, 0); bed.add(top);
+    face.userData = top.userData = { pid: 'c-bed', base: new L.Color(0xffffff), bed: 1 };
+    face.material.color = new L.Color(0xffffff); top.material.color = new L.Color(0xffffff);
+    meshes.push(face, top); byPart['c-bed'] = [face, top]; scene.add(bed);
+    // open core (no impeller): faint column, shown when picked
+    var core = new L.Mesh(new L.CylinderGeometry(0.95, 0.95, 1.5, 48, 1, true, 0, Math.PI), new L.MeshBasicMaterial({ color: ACC, transparent: true, opacity: 0, side: L.DoubleSide, depthWrite: false }));
+    core.position.set(0, YD + 3.25, 0); core.rotation.y = Math.PI / 2; core.userData = { pid: 'c-imp', core: 1 }; scene.add(core); byPart['c-imp'] = [core];
+    // flow plane on the cut face, fed by the 2D flow canvas
+    var zmin = G.z_pipe, zmax = G.z_surf + 0.15, rmax = 2.12;
+    var fc = document.createElement('canvas'), fx = fc.getContext('2d'), ftex = new L.CanvasTexture(fc); ftex.colorSpace = L.SRGBColorSpace;
+    var plane = new L.Mesh(new L.PlaneGeometry(2 * rmax, zmax - zmin), new L.MeshBasicMaterial({ map: ftex, transparent: true, opacity: 1, depthWrite: false, toneMapped: false }));
+    plane.material.side = L.DoubleSide; plane.scale.x = -1;
+    plane.position.set(0, YD + (zmin + zmax) / 2, 0.012); plane.renderOrder = 5; scene.add(plane);
+    var water = { a: 0, to: 0, spots: null };
+    // 3D streaks: the axisymmetric field swept around the axis through the kept half of the tank
+    var PK3 = 1 / Math.tan(Math.PI / 3), T = host._tank, NP = window.innerWidth < 700 ? 1800 : 2800, TL = 12, REC = 2;
+    var P3 = { r: new Float32Array(NP), th: new Float32Array(NP), z: new Float32Array(NP), age: new Float32Array(NP), life: new Float32Array(NP), spd: new Float32Array(NP), h: new Float32Array(NP * TL * 3) };
+    var sgeo = new L.BufferGeometry(), spos = new Float32Array(NP * (TL - 1) * 6), scol = new Float32Array(NP * (TL - 1) * 8);
+    sgeo.setAttribute('position', new L.BufferAttribute(spos, 3)); sgeo.setAttribute('color', new L.BufferAttribute(scol, 4));
+    var smat = new L.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, opacity: 1, toneMapped: false });
+    var streaks = new L.LineSegments(sgeo, smat); streaks.frustumCulled = false; streaks.renderOrder = 4; scene.add(streaks);
+    var hgeo = new L.BufferGeometry(), hpos = new Float32Array(NP * 3), hcol = new Float32Array(NP * 4);
+    hgeo.setAttribute('position', new L.BufferAttribute(hpos, 3)); hgeo.setAttribute('color', new L.BufferAttribute(hcol, 4));
+    var hmat = new L.PointsMaterial({ size: 2.6, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false, toneMapped: false });
+    var heads = new L.Points(hgeo, hmat); heads.frustumCulled = false; heads.renderOrder = 4; scene.add(heads);
+    var flow3 = { a: 1, to: 1 }, frameN = 0, bedA = 1;
+    function inSpots(r, z) { if (!water.spots) return true; for (var i = 0; i < water.spots.length; i++) { var q = water.spots[i], dr = (r - Math.abs(q[0])) / q[2], dz = (z - q[1]) / q[3]; if (dr * dr + dz * dz < 1) return true; } return false; }
+    function seed3(i) {
+      for (var k = 0; k < 40; k++) {
+        var r = G.r_wall * Math.sqrt(Math.random()), z = zmin + Math.random() * (G.z_surf - zmin);
+        if (Math.random() < 0.06) { r = G.r_pipe * Math.sqrt(Math.random()); z = G.z_pipe + 0.02 + Math.random() * 0.3; }
+        if (!T.inside(r, z) || !T.vel(r, z) || !inSpots(r, z)) continue;
+        P3.r[i] = r; P3.z[i] = z; P3.th[i] = Math.PI + Math.random() * Math.PI; P3.age[i] = 0; P3.life[i] = 90 + Math.random() * 200;
+        var x = r * Math.cos(P3.th[i]), y = YD + z, zz = r * Math.sin(P3.th[i]);
+        for (var j = 0; j < TL; j++) { var o = (i * TL + j) * 3; P3.h[o] = x; P3.h[o + 1] = y; P3.h[o + 2] = zz; }
+        return;
+      }
+      P3.life[i] = 0;
+    }
+    for (var ii = 0; ii < NP; ii++) { seed3(ii); P3.age[ii] = Math.random() * P3.life[ii]; }
+    var LO = Math.log(0.001), HI = Math.log(0.25), C0 = [0.42, 0.62, 0.88], C1 = [0.16, 0.34, 0.62], C2 = [0.07, 0.17, 0.28];
+    function stepStreaks(dt) {
+      var rec = (frameN++ % REC) === 0, ci = 0, pi = 0;
+      for (var i = 0; i < NP; i++) {
+        if (P3.life[i] <= 0 || P3.age[i] > P3.life[i]) seed3(i);
+        var r = P3.r[i], z = P3.z[i], v = T.vel(r, z);
+        if (!v) { seed3(i); v = T.vel(P3.r[i], P3.z[i]); if (!v) continue; r = P3.r[i]; z = P3.z[i]; }
+        var m = Math.hypot(v[0], v[1]); P3.spd[i] = m;
+        var f = 5.2 * Math.sqrt(m) / Math.max(m, 1e-6), nr, nz = z + v[1] * f * dt;
+        if (z > G.z_pk0 && z < G.z_pk1) {
+          var cx = r * Math.cos(P3.th[i]) - v[1] * PK3 * f * dt, cz = r * Math.sin(P3.th[i]);
+          nr = Math.hypot(cx, cz); P3.th[i] = Math.atan2(cz, cx); if (P3.th[i] > 0) P3.th[i] -= 2 * Math.PI; if (P3.th[i] < -Math.PI) P3.th[i] += 2 * Math.PI; P3.th[i] += 2 * Math.PI;
+        } else nr = r + v[0] * f * dt;
+        if (nr < 0) nr = -nr;
+        if (!T.inside(nr, nz) || (water.spots && !inSpots(nr, nz))) { P3.age[i] = P3.life[i] + 1; continue; }
+        if (m < 2e-4) P3.age[i] += 3;
+        P3.r[i] = nr; P3.z[i] = nz; P3.age[i] += 1;
+        var b = i * TL * 3, x = nr * Math.cos(P3.th[i]), y = YD + nz, zz = nr * Math.sin(P3.th[i]);
+        if (rec) { for (var j = TL - 1; j > 0; j--) { var o = b + j * 3; P3.h[o] = P3.h[o - 3]; P3.h[o + 1] = P3.h[o - 2]; P3.h[o + 2] = P3.h[o - 1]; } }
+        P3.h[b] = x; P3.h[b + 1] = y; P3.h[b + 2] = zz;
+      }
+      for (var i2 = 0; i2 < NP; i2++) {
+        var bb = i2 * TL * 3, t = Math.max(0, Math.min(1, (Math.log(Math.max(P3.spd[i2], 1e-4)) - LO) / (HI - LO))), c;
+        c = t < .55 ? [C0[0] + (C1[0] - C0[0]) * t / .55, C0[1] + (C1[1] - C0[1]) * t / .55, C0[2] + (C1[2] - C0[2]) * t / .55] : [C1[0] + (C2[0] - C1[0]) * (t - .55) / .45, C1[1] + (C2[1] - C1[1]) * (t - .55) / .45, C1[2] + (C2[2] - C1[2]) * (t - .55) / .45];
+        var life = P3.life[i2], ag = P3.age[i2], fa = life > 0 ? Math.min(1, ag / 12, (life - ag) / 20) : 0; if (fa < 0) fa = 0;
+        for (var k2 = 0; k2 < TL - 1; k2++) {
+          var a0 = fa * (1 - k2 / (TL - 1)), a1 = fa * (1 - (k2 + 1) / (TL - 1)), o0 = bb + k2 * 3, o1 = o0 + 3;
+          spos[pi++] = P3.h[o0]; spos[pi++] = P3.h[o0 + 1]; spos[pi++] = P3.h[o0 + 2]; spos[pi++] = P3.h[o1]; spos[pi++] = P3.h[o1 + 1]; spos[pi++] = P3.h[o1 + 2];
+          scol[ci++] = c[0]; scol[ci++] = c[1]; scol[ci++] = c[2]; scol[ci++] = a0; scol[ci++] = c[0]; scol[ci++] = c[1]; scol[ci++] = c[2]; scol[ci++] = a1;
+        }
+        var hp = i2 * 3, hc = i2 * 4; hpos[hp] = P3.h[bb]; hpos[hp + 1] = P3.h[bb + 1]; hpos[hp + 2] = P3.h[bb + 2]; hcol[hc] = c[0]; hcol[hc + 1] = c[1]; hcol[hc + 2] = c[2]; hcol[hc + 3] = fa;
+      }
+      sgeo.attributes.position.needsUpdate = true; sgeo.attributes.color.needsUpdate = true; hgeo.attributes.position.needsUpdate = true; hgeo.attributes.color.needsUpdate = true;
+    }
+    function reseedAll() { for (var i = 0; i < NP; i++) { seed3(i); P3.age[i] = Math.random() * P3.life[i] * 0.6; } }
+    var SPOT = { 'c-pulse': [[0, -1.55, .75, .6]], 'c-inlet': [[0, -0.1, 2.3, .8]], 'c-bed': [[0, 1.25, 2.4, 1.5]], 'c-imp': [[0, 3.0, 1.4, .8]], 'c-ring': [[0, 4.45, 1.6, .7]],
+      'c-hop': [[-1.72, 4.25, .65, 1.0], [1.72, 4.25, .65, 1.0]], 'c-vent': [[-1.78, 5.07, .6, .4], [1.78, 5.07, .6, .4]], 'c-rest': [[0, 5.07, 1.9, .55]], 'c-plates': [[0, 5.9, 2.4, .85]], 'c-out': [[-1.75, 6.6, .55, .45], [1.75, 6.6, .55, .45]] };
+    function paintFlow() {
+      if (fc.width !== flowCv.width || fc.height !== flowCv.height) { fc.width = flowCv.width; fc.height = flowCv.height; }
+      fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, fc.width, fc.height); fx.drawImage(flowCv, 0, 0);
+      if (water.spots) {
+        var m = document.createElement('canvas'); m.width = fc.width; m.height = fc.height; var mx = m.getContext('2d'), sx = fc.width / (2 * rmax);
+        water.spots.forEach(function (q) { var cx = fc.width / 2 + q[0] * sx, cy = fc.height - (q[1] - zmin) * sx, rx = q[2] * sx, ry = q[3] * sx;
+          mx.save(); mx.translate(cx, cy); mx.scale(rx, ry); var g = mx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(.62, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = g; mx.beginPath(); mx.arc(0, 0, 1, 0, 6.283); mx.fill(); mx.restore(); });
+        fx.globalCompositeOperation = 'destination-in'; fx.drawImage(m, 0, 0); fx.globalCompositeOperation = 'source-over';
+      }
+      ftex.needsUpdate = true;
+    }
+    var ctr = new L.OrbitControls(cam, renderer.domElement); ctr.enableZoom = false; ctr.enablePan = false; ctr.enableDamping = true; ctr.dampingFactor = 0.08; ctr.rotateSpeed = 0.6;
+    ctr.minAzimuthAngle = -1.2; ctr.maxAzimuthAngle = 1.2; ctr.minPolarAngle = 0.75; ctr.maxPolarAngle = 1.85;
+    var interacting = false, lastUser = 0; ctr.addEventListener('start', function () { interacting = true; tw = null; }); ctr.addEventListener('end', function () { interacting = false; lastUser = performance.now(); });
+    var W = 1, H = 1, t0 = performance.now();
+    var SHOT = { flat: [0, 5.05, 0, 10.6, 0, 0], flow: [0, 5.05, -0.6, 10.9, 24, 9], parts: [0, 5.1, -0.6, 10.9, 26, 9],
+      'c-pulse': [-0.5, 0.95, -0.3, 3.4, 40, 12], 'c-inlet': [0, 2.66, -0.5, 2.6, 24, 6], 'c-bed': [0, 3.85, -0.5, 5.6, 22, 12], 'c-imp': [0, 5.8, -0.5, 4.8, 20, 8],
+      'c-ring': [0, 7.0, -0.8, 4.8, 22, 16], 'c-hop': [-1.3, 7.0, -0.8, 3.6, 36, 12], 'c-vent': [-1.4, 7.6, -0.8, 3.2, 32, 30], 'c-rest': [0, 7.62, -0.8, 4.6, 22, 30],
+      'c-plates': [0, 8.45, -0.8, 4.4, 26, 12], 'c-out': [-1.6, 9.2, -0.6, 2.6, 34, 26] };
+    var TAG = { 'c-pulse': [0.25, 0.75, 0], 'c-inlet': [1.1, 2.6, 0], 'c-bed': [1.0, 3.6, 0], 'c-imp': [0.6, 5.9, 0], 'c-ring': [1.1, 7.13, 0], 'c-hop': [-1.75, 7.0, 0], 'c-vent': [-1.75, 7.62, 0], 'c-rest': [0.6, 7.62, 0], 'c-plates': [0.9, 8.45, 0], 'c-out': [-1.75, 9.25, 0] };
+    function frameFor(k) {
+      var s = SHOT[k], tg = new L.Vector3(s[0], s[1], s[2]), h = s[3], fov = cam.fov * Math.PI / 180, asp = W / H;
+      var d = Math.max(h / 2 / Math.tan(fov / 2), (h * 0.62) / 2 / Math.tan(fov / 2) / asp) * (k === 'flow' || k === 'parts' ? 1 : 1.25);
+      var az = s[4] * Math.PI / 180, el = s[5] * Math.PI / 180;
+      return { t: tg, p: new L.Vector3(tg.x + d * Math.sin(az) * Math.cos(el), tg.y + d * Math.sin(el), tg.z + d * Math.cos(az) * Math.cos(el)) };
+    }
+    var tw = null, shot = 'flow', swPrev = 0, YA = new L.Vector3(0, 1, 0);
+    function fly(k, ms) { shot = k; swPrev = Math.sin((performance.now() - t0) / 5200) * (k === 'flat' ? 0.04 : 0.1); var f = frameFor(k); if (!ms) { cam.position.copy(f.p); ctr.target.copy(f.t); ctr.update(); tw = null; return; } tw = { p0: cam.position.clone(), t0: ctr.target.clone(), p1: f.p, t1: f.t, s: performance.now(), ms: ms }; }
+    function ease(f) { return f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; }
+    var hov = null, sel = null, tagEl = host.querySelector('.tv-tag'); view.appendChild(tagEl);
+    function paint() {
+      meshes.forEach(function (m) {
+        var u = m.userData; if (!u || u.core) return; var on = u.pid && (u.pid === sel || (!sel && u.pid === hov)), mat = m.material;
+        if (u.bed) { mat.emissive = new L.Color(on ? 0x2f5fa3 : 0); mat.emissiveIntensity = on ? (sel ? .22 : .15) : 0; return; }
+        mat.color.copy(u.base); if (on) mat.color.lerp(new L.Color(0x9cc0ea), sel ? .55 : .35);
+        mat.emissive.set(on ? 0x2f5fa3 : 0); mat.emissiveIntensity = on ? (sel ? .38 : .22) : 0;
+        if (u.edge) { u.edge.material.color.set(on ? 0x2f5fa3 : INK); u.edge.material.opacity = on ? .75 : (sel ? .12 : (m.userData.pid === 'c-plates' || m.userData.pid === 'c-hop' ? .16 : .3)); }
+      });
+      core.material.opacity = sel === 'c-imp' ? .16 : (hov === 'c-imp' && !sel ? .1 : 0);
+    }
+    var mode = 'flow', want = { flow: 1 }, flat = false, flatBtn = host.querySelector('.tv-flat');
+    function setFlat(on) { flat = on; if (flatBtn) { flatBtn.classList.toggle('on', on); flatBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); var sp = flatBtn.querySelector('span'); if (sp) sp.textContent = on ? 'Show in 3D' : 'Show the cut face'; } water.to = mode === 'flow' && on ? 1 : 0; if (mode === 'flow') fly(on ? 'flat' : 'flow', 1100); }
+    if (flatBtn) flatBtn.addEventListener('click', function () { setFlat(!flat); });
+    var waterBtn = host.querySelector('.tv-water');
+    function setWater(on) { var sp0 = water.spots; water.spots = sel && mode !== 'flow' ? SPOT[sel] : null; flow3.to = on ? 1 : 0; water.to = (mode === 'flow' && flat) ? 1 : 0; if (sp0 !== water.spots) reseedAll(); if (waterBtn) { waterBtn.classList.toggle('on', on); waterBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); var sp = waterBtn.querySelector('span'); if (sp) sp.textContent = on ? 'Hide the water' : 'Show the water'; } }
+    if (waterBtn) waterBtn.addEventListener('click', function () { setWater(water.to < .5); });
+    host._onVariant = function () { reseedAll(); };
+    var V3 = {
+      mode: function (m) { mode = m; sel = null; hov = null; paint(); if (m !== 'flow') flat = false; setFlat(flat && m === 'flow'); fly(m === 'flow' ? (flat ? 'flat' : 'flow') : 'parts', 1300); setWater(m === 'flow'); tagEl.classList.remove('on'); },
+      select: function (id) { mode = 'parts'; sel = id; hov = null; paint(); fly(id, 1400); setWater(false); tagEl.textContent = (host.querySelector('.tv-li[data-p="' + id + '"] span') || {}).textContent || ''; tagEl.classList.remove('on'); void tagEl.offsetWidth; setTimeout(function () { if (sel === id) tagEl.classList.add('on'); }, 900); },
+      hover: function (id) { hov = id; paint(); },
+      resize: resize
+    };
+    function resize() {
+      var stk = window.innerWidth <= 1100; W = view.clientWidth || 600; H = Math.round(stk ? Math.min(window.innerHeight * 0.62, 640) : Math.min(window.innerHeight - 150, 800)); H = Math.max(H, 380);
+      view.style.height = H + 'px'; renderer.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); if (!tw) fly(shot, 0);
+    }
+    // picking
+    var ray = new L.Raycaster(), ptr = new L.Vector2(), down = null;
+    function pick(e) {
+      var r = renderer.domElement.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, cam);
+      var hit = ray.intersectObjects(meshes, false); for (var i = 0; i < hit.length; i++) { var u = hit[i].object.userData; if (u && u.pid) return u.pid; if (u && !u.pid) return null; } return null;
+    }
+    renderer.domElement.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', function (e) { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; down = null; if (mode !== 'parts') return; var id = pick(e); if (id && host._pick) host._pick(id); });
+    renderer.domElement.addEventListener('pointermove', function (e) { if (mode !== 'parts' || sel || interacting || e.pointerType === 'touch') return; var id = pick(e); renderer.domElement.style.cursor = id ? 'pointer' : 'grab'; if (id !== hov && host._hov) host._hov(id); });
+    renderer.domElement.addEventListener('pointerleave', function () { if (host._hov && !sel) host._hov(null); });
+    var visible = true; if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(view);
+    function loop(t) {
+      requestAnimationFrame(loop); if (!visible) return;
+      if (tw) { var f = Math.min(1, (t - tw.s) / tw.ms), e = ease(f); cam.position.lerpVectors(tw.p0, tw.p1, e); ctr.target.lerpVectors(tw.t0, tw.t1, e); if (f >= 1) tw = null; }
+      else if (!interacting && t - lastUser > 2500 && !host._paused) { var sw = Math.sin((t - t0) / 5200) * (shot === 'flat' ? 0.04 : 0.1), off = cam.position.clone().sub(ctr.target); off.applyAxisAngle(YA, sw - swPrev); cam.position.copy(ctr.target).add(off); swPrev = sw; }
+      var dtl = Math.min(0.1, (t - (loop._t || t)) / 1000 || 0.016), kf = 1 - Math.exp(-dtl * 5);
+      water.a += (water.to - water.a) * kf; plane.material.opacity = water.a; plane.visible = water.a > 0.01;
+      flow3.a += (flow3.to * (flat ? 0 : 1) - flow3.a) * kf; smat.opacity = flow3.a; hmat.opacity = flow3.a; streaks.visible = heads.visible = flow3.a > 0.01;
+      var bt = (mode === 'flow' && !flat) ? 0.3 : (flow3.to > 0 && (sel === 'c-bed' || sel === 'c-inlet' || sel === 'c-imp')) ? 0.35 : 1; bedA += (bt - bedA) * kf; face.material.opacity = top.material.opacity = bedA; face.material.transparent = top.material.transparent = bedA < 0.99; face.material.depthWrite = top.material.depthWrite = bedA > 0.99;
+      if (streaks.visible && T.running()) stepStreaks(Math.min(0.05, dtl)); loop._t = t;
+      if (plane.visible) paintFlow();
+      ctr.enabled = !tw; ctr.update(); renderer.render(scene, cam);
+      if (sel && tagEl.classList.contains('on')) { var a = TAG[sel], v = new L.Vector3(a[0], a[1], a[2]).project(cam); var tw2 = tagEl.offsetWidth || 120; tagEl.style.left = Math.max(10, Math.min(W - tw2 - 10, (v.x + 1) / 2 * W + 14)) + 'px'; tagEl.style.top = Math.max(10, Math.min(H - 40, (1 - v.y) / 2 * H - 14)) + 'px'; }
+    }
+    // load model
+    var bin = atob(gl.textContent.trim()), buf = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    var ld = new L.GLTFLoader(); ld.setMeshoptDecoder(L.MeshoptDecoder);
+    ld.parse(buf.buffer, '', function (g) {
+      g.scene.traverse(function (o) { if (o.isMesh) { var n = o, nm = ''; while (n && !nm) { if (n.name && COL[n.name] != null) nm = n.name; n = n.parent; } addMesh(o, nm); } });
+      root.add(g.scene); host.classList.add('is3d'); resize(); fly('flow', 0); paint(); setWater(true); requestAnimationFrame(loop); done(V3);
+    }, function (err) { if (window.console) console.error(err); done(false); });
   }
   function init() {
     var root = document.getElementById('cfd-root'); if (!root || root._init) return; root._init = 1;
     var D = JSON.parse(document.getElementById('cfd-data').textContent);
-    try { explorer(D); } catch (e) { if (window.console) console.error(e); }
     try { charts(D); } catch (e) { if (window.console) console.error(e); }
     try { tank(D); } catch (e) { if (window.console) console.error(e); }
+    var host = document.getElementById('cfd-tank'), go2d = function () { try { tv(D); } catch (e) { if (window.console) console.error(e); } };
+    var ok3d = false; try { var tc = document.createElement('canvas'); ok3d = !!(window.WebGLRenderingContext && (tc.getContext('webgl2') || tc.getContext('webgl'))); } catch (e) {}
+    if (!ok3d || !host || !document.getElementById('cfd-glb')) return go2d();
+    host.classList.add('loading3d');
+    var start3 = function () { try { t3(D, function (v) { host.classList.remove('loading3d'); if (v) host._v3 = v; go2d(); }); } catch (e) { if (window.console) console.error(e); host.classList.remove('loading3d'); go2d(); } };
+    if (window.T3) return start3();
+    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=1'; sc.onload = start3;
+    sc.onerror = function () { host.classList.remove('loading3d'); go2d(); };
+    document.head.appendChild(sc);
   }
   document.addEventListener('olx:unlocked', function () { setTimeout(init, 30); });
   if (document.getElementById('cfd-root')) init();
