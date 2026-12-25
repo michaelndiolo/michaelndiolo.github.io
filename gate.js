@@ -37,9 +37,9 @@
 
   function mountFrame(el, html) {
     el.classList.add('open');
-    var vhtml = '<div class="viewer on"><div class="vbar"><span>Drag to turn, scroll to zoom, click any part to read about it. Best on a laptop or larger screen.</span>' +
+    var vhtml = '<div class="viewer on"><div class="vbar"><span>' + (el.getAttribute('data-cap') || 'Drag to turn, scroll to zoom, click a part to read about it.') + '</span>' +
       '<span><button type="button" class="vfs">Full screen</button></span></div>' +
-      '<iframe title="OlivAir 3D models" sandbox="allow-scripts"></iframe></div>';
+      '<iframe title="Interactive model" sandbox="allow-scripts"></iframe></div>';
     var teaser = el.querySelector('.lb-quiet, .lb-3d');
     if (teaser) { teaser.outerHTML = vhtml; el.classList.add('inpage'); } else el.innerHTML = vhtml;
     var v = el.querySelector('.viewer'), f = el.querySelector('iframe'), btn = el.querySelector('.vfs');
@@ -75,7 +75,7 @@
       c._mount = function () {
         if (c._done || !curKey) return; c._done = true;
         c.innerHTML = '<p class="d3d-wait">Loading the 3D model...</p>';
-        decrypt(curKey, 'assets/x-3d.enc').then(function (h) { c.innerHTML = ''; mountFrame(c, h); })
+        decrypt(curKey, c.getAttribute('data-src') || 'assets/x-3d.enc').then(function (h) { c.innerHTML = ''; mountFrame(c, h); })
           .catch(function () { c._done = false; c.innerHTML = '<p class="d3d-wait">Could not load the 3D model. Please try again.</p>'; });
       };
     });
@@ -88,7 +88,8 @@
     Array.prototype.forEach.call(par.children, function (b) { b.classList.toggle('on', b === t); });
     if (par.classList.contains('dtabs')) {
       var k = t.getAttribute('data-t');
-      Array.prototype.forEach.call(root.querySelectorAll('.dpanel'), function (p) { p.classList.toggle('on', p.getAttribute('data-p') === k); });
+      Array.prototype.forEach.call(root.querySelectorAll('.dpanel'), function (p) { var on = p.getAttribute('data-p') === k; p.classList.toggle('on', on); if (on) { var c3 = p.querySelector('.d3d'); if (c3 && c3._mount) c3._mount(); } });
+      window.dispatchEvent(new Event('resize'));
     } else {
       var m = t.getAttribute('data-m');
       Array.prototype.forEach.call(root.querySelectorAll('.dview'), function (p) { p.classList.toggle('on', p.getAttribute('data-v') === m); });
@@ -104,6 +105,7 @@
       el.innerHTML = html;
       Array.prototype.forEach.call(el.querySelectorAll('.reveal'), function (n) { n.classList.add('in'); });
       wire3d(el);
+      Array.prototype.forEach.call(el.querySelectorAll('.d3d[data-auto]'), function (c) { if (c._mount) c._mount(); });
     }
   }
 

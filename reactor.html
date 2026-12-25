@@ -3,15 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moved - Michael Ndiolo</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://michaelndiolo.github.io/mine-drainage.html">
-<meta http-equiv="refresh" content="0; url=mine-drainage.html">
-<link rel="stylesheet" href="style.css?v=20261125e">
+<title>The pulsed-bed reactor - Michael Ndiolo</title>
+<meta name="description" content="A reactor for acid mine water. Water lifts a bed of crushed stone in pulses so the grains rub clean. It can run on five different stones. Modeled, not built.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelndiolo.github.io/reactor.html">
+<meta property="og:title" content="The pulsed-bed reactor - Michael Ndiolo">
+<meta property="og:description" content="A reactor for acid mine water. Water lifts a bed of crushed stone in pulses so the grains rub clean. It can run on five different stones. Modeled, not built.">
+<meta property="og:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The pulsed-bed reactor - Michael Ndiolo">
+<meta name="twitter:description" content="A reactor for acid mine water. Water lifts a bed of crushed stone in pulses so the grains rub clean. It can run on five different stones. Modeled, not built.">
+<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261226h">
+<script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="">
-<div class="main" style="margin-left:0;padding:64px 48px">
-  <p>This page has moved to <a href="mine-drainage.html" style="border-bottom:1px solid var(--text)">The mine drainage reactor</a>.</p>
+
+<aside class="sidebar">
+  <div class="name"><a href="index.html">Michael Ndiolo</a></div>
+  <nav id="sidenav">
+<a class="" href="index.html">Home</a>
+<a class="" href="about.html">About</a>
+<a class="" href="olivair.html">OlivAir</a>
+<div class="subnav"><a class="active" href="reactor.html">Mine water reactor<i class="nav-dot" aria-hidden="true"></i></a><a class="" href="basin.html">CO&#8322; reactor</a><a class="" href="deploy-check.html">Check a site</a></div>
+<a class="" href="engineering.html">Engineering</a>
+<a class="" href="contact.html">Contact</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="status-pill"><span class="dot"></span>Open to research collaboration</div>
+    <a class="sidebar-link" href="olivair.html">View OlivAir &rarr;</a>
+    <a class="sidebar-link" href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Download resume &rarr;</a>
+    <div class="sidebar-cta">Have a project in mind?<strong>Let's talk</strong></div>
+    <a class="social" href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  </div>
+</aside>
+<!--rx--><script>
+(function(){
+  var doc=document,w=doc.querySelector('.subnav-wrap'),nav=doc.getElementById('sidenav');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
+  var dot=nav&&nav.querySelector('.nav-dot');
+  function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+  function saveDot(){ if(dot){var c=center(dot); set('rxDot',c.x.toFixed(1)+','+c.y.toFixed(1)); set('rxOpen',w&&w.classList.contains('open')?'1':'0');} }
+  if(w&&nav&&!reduce){
+    var target=w.classList.contains('open'),prev=get('rxOpen');
+    if(prev!==null&&(prev==='1')!==target){
+      w.style.transition='none'; w.classList.toggle('open',prev==='1'); void w.offsetHeight; w.style.transition='';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.toggle('open',target);});});
+    }
+  }
+  if(dot&&!reduce){
+    var pd=get('rxDot');
+    if(pd){
+      var a=pd.split(','),c=center(dot),dx=parseFloat(a[0])-c.x,dy=parseFloat(a[1])-c.y;
+      if(isFinite(dx)&&isFinite(dy)&&(Math.abs(dx)>.5||Math.abs(dy)>.5)){
+        dot.style.transition='none'; dot.style.transform='translate('+dx+'px,'+dy+'px)'; void dot.offsetHeight; dot.style.transition='';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){dot.style.transform='';});});
+      }
+    }
+  }
+  window.addEventListener('pagehide',saveDot);
+  doc.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(a.target&&a.target!=='_self') return; if(a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||!/\.html?$|\/$/.test(u.pathname)) return;
+    if(u.pathname===location.pathname&&u.search===location.search) return;
+    saveDot(); if(reduce) return;
+    var m=doc.querySelector('.main'); if(!m) return;
+    e.preventDefault(); m.classList.add('page-out');
+    setTimeout(function(){location.href=a.href;},190);
+  });
+  window.addEventListener('pageshow',function(e){ if(e.persisted){var m=doc.querySelector('.main'); if(m) m.classList.remove('page-out');} });
+})();
+</script><!--/rx-->
+<div class="main">
+  <div class="top-row">
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class="active sub" href="reactor.html">Mine water reactor</a><a class=" sub" href="basin.html">CO&#8322; reactor</a><a class=" sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <span>Chemical Engineering &middot; Hamilton College</span>
+    <span class="status"><span class="dot"></span>Available for research work</span>
+  </div>
+<style>
+.steps4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;counter-reset:s}.steps4 li{border-top:2px solid var(--accent-dark);padding-top:16px;counter-increment:s}.steps4 li::before{content:counter(s);display:block;font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.steps4 b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}.steps4 span{font-size:14.5px;line-height:1.6;color:var(--text-dim)}
+.st5 table{border-collapse:collapse;width:100%;font-size:15px}.st5 th,.st5 td{text-align:left;padding:15px 18px 15px 0;border-bottom:1px solid var(--border);vertical-align:baseline}.st5 thead th{font-size:12.5px;font-weight:600;color:var(--text-dim);padding-bottom:9px;border-bottom:1.5px solid var(--accent-dark)}.st5 tbody th{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}.st5 td b{font-size:17px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}.st5 .rg{display:block;font-size:12.5px;color:var(--text-dim);font-variant-numeric:tabular-nums}.st5 .ct{color:var(--text-dim);font-size:14.5px;line-height:1.5;max-width:300px}.st5 .ref th,.st5 .ref td b{color:var(--text-dim)}.st5 tr:last-child th,.st5 tr:last-child td{border-bottom:0}
+.cmp .cmp-full{flex:1 1 100%}
+@media(max-width:860px){.steps4{grid-template-columns:1fr 1fr;gap:26px 24px}.st5 thead{display:none}.st5 tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--border)}.st5 tbody th{grid-column:1/-1}.st5 th,.st5 td{padding:0;border:0}.st5 .ct{grid-column:1/-1;max-width:none;margin-top:4px}.st5 td:nth-child(2)::before,.st5 td:nth-child(3)::before,.st5 td:nth-child(4)::before{display:block;font-size:12px;color:var(--text-dim)}.st5 td:nth-child(2)::before{content:"needed a day"}.st5 td:nth-child(3)::before{content:"per m\00b3"}.st5 td:nth-child(4)::before{content:"CO\2082 a day"}.st5 tr.ref td:nth-child(2){visibility:hidden}}
+@media(max-width:520px){.steps4{grid-template-columns:1fr}}
+</style>
+<header class="hero small herogrid reveal"><div>
+  <div class="eyebrow">OlivAir &middot; at the mine</div>
+  <h1>The pulsed-bed reactor</h1>
+  <p class="lead">A tank of crushed stone that cleans acid mine water. The water lifts the stone in pulses, so it scrubs itself instead of crusting over. Not built yet.</p>
+  <div class="hero-cta"><a class="link-btn magnet" href="#compare">How it compares &darr;</a><a class="link-btn magnet" href="#inside">See it in 3D &darr;</a></div></div><div class="hart live3" data-live="loop" role="img" aria-label="The tank, cut open: water lifts the bed of stone, then lets it settle"></div>
+</header>
+
+<style>.after1{font-size:17px;color:var(--text-dim);margin-top:26px;max-width:640px}</style><section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">How it works</span><span class="sec-line"></span></div>
+    <ol class="steps4 reveal">
+      <li><b>Acid water comes in</b><span>Straight from the mine, full of metal.</span></li>
+      <li><b>The bed pulses</b><span>Lift, settle, repeat. The grains rub each other clean.</span></li>
+      <li><b>Metals drop out</b><span>They settle as the water turns neutral.</span></li>
+      <li><b>Clean water leaves</b><span>Checked by a meter before it reaches the stream.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.hart.live3{aspect-ratio:1.16;background:linear-gradient(#eef3f9,#dfe7f1);overflow:hidden;padding:0}.hart.live3.nolive{display:none}
+.hp-n{position:relative;display:flex;flex-wrap:wrap;gap:4px 30px;border-bottom:1px solid var(--border)}.hp-n button{font:inherit;font-size:19px;font-weight:800;letter-spacing:-.015em;color:#7a8494;background:none;border:0;padding:4px 0 13px;cursor:pointer;transition:color .25s}.hp-n button:hover{color:var(--text-dim)}.hp-n button[aria-selected=true]{color:var(--text)}.hp-n i{position:absolute;left:0;top:0;height:3px;width:0;background:var(--accent);transition:transform .45s cubic-bezier(.3,.8,.3,1),width .45s cubic-bezier(.3,.8,.3,1)}
+.hp-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 56px;align-items:center;margin-top:8px}.hp-l{position:relative}.hp-c{height:430px;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}.hp-c.dr{cursor:grabbing}.hp-st{font-size:17px;font-weight:700;color:var(--text);min-height:1.5em}.hp-cap{font-size:13.5px;color:var(--text-dim);padding-right:110px}
+.hp-a{position:absolute;right:0;bottom:-8px;display:flex;gap:6px}.hp-a button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--accent-dark);cursor:pointer}.hp-a svg{width:22px;height:22px}.hp-a button:hover{color:var(--accent)}
+.hp button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hp-d h3{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.hp-say{font-size:16.5px;line-height:1.55;color:var(--text-dim);margin-top:8px;min-height:3.1em}.hp-d dl{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0 18px;border-top:1.5px solid var(--accent-dark);margin-top:18px;padding-top:16px}.hp-d dt{font-size:13px;color:var(--text-dim)}.hp-d dd{margin:2px 0 0;font-size:31px;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark);font-variant-numeric:tabular-nums;white-space:nowrap}.hp-d small{display:block;font-size:12.5px;line-height:1.35;color:var(--text-dim)}.hp-vs{font-size:14.5px;color:var(--text-dim);margin-top:20px}.hp-vs b{color:var(--text)}
+.hp.sw .hp-d h3,.hp.sw .hp-d dd,.hp.sw .hp-say{animation:hpi .5s cubic-bezier(.2,.8,.2,1)}@keyframes hpi{from{opacity:0;transform:translateY(8px)}}
+.hp-all{margin-top:30px}.hp-all summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--accent-dark)}.hp-all .st5{margin-top:18px}.hp.nolive .hp-l{display:none}.hp.nolive .hp-g{grid-template-columns:1fr}
+@media(max-width:860px){.hp-g{grid-template-columns:minmax(0,1fr)}.hp-c{height:290px}.hp-n{gap:2px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hp-n::-webkit-scrollbar{display:none}.hp-n button{font-size:16.5px;white-space:nowrap;padding-bottom:11px}.hp-d dd{font-size:27px}.hp-d h3{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.hp *{animation:none!important;transition:none!important}}
+</style><style>
+.cmp-ctl{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-end;margin-bottom:22px}
+.cmp-ctl .k{font-size:12.5px;color:var(--text-dim);display:block;margin-bottom:7px}
+.cmp-share{flex:1 1 100%}.cmp-share b{color:var(--accent-dark);font-size:15px}
+.cmp-share input{width:100%;accent-color:var(--accent);height:28px;display:block}
+.cmp-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.cmp-seg button{font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border:0;background:none;color:var(--text-dim);cursor:pointer}
+.cmp-seg button+button{border-left:1px solid var(--border)}
+.cmp-seg button[aria-pressed=true]{background:var(--accent-dark);color:#fff}
+.cmp-seg button:focus-visible,.cmp-share input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmp-plot{position:relative;margin-top:26px}.cmp-plot svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.cmp-plot .g{stroke:#e9edf3}.cmp-plot .fl{stroke:var(--accent-dark);stroke-width:2}.cmp-plot .cx{stroke:var(--accent-dark);stroke-width:1}
+.cmp-plot text{font-family:inherit;fill:var(--text-dim)}.cmp-plot .ax{font-size:12.5px}.cmp-plot .nm{font-size:16px;font-weight:800}.cmp-plot .nm.a{fill:var(--accent)}.cmp-plot .sb{font-size:13px;font-weight:600}
+.cmp-plot .hill{stroke-width:2.6}.cmp-plot .hill.a{fill:var(--accent);fill-opacity:.42;stroke:var(--accent)}.cmp-plot .hill.b{fill:#8a95a5;fill-opacity:.32;stroke:#6d7889}
+.cmp-plot .md{stroke-width:1.6;stroke-dasharray:3 4;stroke:#6d7889}.cmp-plot .md.a{stroke:var(--accent)}
+.cmp-tip{position:absolute;top:44px;transform:translate(-50%,0);width:max-content;max-width:320px;background:var(--accent-dark);color:#fff;font-size:12.5px;line-height:1.45;padding:7px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+.cmp-win{margin-top:20px;padding-top:22px;border-top:1px solid var(--border)}
+.cmp-win h4{font-size:19px;font-weight:800;letter-spacing:-.01em}.cmp-win p{font-size:14.5px;color:var(--text-dim);margin-top:4px}.cmp-win p b{color:var(--text)}
+.cmp-meter{height:7px;border-radius:4px;background:#dfe4ec;margin-top:12px;overflow:hidden}.cmp-meter i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.cmp-cap{font-size:14px;color:var(--text-dim);margin-bottom:20px}
+.cmp details{margin-top:20px;font-size:13.5px;color:var(--text-dim)}.cmp summary{cursor:pointer;font-weight:600;color:var(--accent-dark)}
+.cmp table{border-collapse:collapse;margin-top:12px;width:100%;max-width:640px}.cmp td,.cmp th{text-align:right;padding:7px 10px;border-bottom:1px solid var(--border)}.cmp td:first-child,.cmp th:first-child{text-align:left;padding-left:0}
+.cmp-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.cmp-two .vs-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em}.cmp-two .n{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark);line-height:1.1;margin:14px 0 2px}.cmp-two .nl{font-size:13.5px;color:var(--text-dim)}.cmp-two p{font-size:14.5px;line-height:1.65;color:var(--text-dim);margin-top:14px}
+.ev h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}.ev table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}.ev thead th{font-size:12.5px;font-weight:600;color:var(--text-dim);text-align:left;padding:0 16px 8px 0;border-bottom:1px solid var(--border)}.ev tbody th{text-align:left;font-weight:700;width:19%}.ev tbody th,.ev td{vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--border)}.ev tr:last-child th,.ev tr:last-child td{border-bottom:0}.ev td{color:var(--text-dim)}.ev .c{font-weight:800;font-size:17px;color:var(--accent-dark);width:17%}.ev .c span{display:block;font-size:12.5px;font-weight:500;color:var(--text-dim)}.ev td:nth-child(3){width:17%}.ev5 .c{width:15%}.ev5 td:nth-child(3){width:15%}.ev .u{color:var(--text-dim);font-size:12.5px;font-weight:500}.ev3 tbody th{width:25%}.ev3 td:nth-child(2){width:22%}.ev3 td:nth-child(3){width:auto}
+.ev .mb{display:none;font-style:normal}
+@media (max-width:760px){.ev .mb{display:inline}.ev thead{display:none}.ev tr{display:block;padding:14px 0;border-bottom:1px solid var(--border)}.ev tr:last-child{border-bottom:0}.ev tbody th,.ev td,.ev .c,.ev td:nth-child(3),.ev3 tbody th,.ev3 td:nth-child(2),.ev3 td:nth-child(3),.ev5 .c,.ev5 td:nth-child(3){display:block;width:auto;padding:2px 0;border:0}}
+@media (max-width:760px){.cmp-two{grid-template-columns:1fr}.cmp-seg button{padding:9px 10px;font-size:12.5px}.cmp-ctl{gap:16px 20px}}
+</style><style>
+.cmp .cmp-seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:0 24px;border:0;border-radius:0;overflow:visible;background:none}
+.cmp .cmp-seg button{padding:7px 0 9px;border:0;background:none;font-size:14.5px;font-weight:600;color:var(--text-dim);transition:color .25s}
+.cmp .cmp-seg button:hover{color:var(--text)}.cmp .cmp-seg button[aria-pressed=true]{background:none;color:var(--accent-dark);font-weight:600}
+.cmp .cmp-seg .ln{position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:left .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1)}
+.cmp .cmp-ctl{gap:20px 44px}.cmp .cmp-ctl .k{margin-bottom:1px}
+.cmp-me{margin-bottom:20px}.cmp .cmp-me .cmp-seg{display:flex;gap:0 34px;border-bottom:1px solid var(--border)}
+.cmp .cmp-me .cmp-seg button{font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;color:#7a8494}.cmp .cmp-me .cmp-seg button:hover{color:var(--text-dim)}.cmp .cmp-me .cmp-seg button[aria-pressed=true]{color:var(--text);font-weight:800}
+.cmp .cmp-me .ln{height:3px;margin-top:1px}
+.cmp-seg button[hidden],.cmp [data-only][hidden]{display:none!important}
+@media (max-width:760px){.cmp .cmp-me .cmp-seg{gap:0 18px;flex-wrap:nowrap}.cmp .cmp-me .cmp-seg button{font-size:15.5px;padding-bottom:11px;white-space:nowrap}.cmp .cmp-seg{gap:0 20px}.cmp .cmp-seg button{font-size:14px;padding:9px 0}}
+@media (max-width:760px){.cmp .cmp-me .cmp-seg{gap:0 14px}.cmp .cmp-me .cmp-seg button{font-size:14.5px;letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){.cmp .cmp-seg .ln{transition:none}}
+</style><style>.nw{margin-top:22px;max-width:860px}.nw div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 28px;padding:15px 0;border-bottom:1px solid var(--border)}.nw b{font-size:16px}.nw span{font-size:15px;line-height:1.6;color:var(--text-dim)}.nw-h{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-top:44px}@media(max-width:760px){.nw div{grid-template-columns:1fr}}</style><section id="compare" class="vs"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">Against what mines use today</span><span class="sec-line"></span></div><p class="big-lede reveal">Mines usually buy lime. <em>Stone in a better tank can do the same job for less.</em></p>
+<article class="reveal vs-card cmp" id="cmp" data-vs="lime"><p class="cmp-cap"><span data-sub></span></p><div class="cmp-ctl"><div class="cmp-full"><span class="k">What mines use today</span><div class="cmp-seg" data-k="vs" role="group" aria-label="Compare with a plant built today"><button type="button" data-v="lime" aria-pressed="true">Lime plant</button><button type="button" data-v="caus" aria-pressed="false">Caustic soda plant</button></div></div><div class="cmp-full"><span class="k">Other tank shapes</span><div class="cmp-seg" data-k="vs" role="group" aria-label="Compare with another tank shape"><button type="button" data-v="steady" aria-pressed="false">Steady bed</button><button type="button" data-v="ground" aria-pressed="false">Stirred tank</button><button type="button" data-v="floor" aria-pressed="false">One floor valve</button></div></div><div class="cmp-full"><span class="k">Stone in this reactor</span><div class="cmp-seg" data-k="feed" role="group" aria-label="Stone, the same in every reactor"><button type="button" data-v="slag" aria-pressed="true">Steel slag</button><button type="button" data-v="limestone" aria-pressed="false">Limestone</button><button type="button" data-v="dolomite" aria-pressed="false">Dolomite</button><button type="button" data-v="concrete" aria-pressed="false">Old concrete</button><button type="button" data-v="shells" aria-pressed="false">Shells</button></div></div></div>
+<div class="cmp-plot"><svg role="img" aria-label="Two overlapping hills: the spread of model runs for this reactor and for the one it is compared with. The table below has the numbers."></svg><div class="cmp-tip" role="status"></div></div>
+<div class="cmp-win"><h4 data-t></h4><p>It beats <span data-v-name></span> in <b><span data-w></span> of 100</b> runs.<span data-gap></span></p><div class="cmp-meter"><i></i></div></div><div hidden><details><summary>Change the setup</summary><div class="cmp-ctl" style="margin:18px 0 0"><div><span class="k">How fast iron crusts the stone over</span><div class="cmp-seg" data-k="speed" role="group" aria-label="How fast iron crusts the stone over"><button type="button" data-v="" aria-pressed="true">Any</button><button type="button" data-v="0" aria-pressed="false">Slow</button><button type="button" data-v="1" aria-pressed="false">Middle</button><button type="button" data-v="2" aria-pressed="false">Fast</button></div></div><div data-only="cost" class="cmp-ctl" style="margin:0"><div data-only="lime"><span class="k">Settling steps, lime plant</span><div class="cmp-seg" data-k="stages" role="group" aria-label="Settling steps, lime plant"><button type="button" data-v="two" aria-pressed="true">Two</button><button type="button" data-v="one" aria-pressed="false">One</button></div></div>
+<div><span class="k">Who pays to build it</span><div class="cmp-seg" data-k="owner" role="group" aria-label="Who pays to build it"><button type="button" data-v="state" aria-pressed="true">State, 20 years</button><button type="button" data-v="company" aria-pressed="false">Company</button></div></div>
+<div><span class="k">Where the used stone goes</span><div class="cmp-seg" data-k="outlet" role="group" aria-label="Where the used stone goes"><button type="button" data-v="reuse" aria-pressed="true">Reused nearby</button><button type="button" data-v="landfill" aria-pressed="false">Landfill</button></div></div>
+<div><span class="k">Manganese step</span><div class="cmp-seg" data-k="mn" role="group" aria-label="Manganese step"><button type="button" data-v="lime" aria-pressed="true">Lime and a settler</button><button type="button" data-v="pond" aria-pressed="false">Slag pond</button></div></div>
+<div data-only="slag"><span class="k">The steel mill</span><div class="cmp-seg" data-k="mill" role="group" aria-label="The steel mill"><button type="button" data-v="sells" aria-pressed="true">Sells the slag</button><button type="button" data-v="pays" aria-pressed="false">Pays $10/t</button></div></div>
+</div></div></details><details><summary>The same numbers as a table</summary><table><thead><tr><th>$ per cubic metre</th><th>Low (1 in 10)</th><th>Middle</th><th>High (9 in 10)</th></tr></thead><tbody></tbody></table></details></div></article>
+<p class="after1 reveal">It isn&rsquo;t worth replacing a lime plant that already works.</p></div></section>
+<section id="stones" class="alt-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">One tank, five stones</span><span class="sec-line"></span></div>
+    <p class="big-lede reveal">Same tank, five stones. <em>Use whatever is near the mine.</em></p>
+    <div class="hp" data-live="rock"><script type="application/json">{"slag": {"n": "Steel slag", "t": "27 t", "tn": "", "c": "$0.37", "r": "0.32 to 0.43 per m³", "co": "1 t", "say": "Fits near a steel mill."}, "limestone": {"n": "Limestone", "t": "18 t", "tn": "", "c": "$0.36", "r": "0.31 to 0.44 per m³", "co": "5 t", "say": "The closest rival to slag, and easy to buy."}, "dolomite": {"n": "Dolomite", "t": "15 t", "tn": "8 dolomite, 7 slag fines", "c": "$0.42", "r": "0.37 to 0.50 per m³", "co": "5 t", "say": "Dissolves slowly, so lime does more of the work."}, "concrete": {"n": "Old concrete", "t": "51 t", "tn": "44 concrete, 7 slag fines", "c": "$0.53", "r": "0.44 to 0.64 per m³", "co": "4 t", "say": "Weak, so it takes a lot. Only next to a crushing yard."}, "shells": {"n": "Shells", "t": "22 t", "tn": "16 shells, 6 slag fines", "c": "$0.50", "r": "0.40 to 0.61 per m³", "co": "5 t", "say": "Works well, but supply is small and prices swing."}}</script>
+<div class="hp-n" role="tablist" aria-label="Stone"><button type="button" role="tab" aria-selected="true">Steel slag</button><button type="button" role="tab" aria-selected="false">Limestone</button><button type="button" role="tab" aria-selected="false">Dolomite</button><button type="button" role="tab" aria-selected="false">Old concrete</button><button type="button" role="tab" aria-selected="false">Shells</button><i></i></div>
+<div class="hp-g"><div class="hp-l"><div class="hp-c"></div><p class="hp-st" data-h="st">Fresh stone</p><p class="hp-cap">Drag to turn it.</p><div class="hp-a"><button type="button" data-d="-1" aria-label="Previous stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="hp-d" aria-live="polite"><h3 data-h="name">Steel slag</h3><p class="hp-say" data-h="say">Fits near a steel mill.</p><dl><div><dt>Cost</dt><dd data-h="c">$0.37</dd><small data-h="r">0.32 to 0.43 per m³</small></div><div><dt>Stone a day</dt><dd data-h="t">27 t</dd><small data-h="tn"></small></div><div><dt>CO&#8322; a day</dt><dd data-h="co">1 t</dd></div></dl><p class="hp-vs">A new lime plant: <b>$0.51</b> per m&sup3;, <b>9 t</b> of CO&#8322;.</p></div></div>
 </div>
+  </div>
+</section>
+
+<section id="after" class="alt-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">Where the used stone goes</span><span class="sec-line"></span></div>
+    <div class="split reveal">
+      <p class="pullquote">Back on the truck that brought it, <em>to be mixed into road base.</em></p>
+      <p class="dim">Once a leach test and a permit say it&rsquo;s safe.</p>
+    </div>
+  </div>
+</section>
+
+<div id="inside"><div class="locked" data-src="assets/x-reactor.enc" data-kind="html">
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">Inside the reactor</span><span class="sec-line"></span></div>
+    <div class="lockbox reveal">
+      <div class="lb-l"><div class="lb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>The tank and the whole plant, in 3D</h3><p>Watch the bed pulse, follow a grain and walk through the plant.</p></div>
+      <form class="lb-f" autocomplete="off">
+        <label for="pw-x-mine">Password</label>
+        <div class="lb-row"><input type="password" id="pw-x-mine" autocomplete="off" spellcheck="false" placeholder="Enter password"><button type="submit">Unlock</button></div>
+        <div class="err" role="alert"></div>
+        <div class="ask">No password? <a href="#contact">Email me to ask</a>. One password opens every locked section on the site, and it stays unlocked as you move between pages.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</div></div>
+
+<section id="try-it" class="alt-bg">
+  <div class="wrap">
+    <div class="callout reveal">
+      <div><h4>Would it make sense at your site?</h4><p>Five blanks to fill in, same cost model.</p></div>
+      <a class="link-btn magnet" href="deploy-check.html">Check a site &rarr;</a>
+    </div>
+  </div>
+</section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-title">Let's build together</span><span class="sec-line"></span></div>
+      <div class="contact-inner reveal">
+        <div>
+          <h2>Let's talk.</h2>
+          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, reactors, mine water, CO&#8322;, or anything OlivAir related.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
+          <a href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton County, NY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Ndiolo &copy; 2026</span>
+    <span>TRL 2 &middot; still reacting</span>
+  </footer>
+</div>
+
+<script src="assets/tank-view.js?v=20261226h"></script>
+<script src="gate.js?v=20261226h"></script>
+<script src="script.js?v=20261226h"></script>
+<script src="assets/costs.js?v=20261226h"></script>
+
+<script src="assets/tank-live.js?v=20261226h" defer></script>
 </body>
 </html>

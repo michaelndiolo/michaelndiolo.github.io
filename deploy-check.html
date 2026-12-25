@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deploy check - Michael Ndiolo</title>
-<meta name="description" content="Project 01 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
+<title>Check a site - Michael Ndiolo</title>
+<meta name="description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Deploy check - Michael Ndiolo">
-<meta property="og:description" content="Project 01 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
-<meta property="og:image" content="assets/olivair-logo.png">
+<meta property="og:url" content="https://michaelndiolo.github.io/deploy-check.html">
+<meta property="og:title" content="Check a site - Michael Ndiolo">
+<meta property="og:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
+<meta property="og:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Deploy check - Michael Ndiolo">
-<meta name="twitter:description" content="Project 01 of the OlivAir study: a screening calculator for whether a slag-fed mine drainage reactor pencils out at a given site. Modeled, not built.">
-<meta name="twitter:image" content="assets/olivair-logo.png">
+<meta name="twitter:title" content="Check a site - Michael Ndiolo">
+<meta name="twitter:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
+<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261126e">
+<link rel="stylesheet" href="style.css?v=20261226h">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -29,8 +30,8 @@
   <nav id="sidenav">
 <a class="" href="index.html">Home</a>
 <a class="" href="about.html">About</a>
-<a class="parent" href="olivair.html">OlivAir</a>
-<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool active" href="deploy-check.html">Deploy check<i class="nav-dot" aria-hidden="true"></i></a><span class="subnav2-tag">3D models</span><a class="tool" href="slag-tank.html">Slag tank</a><a class="tool" href="cfd.html">Sorting tank</a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
+<a class="" href="olivair.html">OlivAir</a>
+<div class="subnav"><a class="" href="reactor.html">Mine water reactor</a><a class="" href="basin.html">CO&#8322; reactor</a><a class="active" href="deploy-check.html">Check a site<i class="nav-dot" aria-hidden="true"></i></a></div>
 <a class="" href="engineering.html">Engineering</a>
 <a class="" href="contact.html">Contact</a>
   </nav>
@@ -85,158 +86,42 @@
 </script><!--/rx-->
 <div class="main">
   <div class="top-row">
-    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub active" href="deploy-check.html">Deploy check</a><a class="tool sub" href="slag-tank.html">Slag tank</a><a class="tool sub" href="cfd.html">Sorting tank</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Mine water reactor</a><a class=" sub" href="basin.html">CO&#8322; reactor</a><a class="active sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
     <span>Chemical Engineering &middot; Hamilton College</span>
     <span class="status"><span class="dot"></span>Available for research work</span>
   </div>
 
 <header class="hero small reveal">
-  <div class="eyebrow">Project 01 &middot; at the mine</div>
-  <h1>Does this reactor make sense at your site?</h1>
-  <p class="lead">A screening calculator built on the same cost model as the rest of this project. Not a quote. A quick way to see whether the idea is worth a closer look.</p>
-  <div class="hero-cta"><a class="link-btn magnet" href="mine-drainage.html">&larr; Mine drainage</a><a class="link-btn magnet" href="engineering.html">See what's checked on paper &rarr;</a></div>
+  <div class="eyebrow">OlivAir &middot; tool</div>
+  <h1>Would it make sense at your site?</h1>
 </header>
-
-<section id="dc-tool">
-  <div class="wrap">
-    <style>
-      .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
-      @media (max-width:760px){.dc-grid{grid-template-columns:1fr}}
-      .dc-field{display:flex;flex-direction:column;gap:6px;min-width:0}
-      .dc-field.span2{grid-column:1/-1}
-      .dc-field label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim)}
-      .dc-field label .h{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-faint);margin-top:2px}
-      .dc-field input[type=number], .dc-field select{font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);outline:none;width:100%;font-variant-numeric:tabular-nums}
-      .dc-field input:focus, .dc-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
-      .dc-sub{font-size:13px;color:var(--text-dim);margin-top:2px}
-      .dc-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
-      .dc-toggle:first-child{border-top:none}
-      .dc-toggle>div{flex:1;min-width:0}
-      .dc-toggle b{font-size:14.5px;font-weight:700;display:block}
-      .dc-toggle span.dsc{font-size:13px;color:var(--text-dim)}
-      .switch{position:relative;width:42px;height:24px;flex:none}
-      .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-      .switch .track{position:absolute;inset:0;background:var(--border);border-radius:99px;transition:.15s}
-      .switch .thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-      .switch input:checked + .track{background:var(--accent)}
-      .switch input:checked + .track .thumb{transform:translateX(18px)}
-      .dc-radios{display:flex;flex-direction:column;gap:8px}
-      .dc-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
-      .dc-opt input{margin-top:3px;flex:none}
-      .dc-opt>span{flex:1;min-width:0}
-      .dc-opt b{font-size:14px;display:block}
-      .dc-opt span.dsc{font-size:12.5px;color:var(--text-dim)}
-      .dc-verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-      .dc-pill{font-weight:800;font-size:15px;padding:9px 18px;border-radius:99px;border:1px solid;white-space:nowrap}
-      .dc-pill.good{background:var(--accent-bg);color:var(--accent-dark);border-color:var(--hi)}
-      .dc-pill.bad{background:var(--novel-bg);color:var(--novel);border-color:#e7c2b0}
-      .dc-lede{font-size:14.5px;color:var(--text-dim);min-width:0}
-      .dc-checks{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
-      .dc-check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;padding:11px 14px;border-radius:10px;border:1px solid var(--border)}
-      .dc-check>span{flex:1;min-width:0}
-      .dc-check .m{flex:none;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px}
-      .dc-check.pass{background:var(--accent-bg)}
-      .dc-check.pass .m{background:var(--accent-dark);color:#fff}
-      .dc-check.fail{background:var(--novel-bg)}
-      .dc-check.fail .m{background:var(--novel);color:#fff}
-      .dc-check b{display:block;font-weight:700}
-      .dc-check span.dsc{color:var(--text-dim)}
-      .dc-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-      @media (max-width:620px){.dc-stats{grid-template-columns:1fr}}
-      .dc-stat{border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-      .dc-stat .k{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;font-weight:700}
-      .dc-stat .v{font-weight:800;font-size:22px;color:var(--accent-dark);font-variant-numeric:tabular-nums}
-      .dc-stat .u{font-size:13px;color:var(--text-dim);font-weight:500;margin-left:3px}
-      .dc-stat .n{font-size:12.5px;color:var(--text-dim);margin-top:5px}
-      .dc-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px 34px 34px;margin-bottom:22px}
-      .dc-card h3{font-size:17px;font-weight:800;margin-bottom:4px}
-      .dc-card p.dc-sub-head{font-size:14px;color:var(--text-dim);margin-bottom:20px}
-      @media (max-width:860px){.dc-card{padding:22px 20px 26px}}
-    </style>
-
-    <div class="dc-card reveal">
-      <h3>Your site</h3>
-      <p class="dc-sub-head">Fill in what you know. Defaults match this project's own design case (10,000 m&sup3;/day at 1,000 mg/L).</p>
-      <div class="dc-grid">
-        <div class="dc-field">
-          <label>Flow rate <span class="h">m&sup3;/day</span></label>
-          <input type="number" id="dc-flow" value="10000" min="0" step="any">
-        </div>
-        <div class="dc-field">
-          <label>Acidity <span class="h">mg/L CaCO&#8323;-eq</span></label>
-          <input type="number" id="dc-acidity" value="1000" min="0" step="any">
-        </div>
-        <div class="dc-field span2"><div class="dc-sub">Acid load: <b id="dc-acidload" style="color:var(--text)"></b></div></div>
-
-        <div class="dc-field">
-          <label>Haul distance to a steel mill <span class="h">km, one way</span></label>
-          <input type="number" id="dc-haul" value="50" min="0" step="any">
-        </div>
-        <div class="dc-field">
-          <label>Existing lime or caustic plant on site?</label>
-          <select id="dc-existing">
-            <option value="no">No, new build</option>
-            <option value="lime">Yes, lime</option>
-            <option value="caustic">Yes, caustic soda</option>
-          </select>
-        </div>
-        <div class="dc-field span2">
-          <label>How much of each slag grain gets used</label>
-          <select id="dc-share">
-            <option value="0.4">40%, cautious</option>
-            <option value="0.59">59%, what the chemistry model gives</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="margin-top:6px">
-        <div class="dc-toggle">
-          <div><b>Someone must pay, or will soon be ordered, to treat this discharge</b><span class="dsc">A permit, a bond-forfeiture fund, or an AML program, not a voluntary cleanup</span></div>
-          <label class="switch"><input type="checkbox" id="dc-musttreat" checked><span class="track"><span class="thumb"></span></span></label>
-        </div>
-      </div>
-
-      <div style="margin-top:18px">
-        <label style="display:block;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim)">Outlet for the reactor's spent slag</label>
-        <div class="dc-radios">
-          <label class="dc-opt"><input type="radio" name="dc-outlet" value="reuse" checked><span><b>An affordable local outlet</b><span class="dsc">Reused on site or nearby. Proven as a practice for slag before it goes through the reactor, not yet for slag that already has.</span></span></label>
-          <label class="dc-opt"><input type="radio" name="dc-outlet" value="mill"><span><b>Returned to the mill</b><span class="dsc">Rides back on the same truck that brought the fresh slag</span></span></label>
-          <label class="dc-opt"><input type="radio" name="dc-outlet" value="landfill"><span><b>Landfilled at a local rate</b><span class="dsc">Spent slag has tested as ordinary, non-hazardous solid waste</span></span></label>
-        </div>
-        <div class="dc-field" id="dc-landfillfield" style="margin-top:12px;max-width:220px;display:none">
-          <label>Local landfill rate <span class="h">$/t</span></label>
-          <input type="number" id="dc-landfillprice" value="40" min="0" step="any">
-        </div>
-      </div>
-
-      <div class="dc-field span2" style="margin-top:18px;max-width:260px">
-        <label>Installed quote, if you have one <span class="h">$, optional; whole plant for a new build</span></label>
-        <input type="number" id="dc-quote" placeholder="e.g. 1000000" min="0" step="any">
-      </div>
-    </div>
-
-    <div class="dc-card reveal">
-      <h3>Result</h3>
-      <div class="dc-verdict" id="dc-verdict"></div>
-      <div class="dc-checks" id="dc-checks"></div>
-      <div class="dc-stats" id="dc-stats"></div>
-    </div>
-
-    <p class="dim small reveal">Working estimate for screening only, not a quote. Uses the same 600 cost runs as <a href="mine-drainage.html" class="ul">the mine drainage reactor page</a> and <a href="engineering.html" class="ul">the engineering status board</a>.</p>
-  </div>
-</section>
-
-<section id="more" class="alt-bg">
-  <div class="wrap">
-    <div class="callout reveal">
-      <div>
-        <h4>Next: the fines lung.</h4>
-        <p>The second project works at the steel mill and asks whether the same material, coarser, can be aged fast enough to use.</p>
-      </div>
-      <a class="link-btn magnet" href="fines-lung.html">Open the fines lung &rarr;</a>
-    </div>
-  </div>
-</section>
+<style>
+.dcm{display:flex;gap:0 34px;border-bottom:1px solid var(--border);margin-bottom:38px}.dcm button{position:relative;font:inherit;font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;border:0;background:none;color:var(--text-faint);cursor:pointer;transition:color .3s}.dcm button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}.dcm button:hover,.dcm button[aria-selected=true]{color:var(--text)}.dcm button[aria-selected=true]::after{transform:none}.dcm button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#p-co2[hidden],#p-mine[hidden]{display:none}.alt6 ul{grid-template-columns:repeat(6,1fr)!important}@media(max-width:860px){.alt6 ul{grid-template-columns:repeat(2,1fr)!important}}
+.mad{font-size:clamp(20px,2.5vw,29px);line-height:1.85;font-weight:600;letter-spacing:-.015em;color:var(--text);max-width:960px}
+.mad input,.mad select{font:inherit;font-weight:800;color:var(--accent);background:none;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 2px 1px;margin:0 2px;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;font-variant-numeric:tabular-nums}
+.mad input{text-align:center;cursor:text;-moz-appearance:textfield}.mad input::-webkit-inner-spin-button,.mad input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mad select{padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232f5fa3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M1.500 1.500l4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat right 2px center;max-width:100%;text-overflow:ellipsis}
+.mad input:focus-visible,.mad select:focus-visible{background-color:var(--accent-bg)}
+.ans{margin-top:54px;border-top:2px solid var(--accent-dark);padding-top:34px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 60px}
+.ans h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:var(--accent-dark)}.ans .why{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:16px;max-width:520px}
+.pr{display:flex;flex-direction:column}.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);font-size:15.5px;color:var(--text-dim)}.pr div:first-child{padding-top:0}.pr b{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.pr .me{color:var(--text);font-weight:700}.pr .me b{color:var(--accent);font-size:30px}
+.alt5{margin-top:46px}.alt5 h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}.alt5 ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}.alt5 button{font:inherit;text-align:left;background:none;border:0;border-top:2px solid var(--border);padding:12px 0;width:100%;cursor:pointer;color:var(--text-dim);font-size:14.5px;transition:border-color .3s,color .3s}.alt5 button b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}.alt5 button[aria-pressed=true]{border-color:var(--accent);color:var(--text)}.alt5 button[aria-pressed=true] b{color:var(--accent)}.alt5 button:hover{border-color:var(--accent)}.alt5 button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:860px){.ans{grid-template-columns:1fr;margin-top:38px}.alt5 ul{grid-template-columns:repeat(2,1fr);gap:8px 24px}.mad{line-height:1.95}}
+</style>
+<section id="dc-tool"><div class="wrap">
+<div class="dcm reveal" role="tablist" aria-label="What to check"><button type="button" role="tab" id="t-mine" aria-controls="p-mine" aria-selected="true">Mine water</button><button type="button" role="tab" id="t-co2" aria-controls="p-co2" aria-selected="false">CO&#8322;</button></div>
+<div id="p-mine" role="tabpanel" aria-labelledby="t-mine">
+<div class="mad reveal">My mine sends out <input id="dc-flow" type="number" inputmode="numeric" value="10000" min="0" step="any" aria-label="Flow, cubic metres a day" style="width:4.1em"> m&sup3; of water a day, with <input id="dc-acidity" type="number" inputmode="numeric" value="1000" min="0" step="any" aria-label="Acidity, mg per litre as calcium carbonate" style="width:3.2em"> mg/L of acidity. The nearest <select id="dc-feed" aria-label="Stone"><option value="slag">steel slag</option><option value="limestone">limestone</option><option value="dolomite">dolomite</option><option value="concrete">old concrete</option><option value="shells">shells</option></select> is <input id="dc-haul" type="number" inputmode="numeric" value="50" min="0" step="any" aria-label="Distance to the stone, km" style="width:2.6em"> km away. Today the water is treated with <select id="dc-existing" aria-label="Treatment today"><option value="no">nothing</option><option value="lime">a lime plant</option><option value="caustic">a caustic soda plant</option></select>, and <select id="dc-must" aria-label="Is someone required to pay"><option value="1">someone has to pay for it</option><option value="0">nobody has to pay for it</option></select>.</div>
+<div class="ans" aria-live="polite"><div><h2 id="dc-h"></h2><p class="why" id="dc-why"></p></div><div class="pr" id="dc-pr"></div></div>
+<div class="alt5" id="dc-alt"><h3>The other stones, at the same distance</h3><ul></ul></div>
+<p class="dim small" style="margin-top:34px;max-width:760px">A model, not a quote.</p>
+</div>
+<div id="p-co2" role="tabpanel" aria-labelledby="t-co2" hidden>
+<div class="mad">My plant gives off <input id="cc-t" type="number" inputmode="numeric" value="14000" min="0" step="any" aria-label="Tonnes of CO2 a year" style="width:4.1em"> tonnes of <select id="cc-p" aria-label="Kind of gas"><option value="1">nearly pure</option><option value="0">diluted</option></select> CO&#8322; a year. It has sea water at <input id="cc-c" type="number" inputmode="numeric" value="47" min="0" max="60" step="any" aria-label="Water temperature, degrees C" style="width:2.2em"> &deg;C. The nearest <select id="cc-r" aria-label="Rock"><option value="olivine">fresh olivine</option><option value="slag">steel slag</option><option value="limestone">limestone</option><option value="dolomite">dolomite</option><option value="concrete">old concrete</option><option value="shells">shells</option></select> is <input id="cc-k" type="number" inputmode="numeric" value="50" min="0" step="any" aria-label="Distance to the rock, km" style="width:2.6em"> km away. There is <select id="cc-u" aria-label="Storage rock or a pipeline nearby"><option value="0">no</option><option value="1">good</option></select> storage rock or a CO&#8322; pipeline nearby.</div>
+<div class="ans" aria-live="polite"><div><h2 id="cc-h"></h2><p class="why" id="cc-why"></p></div><div class="pr" id="cc-pr"></div></div>
+<div class="alt5 alt6" id="cc-alt"><h3>The other rocks, at the same distance</h3><ul></ul></div>
+<p class="dim small" style="margin-top:34px;max-width:760px">A model, not a quote.</p>
+</div></div></section>
 
   <section id="contact">
     <div class="wrap">
@@ -244,7 +129,7 @@
       <div class="contact-inner reveal">
         <div>
           <h2>Let's talk.</h2>
-          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, slag, mine water, or anything OlivAir related.</p>
+          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, reactors, mine water, CO&#8322;, or anything OlivAir related.</p>
         </div>
         <div class="contact-links">
           <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
@@ -262,55 +147,42 @@
   </footer>
 </div>
 
-<script src="gate.js?v=20261126e"></script>
-<script src="script.js?v=20261126e"></script>
-<script src="assets/costs.js?v=20261225e"></script>
+<script src="script.js?v=20261226h"></script>
+<script src="assets/costs.js?v=20261226h"></script>
 <script>
 (function(){
-  var C = window.OLXCOST, PASSIVE = 10/30; // passive slag beds: largest known loads are about 1/30 of the 10 t/day design case
-  var $ = function(id){ return document.getElementById(id); };
-  var fmt = function(n){ var a=Math.abs(n), r=a>=1e5?Math.round(a/1e4)*1e4:a>=1000?Math.round(a/100)*100:Math.round(a/10)*10; return (n<0&&r?'\u2212':'')+'$'+r.toLocaleString('en-US'); };
-  var M = function(n){ return n>=1e6 ? '$'+(n/1e6).toFixed(1)+'M' : fmt(n); };
-  var f1 = function(n){ return (Math.round(n*10)/10).toLocaleString('en-US'); };
-  function rng(a,g){ return g(C.q(a,.1))+' to '+g(C.q(a,.9)); }
-  function compute(){
-    var flow=Math.max(parseFloat($('dc-flow').value)||0,0), ac=Math.max(parseFloat($('dc-acidity').value)||0,0), load=flow*ac/1e6;
-    $('dc-acidload').textContent=f1(load)+' t/day ('+f1(load*365)+' t/yr)';
-    var outlet=document.querySelector('input[name=dc-outlet]:checked').value;
-    $('dc-landfillfield').style.display=outlet==='landfill'?'':'none';
-    var ex=$('dc-existing').value, quote=parseFloat($('dc-quote').value), must=$('dc-musttreat').checked;
-    if(!(flow>0&&ac>0)){ $('dc-verdict').innerHTML='<span class="dc-lede">Enter a flow and an acidity.</span>'; $('dc-checks').innerHTML=$('dc-stats').innerHTML=''; return; }
-    var share=parseFloat($('dc-share').value), o={share:share,km:Math.max(parseFloat($('dc-haul').value)||0,0),flow:flow/1e4,load:load/10,outlet:outlet,land:Math.max(parseFloat($('dc-landfillprice').value)||0,0)}, r=C.run(o);
-    var retro=ex!=='no', save=ex==='caustic'?r.sCaus:r.sLime, net=ex==='caustic'?r.nCaus:r.nLime, cap=retro?r.capR:r.capN;
-    if(retro&&quote>0){ net=net.map(function(n,i){return n+(r.capR[i]-quote)*0.1176/365;}); cap=cap.map(function(){return quote;}); } // 8.1% over 20 years plus 1.5% upkeep
-    if(!retro&&quote>0){ r.slag=r.slag.map(function(v,i){return v+(quote-r.capN[i])*0.1326/365/flow;}); cap=cap.map(function(){return quote;}); }   // same, with 3% upkeep
-    var win=retro?C.pos(net):C.wins(r.slag,r.lime), winK=C.wins(r.slag,r.caus), one=C.wins(r.slag,C.run(Object.assign({stages:'one'},o)).lime.map(function(v){return v;})), sv=C.pos(save), big=load>=PASSIVE, cls='bad', txt, lede;
-    if(!must){ txt="Don't pursue yet"; lede='No one is required or paying to treat this discharge, so there is no treatment budget to replace.'; }
-    else if(!big){ txt='Passive bed instead'; lede='This load is small enough that a passive steel-slag leach bed probably beats any active plant, this one included.'; }
-    else if(win>=65){ cls='good'; txt='Worth a closer look'; lede=retro?'The saving pays for the reactor in most model runs.':'A new slag reactor comes out cheaper than a new lime plant in most model runs.'; }
-    else if(win>35){ txt='Too close to call'; lede='The model runs split. A vendor quote and the bench test decide it.'; }
-    else { txt="Doesn't pay"; lede=ex==='lime'?'A working lime plant is already paid for. The running-cost saving is too small to build a reactor on.':ex==='caustic'?'The saving on caustic soda is too small at this size to pay for the reactor.':'A new lime plant is cheaper in most model runs.'+(winK>=65?' The reactor still beats a new caustic soda plant ('+winK+' of 100 runs).':''); }
-    $('dc-verdict').innerHTML='<span class="dc-pill '+cls+'">'+txt+'</span><span class="dc-lede">'+lede+'</span>';
-    var ck=[
-      {ok:must,t:'Someone must pay to treat',d:must?'Confirmed.':'Without a permit, bond-forfeiture fund, or AML program, there is no reagent bill to replace.'},
-      {ok:big,t:'Acid load above the passive range',d:f1(load)+' t/day, against a rough '+f1(PASSIVE)+' t/day ceiling for passive slag beds.'},
-      {ok:sv>=50,t:'Cheaper to run than '+(ex==='caustic'?'caustic soda':'lime'),d:'In '+sv+' of 100 runs, with the haul distance and spent-slag outlet you set.'},
-      {ok:win>=65,t:retro?'Saving pays for the reactor':'Cheaper overall than a new lime plant',d:'In '+win+' of 100 runs, building cost included (20 years at 8.1%, plus upkeep).'+(retro?'':' That lime plant settles its solids in two steps so it can remove manganese. If one step is enough on this water, it is '+one+' of 100.')}];
-    $('dc-checks').innerHTML=ck.map(function(c){return '<div class="dc-check '+(c.ok?'pass':'fail')+'"><span class="m">'+(c.ok?'\u2713':'\u2715')+'</span><span><b>'+c.t+'</b><span class="dsc">'+c.d+'</span></span></div>';}).join('');
-    var st=[{k:'Running-cost saving',v:fmt(C.q(save,.5)),u:'/day',n:'against '+(ex==='caustic'?'caustic soda':'lime')+' at '+Math.round(share*100)+'% slag use; range '+rng(save,fmt)},
-      {k:retro?'Reactor and added units':'New slag plant',v:M(C.q(cap,.5)),u:'',n:quote>0?'your quote':'desk estimate; range '+rng(cap,M)}];
-    if(retro){ var pb=save.map(function(s,i){return s>0?cap[i]/(s*365):999;}), m=C.q(pb,.5), hi=C.q(pb,.9), y=function(v){return v>50?'over 50':f1(v)};
-      st.push({k:'Payback',v:y(m),u:' years',n:'range '+y(C.q(pb,.1))+' to '+y(hi)+' years, before interest'});
-      st.push({k:'After paying for the reactor',v:fmt(C.q(net,.5)),u:'/day',n:'range '+rng(net,fmt)}); }
-    else { st.push({k:'New lime plant',v:M(C.q(r.capL,.5)),u:'',n:'desk estimate; range '+rng(r.capL,M)});
-      st.push({k:'Cost per cubic metre',v:'$'+C.q(r.slag,.5).toFixed(2),u:'',n:'against $'+C.q(r.lime,.5).toFixed(2)+' for lime, $'+C.q(r.stone,.5).toFixed(2)+' for the same reactor on limestone and $'+C.q(r.caus,.5).toFixed(2)+' for caustic soda'}); }
-    $('dc-stats').innerHTML=st.map(function(s){return '<div class="dc-stat"><div class="k">'+s.k+'</div><div class="v">'+s.v+'<span class="u">'+s.u+'</span></div><div class="n">'+s.n+'</div></div>';}).join('');
-  }
-  ['dc-flow','dc-acidity','dc-haul','dc-existing','dc-musttreat','dc-landfillprice','dc-quote','dc-share'].forEach(function(id){ $(id).addEventListener('input',compute); $(id).addEventListener('change',compute); });
-  document.querySelectorAll('input[name=dc-outlet]').forEach(function(r){ r.addEventListener('change',compute); });
-  compute();
+var C=window.OLXCOST,$=function(i){return document.getElementById(i)},NM={slag:'Steel slag',limestone:'Limestone',dolomite:'Dolomite',concrete:'Old concrete',shells:'Shells'},US=C.bed('three',null).use,PASSIVE=10/30;
+function n(i){return Math.max(parseFloat($(i).value)||0,0)}
+function m2(v){return '$'+v.toFixed(2)}
+function big(v){return v>=1e6?'$'+(v/1e6).toFixed(1)+' million':'$'+(Math.round(v/1e4)*1e4).toLocaleString('en-US')}
+function run(f){var fl=n('dc-flow'),ld=fl*n('dc-acidity')/1e6;return C.run({feed:f,uses:US,km:n('dc-haul'),flow:fl/1e4,load:ld/10,outlet:'reuse'})}
+function go(){
+ var fl=n('dc-flow'),ac=n('dc-acidity'),ld=fl*ac/1e6,f=$('dc-feed').value,ex=$('dc-existing').value,must=$('dc-must').value==='1',h,w;
+ if(!fl||!ac){$('dc-h').textContent='Fill in the blanks';$('dc-why').textContent='It needs a flow and an acidity.';$('dc-pr').innerHTML='';$('dc-alt').hidden=true;return}
+ $('dc-alt').hidden=false;
+ var r=run(f),me=C.q(r.slag,.5),li=C.q(r.lime,.5),ca=C.q(r.caus,.5),retro=ex!=='no',net=ex==='caustic'?r.nCaus:r.nLime,sv=ex==='caustic'?r.sCaus:r.sLime,win=retro?C.pos(net):C.wins(r.slag,r.lime),st=NM[f].toLowerCase();
+ if(!must){h='Not yet';w='No one is required to treat this water, so there is no budget for any plant. That comes first.'}
+ else if(ld<PASSIVE){h='Too small for this';w='At '+(Math.round(ld*100)/100)+' tonnes of acidity a day, a simple passive bed of stone is probably cheaper than any plant with pumps.'}
+ else if(retro){var pb=C.q(r.capR,.5)/(Math.max(C.q(sv,.5),1)*365),nm=ex==='caustic'?'caustic soda plant':'lime plant';
+  if(win>=65){h='Worth a closer look';w='It pays for itself in '+win+' of 100 model runs, in about '+(pb<10?Math.round(pb*10)/10:Math.round(pb))+' years.'}
+  else if(win>35){h='Too close to call';w='It pays for itself in '+win+' of 100 model runs. A real quote would decide it.'}
+  else{h='Keep the '+nm;w='It already works and is paid for. The savings from switching are too small.'}}
+ else if(win>=65){h='Worth a closer look';w='On '+st+', the reactor is cheaper than a new lime plant in '+win+' of 100 model runs.'}
+ else if(win>35){h='Too close to call';w='On '+st+', the reactor is cheaper than a new lime plant in '+win+' of 100 model runs. A real quote would decide it.'}
+ else{h='A lime plant is cheaper';w='On '+st+', the reactor wins only '+win+' of 100 model runs here.'}
+ $('dc-h').textContent=h;$('dc-why').textContent=w;
+ var P=[['This reactor, per m\u00b3',m2(me),1]];if(retro){P=[['To build this reactor',big(C.q(r.capR,.5)),1],['Saved each day','$'+Math.max(0,Math.round(C.q(sv,.5)/50)*50).toLocaleString('en-US')]]}
+ else{P.push(['New lime plant',m2(li)],['New caustic soda plant',m2(ca)],['To build this reactor',big(C.q(r.capN,.5))])}
+ $('dc-pr').innerHTML=P.map(function(p){return '<div'+(p[2]?' class="me"':'')+'><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'}).join('');
+ $('dc-alt').querySelector('ul').innerHTML=Object.keys(NM).map(function(k){return '<li><button type="button" data-k="'+k+'" aria-pressed="'+(k===f)+'"><b>'+m2(C.q(k===f?r.slag:run(k).slag,.5))+'</b>'+NM[k]+'</button></li>'}).join('')}
+document.querySelectorAll('.mad input,.mad select').forEach(function(e){e.addEventListener('input',go);e.addEventListener('change',go)});
+$('dc-alt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('dc-feed').value=b.dataset.k;go();var x=$('dc-alt').querySelector('[data-k="'+b.dataset.k+'"]');if(x)x.focus({preventScroll:true})});
+// selects only as wide as the words in them
+function fit(e){var c=getComputedStyle(e),s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-family:'+c.fontFamily+';font-size:'+c.fontSize+';font-weight:'+c.fontWeight+';letter-spacing:'+c.letterSpacing;s.textContent=e.options[e.selectedIndex].text;document.body.appendChild(s);e.style.width=Math.min(s.offsetWidth+32,e.closest('.mad').clientWidth)+'px';s.remove()}
+function fits(){document.querySelectorAll('.mad select').forEach(fit)}document.querySelectorAll('.mad select').forEach(function(e){e.addEventListener('change',function(){fit(e)})});window.addEventListener('resize',fits);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fits);$('dc-alt').addEventListener('click',fits);fits();go();
 })();
 </script>
 
+<script src="assets/basin-check.js?v=20261226h"></script>
 </body>
 </html>
