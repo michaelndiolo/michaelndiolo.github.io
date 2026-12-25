@@ -30,7 +30,7 @@
 <a class="" href="index.html">Home</a>
 <a class="" href="about.html">About</a>
 <a class="parent" href="olivair.html">OlivAir</a>
-<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool active" href="deploy-check.html">Deploy check<i class="nav-dot" aria-hidden="true"></i></a><span class="subnav2-tag">3D model</span><a class="tool" href="cfd.html">Reactor tank</a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
+<div class="subnav"><div class="subnav-item"><a class="active" href="mine-drainage.html">Mine drainage</a><div class="subnav-wrap open"><div class="subnav2"><span class="subnav2-tag">Tool</span><a class="tool active" href="deploy-check.html">Deploy check<i class="nav-dot" aria-hidden="true"></i></a><span class="subnav2-tag">3D models</span><a class="tool" href="slag-tank.html">Slag tank</a><a class="tool" href="cfd.html">Sorting tank</a></div></div></div><a class="" href="fines-lung.html">Fines lung</a><a class="" href="gas-rule.html">Gas rule</a></div>
 <a class="" href="engineering.html">Engineering</a>
 <a class="" href="contact.html">Contact</a>
   </nav>
@@ -85,7 +85,7 @@
 </script><!--/rx-->
 <div class="main">
   <div class="top-row">
-    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub active" href="deploy-check.html">Deploy check</a><a class="tool sub" href="cfd.html">Reactor tank</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class="active sub" href="mine-drainage.html">Mine drainage</a><a class="tool sub active" href="deploy-check.html">Deploy check</a><a class="tool sub" href="slag-tank.html">Slag tank</a><a class="tool sub" href="cfd.html">Sorting tank</a><a class=" sub" href="fines-lung.html">Fines lung</a><a class=" sub" href="gas-rule.html">Gas rule</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
     <span>Chemical Engineering &middot; Hamilton College</span>
     <span class="status"><span class="dot"></span>Available for research work</span>
   </div>
@@ -93,7 +93,7 @@
 <header class="hero small reveal">
   <div class="eyebrow">Project 01 &middot; at the mine</div>
   <h1>Does this reactor make sense at your site?</h1>
-  <p class="lead">A screening calculator built from the same deploy rule and cost model as the rest of this project. Not a quote. A quick way to see whether the idea is worth a closer look.</p>
+  <p class="lead">A screening calculator built on the same cost model as the rest of this project. Not a quote. A quick way to see whether the idea is worth a closer look.</p>
   <div class="hero-cta"><a class="link-btn magnet" href="mine-drainage.html">&larr; Mine drainage</a><a class="link-btn magnet" href="engineering.html">See what's checked on paper &rarr;</a></div>
 </header>
 
@@ -175,8 +175,16 @@
         <div class="dc-field">
           <label>Existing lime or caustic plant on site?</label>
           <select id="dc-existing">
-            <option value="yes">Yes, retrofit</option>
             <option value="no">No, new build</option>
+            <option value="lime">Yes, lime</option>
+            <option value="caustic">Yes, caustic soda</option>
+          </select>
+        </div>
+        <div class="dc-field span2">
+          <label>How much of each slag grain gets used</label>
+          <select id="dc-share">
+            <option value="0.4">40%, cautious</option>
+            <option value="0.59">59%, what the chemistry model gives</option>
           </select>
         </div>
       </div>
@@ -202,7 +210,7 @@
       </div>
 
       <div class="dc-field span2" style="margin-top:18px;max-width:260px">
-        <label>Retrofit quote, if you have one <span class="h">$, optional</span></label>
+        <label>Installed quote, if you have one <span class="h">$, optional; whole plant for a new build</span></label>
         <input type="number" id="dc-quote" placeholder="e.g. 1000000" min="0" step="any">
       </div>
     </div>
@@ -214,7 +222,7 @@
       <div class="dc-stats" id="dc-stats"></div>
     </div>
 
-    <p class="dim small reveal">Working estimate for screening only, not a quote. Pulled from the same cost model as <a href="mine-drainage.html" class="ul">the mine drainage reactor page</a> and <a href="engineering.html" class="ul">the engineering status board</a>.</p>
+    <p class="dim small reveal">Working estimate for screening only, not a quote. Uses the same 600 cost runs as <a href="mine-drainage.html" class="ul">the mine drainage reactor page</a> and <a href="engineering.html" class="ul">the engineering status board</a>.</p>
   </div>
 </section>
 
@@ -256,125 +264,50 @@
 
 <script src="gate.js?v=20261126e"></script>
 <script src="script.js?v=20261126e"></script>
+<script src="assets/costs.js?v=20261225e"></script>
 <script>
 (function(){
-  // Deploy-rule constants, straight from the OlivAir Parameter Register's "Reactor market" sheet.
-  var LIME_DAY = 1617.77777777778;        // $/day, lime reagent at design flow (row4)
-  var HANDLING = 5;                        // $/t slag (row5)
-  var HAUL_RATE = 0.150403977625855;       // $/t/km (row8)
-  var NP = 0.6;                            // BOF neutralizing power, middle case (row10)
-  var REUSE_COST_PER_T = 6.50403977625855; // $/t spent slag, on-site reuse (row91)
-  var HAUL_LIMIT_KM = 185.813002754821;    // row109
-  var LANDFILL_LIMIT = 29.1000749838207;   // row110
-  var PASSIVE_THRESHOLD = 10/30;           // heuristic: design load (10 t/day) is "~30x" the largest passive-bed load (row69)
-  var S1_ANNUITY_MULT = 3027519.81651898 / 310657.824045301; // 20 yr @ 8.1%
-  var LIME_CAPITAL_PER_TDAY = 7496280.08379302 / 10; // row73, central of 4 bottom-up/reference-plant methods, scaled linearly per the register's own method
-  var RETROFIT_CAPITAL_PER_TDAY = { p10: 1635000/10, p50: 2221000/10, p90: 2947000/10 }; // Reactor market rows 303-304, modeled bottom-up (installation factor sourced; slag feed still a placeholder)
-  var DESIGN_HAUL_KM = 50; // the haul distance the design-case reagent cost above assumes
-
+  var C = window.OLXCOST, PASSIVE = 10/30; // passive slag beds: largest known loads are about 1/30 of the 10 t/day design case
   var $ = function(id){ return document.getElementById(id); };
-  var fmt$ = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
-  var fmt1 = function(n){ return (Math.round(n*10)/10).toLocaleString('en-US'); };
-
-  function slagCostPerDay(acidLoad, share, haulKm){
-    var slagNeeded = acidLoad/(NP*share);
-    return slagNeeded*(HANDLING + HAUL_RATE*haulKm);
-  }
-  function residuePerDay(acidLoad, share){
-    return acidLoad/(NP*share) - acidLoad*share;
-  }
-  function outletCostPerT(choice, landfillPrice){
-    if (choice === 'reuse') return REUSE_COST_PER_T;
-    if (choice === 'mill') return 0;
-    return landfillPrice;
-  }
-
+  var fmt = function(n){ var a=Math.abs(n), r=a>=1e5?Math.round(a/1e4)*1e4:a>=1000?Math.round(a/100)*100:Math.round(a/10)*10; return (n<0&&r?'\u2212':'')+'$'+r.toLocaleString('en-US'); };
+  var M = function(n){ return n>=1e6 ? '$'+(n/1e6).toFixed(1)+'M' : fmt(n); };
+  var f1 = function(n){ return (Math.round(n*10)/10).toLocaleString('en-US'); };
+  function rng(a,g){ return g(C.q(a,.1))+' to '+g(C.q(a,.9)); }
   function compute(){
-    var flow = parseFloat($('dc-flow').value) || 0;
-    var acidity = parseFloat($('dc-acidity').value) || 0;
-    var acidLoad = flow*acidity/1e6;
-    $('dc-acidload').textContent = fmt1(acidLoad)+' t/day ('+fmt1(acidLoad*365)+' t/yr)';
-
-    var haul = parseFloat($('dc-haul').value) || 0;
-    var existing = $('dc-existing').value;
-    var mustTreat = $('dc-musttreat').checked;
-    var outlet = document.querySelector('input[name=dc-outlet]:checked').value;
-    var landfillPrice = parseFloat($('dc-landfillprice').value) || 0;
-    $('dc-landfillfield').style.display = outlet === 'landfill' ? '' : 'none';
-    var quote = parseFloat($('dc-quote').value);
-
-    var share = 0.4; // the register's working middle-case assumption, pending test W2b
-    var slagDeliveryCost = slagCostPerDay(acidLoad, share, DESIGN_HAUL_KM);
-    var residue = residuePerDay(acidLoad, share);
-    var outletCost = outletCostPerT(outlet, landfillPrice);
-    var spentSlagCost = outletCost*residue;
-    var runningCost = slagDeliveryCost + spentSlagCost;
-    var dailySaving = LIME_DAY*(acidLoad/10) - runningCost; // lime cost scales with acid load
-    var annualSaving = dailySaving*365;
-
-    var check1 = mustTreat;
-    var check2 = acidLoad >= PASSIVE_THRESHOLD;
-    var check3 = dailySaving > 0;
-    var haulOK = haul <= HAUL_LIMIT_KM;
-    var allPass = check1 && check2 && check3 && haulOK;
-
-    var vr = $('dc-verdict'), pillClass='bad', pillText="Don't pursue", lede='';
-    if (allPass){
-      pillClass='good'; pillText='Worth a closer look';
-      lede = existing==='yes' ? 'Clears the deploy rule. As a retrofit, the running-cost saving funds real capital headroom.' : 'Clears the deploy rule. As a new build, the reactor can cost more than a comparable lime plant and still win.';
-    } else if (!check2){
-      pillClass='bad'; pillText='Passive bed instead';
-      lede='This load is small enough that a passive steel-slag leach bed likely beats any active plant, this one included.';
-    } else if (!check1){
-      lede='No one is currently required or paying to treat this discharge, so there is no active-treatment budget to displace yet.';
-    } else if (!haulOK){
-      lede='Slag has to travel too far for slag alone to beat lime at these reagent prices. Running limestone in Stage 1 and slag only in Stage 2 cuts the slag needed about threefold, which is worth a closer look if manganese must come out.';
-    } else {
-      lede='The spent slag has nowhere affordable to go, which erases the saving at this acid load.';
-    }
-    vr.innerHTML = '<span class="dc-pill '+pillClass+'">'+pillText+'</span><span class="dc-lede">'+lede+'</span>';
-
-    var checks = [
-      {ok: check1, t:'Someone must pay to treat', d: check1 ? 'Confirmed.' : 'Without a permit, bond-forfeiture fund, or AML program, there is no lime bill to displace.'},
-      {ok: check2, t:'Acid load above the passive range', d: check2 ? fmt1(acidLoad)+' t/day is above the rough '+fmt1(PASSIVE_THRESHOLD)+' t/day passive-bed ceiling.' : fmt1(acidLoad)+' t/day is inside passive-bed range, where a leach bed is cheaper.'},
-      {ok: haulOK, t:'Slag haul distance', d: fmt1(haul)+' km one-way, vs a ~'+fmt1(HAUL_LIMIT_KM)+' km limit before trucked-in slag stops beating lime.'},
-      {ok: check3, t:'Spent slag has an affordable outlet', d: outlet==='landfill' ? ('At $'+fmt1(landfillPrice)+'/t landfill, vs a ~$'+fmt1(LANDFILL_LIMIT)+'/t break-even, '+(check3?'this still saves money.':'the saving is gone.')) : (check3 ? 'This outlet keeps the running-cost saving positive.' : 'This outlet erases the running-cost saving.')}
-    ];
-    $('dc-checks').innerHTML = checks.map(function(c){
-      return '<div class="dc-check '+(c.ok?'pass':'fail')+'"><span class="m">'+(c.ok?'✓':'✕')+'</span><span><b>'+c.t+'</b><span class="dsc">'+c.d+'</span></span></div>';
-    }).join('');
-
-    var stats = [];
-    stats.push({k:'Running-cost saving', v: fmt$(dailySaving), u:'/day', n:'vs. lime reagent, 40% slag use (a conservative design case; the break-even math only needs about 4 to 6% used to beat lime here, pending test W2b)'});
-    stats.push({k:'Estimated annual saving', v: annualSaving>=0 ? fmt$(annualSaving) : ('−'+fmt$(Math.abs(annualSaving))), u:'/yr', n: fmt1(acidLoad)+' t/day, 365 d/yr'});
-    if (existing==='yes'){
-      var breakeven = annualSaving*S1_ANNUITY_MULT;
-      var modeledRetrofit = RETROFIT_CAPITAL_PER_TDAY.p50*acidLoad;
-      stats.push({k:'Retrofit break-even capital', v: breakeven>=0?fmt$(breakeven):('&minus;'+fmt$(Math.abs(breakeven))), u:'', n:'20 yr @ 8.1%, install below this and still break even'});
-      stats.push({k:'Modeled retrofit cost', v: fmt$(modeledRetrofit), u:'', n:'central estimate, range '+fmt$(RETROFIT_CAPITAL_PER_TDAY.p10*acidLoad)+' to '+fmt$(RETROFIT_CAPITAL_PER_TDAY.p90*acidLoad)});
-      var paybackBasis = (quote && quote>0) ? quote : modeledRetrofit;
-      var paybackLabel = (quote && quote>0) ? ('at your '+fmt$(quote)+' quote') : 'at the modeled central estimate';
-      if (annualSaving>0){
-        stats.push({k:'Payback', v: fmt1(paybackBasis/annualSaving), u:'yr', n: paybackLabel});
-      } else {
-        stats.push({k:'Payback', v:'n/a', u:'', n:'no running-cost saving to pay it back with'});
-      }
-    } else {
-      var limeCapital = LIME_CAPITAL_PER_TDAY*acidLoad;
-      var ratio = annualSaving>0 ? 1+(annualSaving*S1_ANNUITY_MULT)/limeCapital : 1;
-      stats.push({k:'Comparable lime plant, capital', v: fmt$(limeCapital), u:'', n:'scaled to your flow'});
-      stats.push({k:'Reactor can cost up to', v: fmt$(limeCapital*ratio), u:'', n: fmt1(ratio)+'&times; the lime plant\'s capital and still tie it'});
-    }
-    $('dc-stats').innerHTML = stats.map(function(s){
-      return '<div class="dc-stat"><div class="k">'+s.k+'</div><div class="v">'+s.v+'<span class="u">'+s.u+'</span></div><div class="n">'+s.n+'</div></div>';
-    }).join('');
+    var flow=Math.max(parseFloat($('dc-flow').value)||0,0), ac=Math.max(parseFloat($('dc-acidity').value)||0,0), load=flow*ac/1e6;
+    $('dc-acidload').textContent=f1(load)+' t/day ('+f1(load*365)+' t/yr)';
+    var outlet=document.querySelector('input[name=dc-outlet]:checked').value;
+    $('dc-landfillfield').style.display=outlet==='landfill'?'':'none';
+    var ex=$('dc-existing').value, quote=parseFloat($('dc-quote').value), must=$('dc-musttreat').checked;
+    if(!(flow>0&&ac>0)){ $('dc-verdict').innerHTML='<span class="dc-lede">Enter a flow and an acidity.</span>'; $('dc-checks').innerHTML=$('dc-stats').innerHTML=''; return; }
+    var share=parseFloat($('dc-share').value), o={share:share,km:Math.max(parseFloat($('dc-haul').value)||0,0),flow:flow/1e4,load:load/10,outlet:outlet,land:Math.max(parseFloat($('dc-landfillprice').value)||0,0)}, r=C.run(o);
+    var retro=ex!=='no', save=ex==='caustic'?r.sCaus:r.sLime, net=ex==='caustic'?r.nCaus:r.nLime, cap=retro?r.capR:r.capN;
+    if(retro&&quote>0){ net=net.map(function(n,i){return n+(r.capR[i]-quote)*0.1176/365;}); cap=cap.map(function(){return quote;}); } // 8.1% over 20 years plus 1.5% upkeep
+    if(!retro&&quote>0){ r.slag=r.slag.map(function(v,i){return v+(quote-r.capN[i])*0.1326/365/flow;}); cap=cap.map(function(){return quote;}); }   // same, with 3% upkeep
+    var win=retro?C.pos(net):C.wins(r.slag,r.lime), winK=C.wins(r.slag,r.caus), one=C.wins(r.slag,C.run(Object.assign({stages:'one'},o)).lime.map(function(v){return v;})), sv=C.pos(save), big=load>=PASSIVE, cls='bad', txt, lede;
+    if(!must){ txt="Don't pursue yet"; lede='No one is required or paying to treat this discharge, so there is no treatment budget to replace.'; }
+    else if(!big){ txt='Passive bed instead'; lede='This load is small enough that a passive steel-slag leach bed probably beats any active plant, this one included.'; }
+    else if(win>=65){ cls='good'; txt='Worth a closer look'; lede=retro?'The saving pays for the reactor in most model runs.':'A new slag reactor comes out cheaper than a new lime plant in most model runs.'; }
+    else if(win>35){ txt='Too close to call'; lede='The model runs split. A vendor quote and the bench test decide it.'; }
+    else { txt="Doesn't pay"; lede=ex==='lime'?'A working lime plant is already paid for. The running-cost saving is too small to build a reactor on.':ex==='caustic'?'The saving on caustic soda is too small at this size to pay for the reactor.':'A new lime plant is cheaper in most model runs.'+(winK>=65?' The reactor still beats a new caustic soda plant ('+winK+' of 100 runs).':''); }
+    $('dc-verdict').innerHTML='<span class="dc-pill '+cls+'">'+txt+'</span><span class="dc-lede">'+lede+'</span>';
+    var ck=[
+      {ok:must,t:'Someone must pay to treat',d:must?'Confirmed.':'Without a permit, bond-forfeiture fund, or AML program, there is no reagent bill to replace.'},
+      {ok:big,t:'Acid load above the passive range',d:f1(load)+' t/day, against a rough '+f1(PASSIVE)+' t/day ceiling for passive slag beds.'},
+      {ok:sv>=50,t:'Cheaper to run than '+(ex==='caustic'?'caustic soda':'lime'),d:'In '+sv+' of 100 runs, with the haul distance and spent-slag outlet you set.'},
+      {ok:win>=65,t:retro?'Saving pays for the reactor':'Cheaper overall than a new lime plant',d:'In '+win+' of 100 runs, building cost included (20 years at 8.1%, plus upkeep).'+(retro?'':' That lime plant settles its solids in two steps so it can remove manganese. If one step is enough on this water, it is '+one+' of 100.')}];
+    $('dc-checks').innerHTML=ck.map(function(c){return '<div class="dc-check '+(c.ok?'pass':'fail')+'"><span class="m">'+(c.ok?'\u2713':'\u2715')+'</span><span><b>'+c.t+'</b><span class="dsc">'+c.d+'</span></span></div>';}).join('');
+    var st=[{k:'Running-cost saving',v:fmt(C.q(save,.5)),u:'/day',n:'against '+(ex==='caustic'?'caustic soda':'lime')+' at '+Math.round(share*100)+'% slag use; range '+rng(save,fmt)},
+      {k:retro?'Reactor and added units':'New slag plant',v:M(C.q(cap,.5)),u:'',n:quote>0?'your quote':'desk estimate; range '+rng(cap,M)}];
+    if(retro){ var pb=save.map(function(s,i){return s>0?cap[i]/(s*365):999;}), m=C.q(pb,.5), hi=C.q(pb,.9), y=function(v){return v>50?'over 50':f1(v)};
+      st.push({k:'Payback',v:y(m),u:' years',n:'range '+y(C.q(pb,.1))+' to '+y(hi)+' years, before interest'});
+      st.push({k:'After paying for the reactor',v:fmt(C.q(net,.5)),u:'/day',n:'range '+rng(net,fmt)}); }
+    else { st.push({k:'New lime plant',v:M(C.q(r.capL,.5)),u:'',n:'desk estimate; range '+rng(r.capL,M)});
+      st.push({k:'Cost per cubic metre',v:'$'+C.q(r.slag,.5).toFixed(2),u:'',n:'against $'+C.q(r.lime,.5).toFixed(2)+' for lime, $'+C.q(r.stone,.5).toFixed(2)+' for the same reactor on limestone and $'+C.q(r.caus,.5).toFixed(2)+' for caustic soda'}); }
+    $('dc-stats').innerHTML=st.map(function(s){return '<div class="dc-stat"><div class="k">'+s.k+'</div><div class="v">'+s.v+'<span class="u">'+s.u+'</span></div><div class="n">'+s.n+'</div></div>';}).join('');
   }
-
-  ['dc-flow','dc-acidity','dc-haul','dc-existing','dc-musttreat','dc-landfillprice','dc-quote'].forEach(function(id){
-    $(id).addEventListener('input', compute);
-    $(id).addEventListener('change', compute);
-  });
-  document.querySelectorAll('input[name=dc-outlet]').forEach(function(r){ r.addEventListener('change', compute); });
+  ['dc-flow','dc-acidity','dc-haul','dc-existing','dc-musttreat','dc-landfillprice','dc-quote','dc-share'].forEach(function(id){ $(id).addEventListener('input',compute); $(id).addEventListener('change',compute); });
+  document.querySelectorAll('input[name=dc-outlet]').forEach(function(r){ r.addEventListener('change',compute); });
   compute();
 })();
 </script>
