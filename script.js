@@ -153,3 +153,8 @@
     if (e.key === 'ArrowRight') show(current + 1);
   });
 })();
+
+/* if the browser kept an older copy of this page, fetch the current one (once) */
+(function () { var l = document.querySelector('link[href*="style.css?v="]'), v = l && l.href.split('v=')[1]; if (!v || !window.fetch) return;
+  fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (n) { n = n.trim(); if (!/^\d{8}[a-z]$/.test(n) || n === v) return;
+    try { if (sessionStorage.getItem('v') === n + location.pathname) return; sessionStorage.setItem('v', n + location.pathname); } catch (e) { return; } location.reload(); }).catch(function () {}); })();

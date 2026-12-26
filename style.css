@@ -1218,24 +1218,24 @@ body{font-family:SubN,'Manrope',-apple-system,sans-serif}
 .mnav summary{list-style:none}.mnav[open] .mnav-list{animation:mnin .32s cubic-bezier(.2,.8,.2,1)}@keyframes mnin{from{opacity:0;transform:translateY(-8px)}}
 
 /* ---- tabs: every switch between things uses this one style */
-:root{--tab:19px;--tab-off:#6b7585;--tab-gap:30px}
-body .hp-n button,body .dcm button,body .dtabs button,body #cfd-root .tv-row button,body #cfd-root .tv-row .tv-seg button,body #cfd-root .tv-row .tv-seg button.on,body #cfd-root .fsw button,body .sp-n button,body .ab-jump a,body .cmp .cmp-seg button,body .cmp .cmp-me .cmp-seg button,body .alt5 button b{font-size:var(--tab)!important;font-weight:800!important;letter-spacing:-.015em!important;line-height:1.35!important;text-transform:none!important;white-space:nowrap}
-body .hp-n button,body .dcm button,body .dtabs button,body #cfd-root .tv-row button,body #cfd-root .tv-row .tv-seg button,body #cfd-root .tv-row .tv-seg button.on,body #cfd-root .fsw button,body .ab-jump a,body .cmp .cmp-seg button,body .cmp .cmp-me .cmp-seg button{padding:4px 0 13px!important;color:var(--tab-off)!important;background:none!important;height:auto!important}
+:root{--tab:17px;--tab-off:#6b7585;--tab-gap:28px}
+body .hp-n button,body .dcm button,body .dtabs button,body #cfd-root .tv-row button,body #cfd-root .tv-row .tv-seg button,body #cfd-root .tv-row .tv-seg button.on,body #cfd-root .fsw button,body .sp-n button,body .ab-jump a,body .cmp .cmp-seg button,body .cmp .cmp-me .cmp-seg button,body .alt5 button b{font-size:var(--tab)!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.35!important;text-transform:none!important;white-space:nowrap}
+body .hp-n button,body .dcm button,body .dtabs button,body #cfd-root .tv-row button,body #cfd-root .tv-row .tv-seg button,body #cfd-root .tv-row .tv-seg button.on,body #cfd-root .fsw button,body .ab-jump a,body .cmp .cmp-seg button,body .cmp .cmp-me .cmp-seg button{padding:4px 0 11px!important;color:var(--tab-off)!important;background:none!important;height:auto!important}
 body .hp-n button:hover,body .dcm button:hover,body .dtabs button:hover,body #cfd-root .tv-row button:hover,body #cfd-root .tv-row .tv-seg button:hover,body #cfd-root .fsw button:hover,body .ab-jump a:hover,body .cmp .cmp-seg button:hover,body .cmp .cmp-me .cmp-seg button:hover,body .hp-n button[aria-selected=true],body .dcm button[aria-selected=true],body .dtabs button[aria-selected=true],body #cfd-root .tv-row button[aria-selected=true],body #cfd-root .tv-row .tv-seg button[aria-selected=true],body #cfd-root .fsw button[aria-selected=true],body .ab-jump a[aria-selected=true],body .cmp .cmp-seg button[aria-selected=true],body .cmp .cmp-me .cmp-seg button[aria-selected=true],body .hp-n button[aria-pressed=true],body .dcm button[aria-pressed=true],body .dtabs button[aria-pressed=true],body #cfd-root .tv-row button[aria-pressed=true],body #cfd-root .tv-row .tv-seg button[aria-pressed=true],body #cfd-root .fsw button[aria-pressed=true],body .ab-jump a[aria-pressed=true],body .cmp .cmp-seg button[aria-pressed=true],body .cmp .cmp-me .cmp-seg button[aria-pressed=true],body .hp-n button.on,body .dcm button.on,body .dtabs button.on,body #cfd-root .tv-row button.on,body #cfd-root .tv-row .tv-seg button.on,body #cfd-root .fsw button.on,body .ab-jump a.on,body .cmp .cmp-seg button.on,body .cmp .cmp-me .cmp-seg button.on{color:var(--text)!important}
 body .hp-n,body .dcm,body .dtabs,body #cfd-root .fsw,body .ab-jump,body .cmp .cmp-me .cmp-seg{gap:4px var(--tab-gap)!important;border-bottom:1px solid var(--border)!important}
 body .dtabs button{position:relative;border-bottom:0!important;margin-bottom:0!important}
-body .dtabs button::after,body .ab-jump a::after,body #cfd-root .tv-row button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+body .dtabs button::after,body .ab-jump a::after,body #cfd-root .tv-row button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 body .dtabs button.on::after,body .ab-jump a:hover::after,body .ab-jump a:focus-visible::after,body #cfd-root .tv-row button.on::after{transform:none}
 body #cfd-root .tv-segbar,body #cfd-root .tv-bar{display:none!important}
 body #cfd-root .tv-row,body #cfd-root .tv-row .tv-seg{gap:4px var(--tab-gap)!important}
-body #cfd-root .fsw{padding-bottom:0}body #cfd-root .fsw i,body .cmp .cmp-seg .ln{height:3px;background:var(--accent)}
-body .sp-n{gap:6px var(--tab-gap)}body .sp-n button{padding:4px 0 13px}body .sp-n i{height:3px;border-radius:0}
+body #cfd-root .fsw{padding-bottom:0}body #cfd-root .fsw i,body .cmp .cmp-seg .ln{height:2px;background:var(--accent)}
+body .sp-n{gap:6px var(--tab-gap)}body .sp-n button{padding:4px 0 11px}body .sp-n i{height:2px;border-radius:0}body .hp-n i,body .dcm button::after{height:2px}body #cfd-root .fsw{gap:4px clamp(12px,1.2vw,28px)!important}
 body .ab-jump{padding-top:0;border-top:0;align-items:flex-end}body .ab-jump>span{display:none}body .ab-jump a{position:relative;border-bottom:0!important}
 body .alt5 ul{display:flex;flex-wrap:wrap;gap:4px var(--tab-gap);border-bottom:1px solid var(--border)}body .alt5 li{min-width:0}
-body .alt5 button{position:relative;border:0!important;padding:4px 0 13px;font-size:15px;color:var(--text-dim)!important}body .alt5 button b{color:var(--tab-off)!important}
+body .alt5 button{position:relative;border:0!important;padding:4px 0 11px;font-size:15px;color:var(--text-dim)!important}body .alt5 button b{color:var(--tab-off)!important}
 body .alt5 button:hover b,body .alt5 button[aria-pressed=true] b{color:var(--text)!important}
-body .alt5 button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}body .alt5 button[aria-pressed=true]::after{transform:none}
-@media(max-width:860px){:root{--tab:16.5px;--tab-gap:20px}
+body .alt5 button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}body .alt5 button[aria-pressed=true]::after{transform:none}
+@media(max-width:860px){:root{--tab:15.5px;--tab-gap:20px}
 body .hp-n,body .dcm,body .dtabs,body #cfd-root .fsw,body .ab-jump{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 body .dcm button::after,body .dtabs button::after,body .ab-jump a::after{bottom:0}
 body .hp-n::-webkit-scrollbar,body .dcm::-webkit-scrollbar,body .dtabs::-webkit-scrollbar,body .fsw::-webkit-scrollbar,body .ab-jump::-webkit-scrollbar{display:none}}
@@ -1247,3 +1247,13 @@ body #cfd-root .tv-top{position:relative;display:block}body #cfd-root .tv-acts{p
 @media(max-width:860px){body .ab-bar{padding:10px 20px 0}}
 @media(prefers-reduced-motion:reduce){body .dtabs button::after,body .ab-jump a::after,body .alt5 button::after{transition:none}}
 /* end tabs */
+
+/* ---- stills: shown until the 3D is running, and kept if it cannot run */
+[data-live=loop],[data-live=bloop]{background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+[data-live=loop]:not(.live){background-image:url(assets/still-tank.webp)!important}[data-live=bloop]:not(.live){background-image:url(assets/still-basin.webp)!important}
+body .hart.live3.nolive{display:block}
+.ls .ls-v::before{content:"";position:absolute;right:max(48px,calc(50% - var(--col)/2 + 48px));top:7%;bottom:7%;width:46%;background:url(assets/still-tank.webp) center/contain no-repeat;transition:opacity .5s;pointer-events:none}
+.ls[data-live=bstory] .ls-v::before{background-image:url(assets/still-basin.webp)}.ls.live .ls-v::before{opacity:0}
+body .ls.nolive .ls-v{position:relative}body .ls.nolive .ls-s{max-width:44%}
+@media(max-width:1000px){.ls .ls-v::before{left:24px;right:24px;width:auto;top:4%;bottom:44%}body .ls.nolive .ls-v::before{position:static;display:block;height:300px;margin:24px 24px 0}body .ls.nolive .ls-s{max-width:none}}
+/* end stills */

@@ -24,7 +24,10 @@
   }
   function load(src) {
     if (!cache[src]) {
-      cache[src] = fetch(src).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.text(); });
+      cache[src] = (function go(tries) {
+        return fetch(src, tries ? { cache: 'reload' } : {}).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.text(); })
+          .catch(function (e) { if (tries > 3) { delete cache[src]; throw e; } return new Promise(function (ok) { setTimeout(ok, 700 * (tries + 1)); }).then(function () { return go(tries + 1); }); });
+      })(0);
     }
     return cache[src];
   }
