@@ -1209,7 +1209,6 @@ body .it{font-size:var(--h-item)!important;line-height:1.25!important;letter-spa
 body #cfd-root h3,body .locked .dpanel h3{font-size:clamp(23px,2vw,27px)!important;line-height:1.14!important;letter-spacing:-.03em!important;font-weight:800!important}body #cfd-root h4{letter-spacing:-.01em!important}
 body #cfd-root h5,body #cfd-root .tk-zl h4,body #cfd-root .k{font-size:14px!important;letter-spacing:0!important;text-transform:none!important}
 @media(max-width:620px){:root{--h-item:18.5px}body .big-lede{font-size:18px;margin-top:-12px}body .sec-head{margin-bottom:20px}}
-
 /* Manrope draws its small 2 too low, so subscripts come from the system font */
 @font-face{font-family:SubN;src:local('Arial'),local('Helvetica'),local('Liberation Sans');unicode-range:U+2080-2089;font-weight:100 599}
 @font-face{font-family:SubN;src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica-Bold'),local('Liberation Sans Bold');unicode-range:U+2080-2089;font-weight:600 900}
@@ -1257,3 +1256,6 @@ body .hart.live3.nolive{display:block}
 body .ls.nolive .ls-v{position:relative}body .ls.nolive .ls-s{max-width:44%}
 @media(max-width:1000px){.ls .ls-v::before{left:24px;right:24px;width:auto;top:4%;bottom:44%}body .ls.nolive .ls-v::before{position:static;display:block;height:300px;margin:24px 24px 0}body .ls.nolive .ls-s{max-width:none}}
 /* end stills */
+/* ---- q: one tab lit at a time in the tank */
+#cfd-root .tv[data-mode=parts] .tv-seg button.on{color:#6b7585!important}#cfd-root .tv[data-mode=parts] .tv-seg button.on::after{transform:scaleX(0)!important}
+/* end q */
