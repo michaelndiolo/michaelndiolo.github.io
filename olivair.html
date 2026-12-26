@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OlivAir - Michael Ndiolo</title>
 <meta name="description" content="OlivAir is my study of better reactors for two jobs: cleaning acid mine water and storing CO2 in sea water. Modeled, not built.">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michaelndiolo.github.io/olivair.html">
 <meta property="og:title" content="OlivAir - Michael Ndiolo">
 <meta property="og:description" content="OlivAir is my study of better reactors for two jobs: cleaning acid mine water and storing CO2 in sea water. Modeled, not built.">
-<meta property="og:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OlivAir - Michael Ndiolo">
 <meta name="twitter:description" content="OlivAir is my study of better reactors for two jobs: cleaning acid mine water and storing CO2 in sea water. Modeled, not built.">
-<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
+<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226h">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -92,33 +92,44 @@
   </div>
 
 
-<header class="ov-hero reveal">
-  <div>
-    <div class="eyebrow">OlivAir &middot; my study since 2023</div>
-    <h1>Can one industry&rsquo;s waste solve another industry&rsquo;s problem?</h1>
-    <p class="lead">OlivAir is the name I give to that question. It isn&rsquo;t a company. Three years in, the answer keeps leading me back to the equipment: the same material can do a lot more in a better reactor.</p>
-    <div class="hero-cta">
-      <a class="link-btn magnet" href="reactor.html">Mine water reactor &rarr;</a>
-      <a class="link-btn magnet" href="basin.html">CO&#8322; reactor &rarr;</a>
-      <a class="link-btn magnet" href="engineering.html">Where it stands &rarr;</a>
-    </div>
-  </div>
-  <div class="ov-mark markmask" role="img" aria-label="The OlivAir mark"></div>
-</header>
-
 <style>
-.ov-hero h1{font-size:clamp(36px,4.6vw,54px);line-height:1.06;max-width:15em;text-wrap:balance}
-.ls{position:relative;height:300vh;background:linear-gradient(#f4f6fa,#e6ecf4)}
-.ls-v{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.ls-c{position:absolute;inset:0}
+.mkf{position:relative;height:min(88vh,760px);min-height:580px;margin-top:26px;overflow:hidden;background:#0b1727;--ink:#eef4fc;--soft:#a9bdd6;--line:rgba(255,255,255,.22);--fillc:#eef4fc}.mkf.lit{--ink:var(--text);--soft:var(--text-dim);--line:rgba(23,50,79,.16);--fillc:var(--accent-dark)}
+.mkf canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}.mkf-x{position:absolute;inset:0;max-width:calc(var(--col) + 96px);margin:0 auto;padding:0 48px;pointer-events:none}
+.mkf-s{position:absolute;left:48px;top:47%;width:min(43%,500px);transform:translateY(calc(-50% + 16px));opacity:0;visibility:hidden;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}.mkf-s.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .9s .35s,transform 1.1s .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.mkf-s h1,.mkf-s h2{font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance;color:var(--ink);transition:color 1s}.mkf-s p{font-size:18px;line-height:1.6;color:var(--soft);margin-top:20px;max-width:440px;text-wrap:pretty;transition:color 1s}
+.mkf .hero-cta{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:30px}.mkf .link-btn{pointer-events:auto;color:var(--ink);border-color:var(--ink)}
+.mkf .ls-k .ls-r::-webkit-slider-runnable-track{background:linear-gradient(var(--fillc),var(--fillc)) 0 100%/var(--v) var(--h) no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat}.mkf .ls-k .ls-r::-moz-range-track{background:linear-gradient(var(--fillc),var(--fillc)) 0 100%/var(--v) var(--h) no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat}.mkf .ls-pl:focus-visible{color:var(--ink)}
+.mkf:not(.live) .ls-k{display:none}
+@media(min-width:901px){.mkf-s:first-child{width:min(49%,580px)}.mkf-s:first-child h1{font-size:clamp(32px,3.7vw,52px)}}
+@media(max-width:900px){.mkf{height:min(92vh,700px);min-height:600px}.mkf-x{padding:0 24px}.mkf-s{left:24px;right:24px;width:auto;top:auto;bottom:74px;transform:translateY(16px)}.mkf-s.on{transform:none}.mkf-s h1,.mkf-s h2{font-size:clamp(28px,7.6vw,38px)}.mkf-s p{font-size:16px;margin-top:12px}.mkf .hero-cta{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.mkf-s,.mkf-s *{transition:none!important}}
+.ls{position:relative;height:min(88vh,740px);min-height:560px;background:linear-gradient(#f4f6fa,#e6ecf4);border-bottom:1px solid var(--border)}.ls+.ls{background:linear-gradient(#f3f7f8,#dfe9ee)}
+.ls-v{position:absolute;inset:0;overflow:hidden}.ls-c{position:absolute;inset:0;cursor:grab;touch-action:pan-y}.ls-c.dr{cursor:grabbing}
 .ls-x{position:absolute;inset:0;max-width:var(--col);margin:0 auto;padding:0 48px;pointer-events:none}
-.ls-s{position:absolute;left:48px;top:50%;width:min(36%,390px);transform:translateY(calc(-50% + 18px));opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}.ls-s.on{opacity:1;transform:translateY(-50%)}
-.ls-s h2{font-size:clamp(27px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--text);text-wrap:balance}.ls-s p{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:14px}.ls-s p b{color:var(--accent);font-weight:800}.ls-s a{pointer-events:auto;display:inline-block;margin-top:20px}
+.ls-s{position:absolute;left:48px;top:44%;width:min(36%,390px);transform:translateY(calc(-50% + 18px));opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}.ls-s.on{opacity:1;transform:translateY(-50%)}
+.ls-s h2{font-size:clamp(27px,3.1vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--text);text-wrap:balance}.ls-s p{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:14px}.ls-s p b{color:var(--accent);font-weight:800}.ls-s a{pointer-events:none;display:inline-block;margin-top:20px}.ls-s.on a{pointer-events:auto}
 .ls-t{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}.ls-t.on{opacity:1}.ls-t::before{content:"";position:absolute;left:0;top:0;width:34px;border-top:1.5px solid var(--accent-dark)}.ls-t span{position:absolute;left:42px;top:-.72em;font-size:15px;font-weight:700;color:var(--accent-dark)}
-.ls-p{position:absolute;left:48px;bottom:34px;width:120px;height:3px;background:rgba(23,50,79,.14)}.ls-p i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.ls.nolive{height:auto}.ls.nolive .ls-v{position:static;height:auto}.ls.nolive .ls-c,.ls.nolive .ls-t,.ls.nolive .ls-p{display:none}.ls.nolive .ls-x{position:static;padding:60px 48px}.ls.nolive .ls-s{position:static;opacity:1;transform:none;width:auto;margin-bottom:34px}
-@media(max-width:1000px){.ls-s{top:auto;bottom:74px;width:auto;right:24px;left:24px;transform:translateY(18px)}.ls-s.on{transform:none}.ls-s p{font-size:16px;margin-top:9px}.ls-p{left:24px;bottom:38px}.ls-x{padding:0 24px}}
-@media(max-width:760px){.ls{height:270vh}}
+.ls-k{position:absolute;left:48px;right:48px;bottom:22px;pointer-events:auto}
+.ls-pl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}.ls-pl:focus-visible{left:0;bottom:30px;width:auto;height:auto;clip-path:none;padding:4px 0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--text)}.ls-pl::after{content:"Pause"}.ls-pl.paused::after{content:"Play"}
+.ls-r{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:none;cursor:pointer;--v:0%;--h:1px}.ls-r::-webkit-slider-runnable-track{height:3px;background:linear-gradient(var(--accent-dark),var(--accent-dark)) 0 100%/var(--v) var(--h) no-repeat,linear-gradient(rgba(23,50,79,.16),rgba(23,50,79,.16)) 0 100%/100% 1px no-repeat;transition:background-size .15s linear}.ls-r::-moz-range-track{height:3px;background:linear-gradient(var(--accent-dark),var(--accent-dark)) 0 100%/var(--v) var(--h) no-repeat,linear-gradient(rgba(23,50,79,.16),rgba(23,50,79,.16)) 0 100%/100% 1px no-repeat}.ls-r::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;background:none;border:0}.ls-r::-moz-range-thumb{width:28px;height:28px;background:none;border:0}.ls-r{--h:1.5px}.ls-r:hover,.ls-r:active{--h:3px}
+.ls-pl:focus-visible,.ls-r:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ls.nolive{height:auto;min-height:0}.ls.nolive .ls-v{position:static}.ls.nolive .ls-c,.ls.nolive .ls-t,.ls.nolive .ls-k{display:none}.ls.nolive .ls-x{position:static;padding:60px 48px}.ls.nolive .ls-s{position:static;opacity:1;transform:none;width:auto;margin-bottom:34px}
+@media(max-width:1000px){.ls{height:min(92vh,720px);min-height:600px}.ls-s{top:auto;bottom:78px;width:auto;right:24px;left:24px;transform:translateY(18px)}.ls-s.on{transform:none}.ls-s p{font-size:16px;margin-top:9px}.ls-s a{margin-top:12px}.ls-x{padding:0 24px}.ls-k{left:24px;right:24px;bottom:12px}}
+.yr{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:10px}.yr::before,.yr::after{content:"";position:absolute;left:0;right:0;top:64px;height:2px;background:var(--border)}.yr::after{background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.8s .2s cubic-bezier(.3,.7,.2,1)}.yr.in::after{transform:none}
+.yr div{position:relative}.yr b{display:block;font-size:clamp(30px,3.3vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--accent-dark);height:50px}.yr i{position:absolute;z-index:1;left:0;top:58px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}.yr div:last-child i{background:var(--accent);animation:pulse 2.2s ease-in-out infinite}.yr h3{font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.3;margin-top:42px}.yr p{font-size:15px;line-height:1.55;color:var(--text-dim);margin-top:5px}
+@media(max-width:860px){.yr{grid-template-columns:1fr;gap:26px;padding-left:30px}.yr::before,.yr::after{left:6px;right:auto;top:6px;bottom:10px;width:2px;height:auto}.yr::after{transform:scaleY(0);transform-origin:top}.yr i{left:-30px;top:8px}.yr b{height:auto;font-size:30px}.yr h3{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.ls-s,.yr::after{transition:none}}
 </style>
+<header class="mkf"><canvas role="img" aria-label="The OlivAir mark: a closed recycling loop breaks open, its arms bend inward and meet at one point, and the space between them turns out to be a plant"></canvas><div class="mkf-x">
+<div class="mkf-s on"><h1>Can one industry&rsquo;s waste solve another industry&rsquo;s problem?</h1><p>OlivAir is the name I give to that question. It isn&rsquo;t a company. It&rsquo;s what I work on.</p></div>
+<div class="mkf-s"><h2>It begins as a loop.</h2><p>The recycling symbol promises that everything comes back around. This one breaks open. The CO&#8322; is meant to go in and stay in.</p></div>
+<div class="mkf-s"><h2>Then it all comes to a point.</h2><p>Gas, water and rock meet in one place. The shape of the mark is the shape of the reaction.</p></div>
+<div class="mkf-s"><h2>And something grows in the gap.</h2><p>Nobody drew the plant. It&rsquo;s the space the broken loop left behind.</p></div>
+<div class="mkf-s"><h2>I didn&rsquo;t invent the reaction. I just stopped wasting it.</h2><div class="hero-cta"><a class="link-btn" href="reactor.html">Mine water reactor &rarr;</a><a class="link-btn" href="basin.html">CO&#8322; reactor &rarr;</a></div></div>
+<div class="ls-k"><button type="button" class="ls-pl" aria-label="Pause"></button><input class="ls-r" type="range" min="0" max="1000" value="0" aria-label="The story of the mark: move through it"></div></div></header>
+
+
+
 <section class="ls" data-live="story" aria-label="The mine water reactor, step by step">
   <div class="ls-v"><div class="ls-c"></div>
     <div class="ls-t" data-p="trough"><span>Overflow rim</span></div><div class="ls-t" data-p="shell"><span>Tank wall</span></div><div class="ls-t" data-p="bed"><span>Bed of stone</span></div><div class="ls-t" data-p="plate"><span>Nozzle floor</span></div>
@@ -126,7 +137,7 @@
       <div class="ls-s on"><h2>Mines make acid water. Stone can treat it.</h2><p>It works until iron crusts over the stone and it stops. Then the stone is replaced, or the mine buys lime.</p></div>
       <div class="ls-s"><h2>So I&rsquo;m redesigning the tank.</h2><p>It&rsquo;s a wall, a floor full of nozzles, a bed of stone and a rim. The stone is the only thing in there that moves.</p></div>
       <div class="ls-s"><h2>Water lifts the bed in pulses.</h2><p>The grains rub each other clean. Now showing <b data-stone>steel slag</b>, one of five stones it can run on.</p><a class="link-btn" href="reactor.html">Open the mine water reactor &rarr;</a></div>
-      <div class="ls-p"><i></i></div>
+      <div class="ls-k"><button type="button" class="ls-pl" aria-label="Pause"></button><input class="ls-r" type="range" min="0" max="1000" value="0" aria-label="Mine water reactor: move through it"></div>
     </div>
   </div>
 </section><section class="ls" data-live="bstory" aria-label="The CO2 reactor, step by step">
@@ -136,73 +147,14 @@
       <div class="ls-s on"><h2>Olivine can store CO&#8322;. On a beach it takes decades.</h2><p>High pressure does it in an hour, but takes far more power.</p></div>
       <div class="ls-s"><h2>So I&rsquo;m designing a pool for it.</h2><p>It&rsquo;s a lined bank, pipes along the floor, a bed of ground rock and a rim. No lid and no pressure. The rock is the only thing in there that moves.</p></div>
       <div class="ls-s"><h2>Rising water keeps the rock floating.</h2><p>CO&#8322; goes in and bicarbonate comes out. Now showing <b data-stone>fresh olivine</b>, one of the rocks it can run on.</p><a class="link-btn" href="basin.html">Open the CO&#8322; reactor &rarr;</a></div>
-      <div class="ls-p"><i></i></div>
+      <div class="ls-k"><button type="button" class="ls-pl" aria-label="Pause"></button><input class="ls-r" type="range" min="0" max="1000" value="0" aria-label="CO2 reactor: move through it"></div>
     </div>
   </div>
 </section>
 <p class="ls-n dim small" style="max-width:var(--col);margin:0 auto;padding:16px 48px 0">From my CAD models, with the part that makes the pulse left out. Nothing is built yet.</p>
 
-<section id="numbers">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">By the numbers</span><span class="sec-line"></span></div>
-    <div class="bignums reveal">
-      <div class="bn"><div class="v">TRL 2<small>of 9</small></div><div class="l">Where it stands</div><div class="n">Modeled on paper.</div><div class="trlbar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="bn"><div class="v">2</div><div class="l">Reactors</div><div class="n">One for acid mine water, one for captured CO&#8322;. Each can run on several rocks.</div></div>
-      <div class="bn"><div class="v">0</div><div class="l">Bench measurements</div><div class="n">So far. The planned tests come after the work Dr. McCormick sets.</div></div>
-      <div class="bn"><div class="v">3<small>years</small></div><div class="l">Of the study</div><div class="n">From a passive device in 2023 to two reactor designs now.</div></div>
-    </div>
-    
-  </div>
-</section>
-
-<section id="timeline" class="alt-bg">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">Three years</span><span class="sec-line"></span></div>
-    <div class="timeline reveal">
-      <div class="tl-item"><span class="tl-dot"></span><div class="tl-when">2023 &ndash; 2025</div><div class="tl-title">Frost Science STEM Challenge, 2nd place</div><div class="tl-body">The first version was a passive, self-powered olivine-weathering device: solar-driven airflow, a photocatalytic TiO&#8322;/zeolite coating, and an electret-based moisture system. It placed 2nd in May 2025 in a team engineering-design competition on climate change at the Frost Museum of Science in Miami.</div></div>
-      <div class="tl-item"><span class="tl-dot"></span><div class="tl-when">2023 &ndash; 2026</div><div class="tl-title">From a device to an industrial design</div><div class="tl-body">The study moved from a passive device to industrial reactor ideas, written up as a platform paper and ten application extensions. The design changed many times, and after many rounds of review it narrowed in November 2026 to three modest ideas that use steel-slag fines.</div></div>
-      <div class="tl-item"><span class="tl-dot"></span><div class="tl-when">Nov 2026</div><div class="tl-title">Lean cost model</div><div class="tl-body">Rebuilt the desk cost model as a lean workbook for the three ideas, with placeholder prices flagged. It is a model, not a measurement: the next steps are a vendor quote and bench data.</div></div>
-      <div class="tl-item current"><span class="tl-dot"></span><div class="tl-when">Ongoing</div><div class="tl-title">Advised by Dr. Mike McCormick (Hamilton Biology &amp; Environmental Engineering)</div><div class="tl-body">Weekly meetings since mid-September 2026. Lab safety training is complete; bench work has not started. My own experiments come after the work Dr. McCormick sets.</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="mark">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">The mark</span><span class="sec-line"></span></div>
-    <p class="reveal" style="color:var(--text-dim); max-width:640px; margin-bottom:8px">Three things had to be true at once for this mark to work. Watch, or click through them.</p>
-    <div class="mark-showcase reveal">
-      <div class="mark-stage" id="markStage" data-step="0">
-        <img class="mark-ghost" src="assets/mark-symbol.png" alt="The OlivAir mark">
-        <img class="mark-overlay mo-arms" src="assets/mark-arms-tint.png" alt="">
-        <img class="mark-overlay mo-point" src="assets/mark-point-tint.png" alt="">
-        <img class="mark-overlay mo-plant" src="assets/mark-plant-tint.png" alt="">
-        <div class="mark-ring"></div>
-      </div>
-      <div class="mark-rail">
-        <button class="mrail-step active" data-step="0">
-          <span class="mrail-top"><span class="mrail-num">01</span><span class="mrail-label">The broken loop</span></span>
-          <span class="mrail-bar"><span class="mrail-fill"></span></span>
-        </button>
-        <button class="mrail-step" data-step="1">
-          <span class="mrail-top"><span class="mrail-num">02</span><span class="mrail-label">The convergent point</span></span>
-          <span class="mrail-bar"><span class="mrail-fill"></span></span>
-        </button>
-        <button class="mrail-step" data-step="2">
-          <span class="mrail-top"><span class="mrail-num">03</span><span class="mrail-label">The hidden plant</span></span>
-          <span class="mrail-bar"><span class="mrail-fill"></span></span>
-        </button>
-      </div>
-      <div class="mark-caption">
-        <p class="mc active" data-step="0">The recycling symbol is the most recognized environmental icon in the world: circulation, reuse, continuity. The OlivAir mark starts with that familiarity and breaks it: three arms begin exactly as a loop would, then bend inward instead of closing it. Three streams enter the system: exhaust CO&#8322;, calcium-rich solids, and water. What looks like circulation is termination: the CO&#8322; is meant to stay locked away and not return to the air.</p>
-        <p class="mc" data-step="1">Where the loop would close, the mark narrows to a downward point instead: the point where stack gas, water, and mineral converge. The CO&#8322; that is captured ends up in solid carbonate, in a form meant to stay out of the atmosphere on a human timescale.</p>
-        <p class="mc" data-step="2">In the dark space the converging arms leave behind, a plant form emerges, not added as decoration, but carved by the geometry itself. <strong>I didn't invent the reaction. I just stopped wasting it.</strong></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
+<section id="timeline"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">So far</span><span class="sec-line"></span></div>
+<div class="yr reveal"><div><b>2023</b><i></i><h3>A small solar device</h3><p>The first version, back in high school.</p></div><div><b>2025</b><i></i><h3>2nd place, Frost Science</h3><p>A climate design challenge in Miami.</p></div><div><b>2026</b><i></i><h3>Two reactors</h3><p>The idea moves into industrial equipment. Modeled, not built.</p></div><div><b>Now</b><i></i><h3>With Dr. Mike McCormick</h3><p>Weekly research at Hamilton. The bench comes next.</p></div></div></div></section>
 
 <div class="statement reveal">
   <div class="eq-bg">
@@ -223,7 +175,7 @@
       <div class="faq-item"><div class="faq-q"><span>Why is some of the detail locked?</span><span class="faq-plus">+</span></div><div class="faq-a">The drawings, the step-by-step design and the 3D models are shared with people I am talking to. I give out one password, and it opens every locked section on the site at once. If you would like it, email me and tell me a little about why you are interested.</div></div>
       <div class="faq-item"><div class="faq-q"><span>Are the numbers measured?</span><span class="faq-plus">+</span></div><div class="faq-a">No. They come from a desk model with placeholder prices that are flagged as such. Bench measurements and a vendor quote are still to come.</div></div>
       <div class="faq-item"><div class="faq-q"><span>Do you build as well as model?</span><span class="faq-plus">+</span></div><div class="faq-a">So far it is modeled (TRL 2), not built. My own bench tests come after the work I am doing with Dr. McCormick.</div></div>
-      <div class="faq-item"><div class="faq-q"><span>Are you looking for research opportunities?</span><span class="faq-plus">+</span></div><div class="faq-a">Yes. I am always open to conversations about industrial chemistry, mine water, CO&#8322; storage, or reactor engineering research, alongside coursework and athletics at Hamilton.</div></div>
+      <div class="faq-item"><div class="faq-q"><span>Are you looking for research opportunities?</span><span class="faq-plus">+</span></div><div class="faq-a">Yes. I am always open to conversations about industrial chemistry, mine water, CO&#8322; storage, or reactor engineering research, alongside coursework at Hamilton.</div></div>
     </div>
   </div>
 </section>
@@ -256,6 +208,7 @@
 
 <script src="script.js"></script>
 
-<script src="assets/tank-live.js?v=20261226h" defer></script>
+<script src="assets/tank-live.js?v=20261226n" defer></script>
+<script src="assets/mark-film.js?v=20261226n" defer></script>
 </body>
 </html>

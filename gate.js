@@ -45,6 +45,7 @@
     var v = el.querySelector('.viewer'), f = el.querySelector('iframe'), btn = el.querySelector('.vfs');
     var sc = el.getAttribute('data-scene');
     if (sc) html = html.replace('<head>', '<head><script>window.OLSCENE=' + JSON.stringify(sc) + '</script>');
+    f.addEventListener('load', function () { var q = el.getAttribute('data-view'); if (q) f.contentWindow.postMessage({ olview: q }, '*'); });
     f.srcdoc = html;
     function inFs() { return v.classList.contains('fs') || document.fullscreenElement === v || document.webkitFullscreenElement === v; }
     function setLabel() { btn.textContent = inFs() ? 'Exit full screen' : 'Full screen'; }
@@ -88,7 +89,7 @@
     Array.prototype.forEach.call(par.children, function (b) { b.classList.toggle('on', b === t); });
     if (par.classList.contains('dtabs')) {
       var k = t.getAttribute('data-t');
-      Array.prototype.forEach.call(root.querySelectorAll('.dpanel'), function (p) { var on = p.getAttribute('data-p') === k; p.classList.toggle('on', on); if (on) { var c3 = p.querySelector('.d3d'); if (c3 && c3._mount) c3._mount(); } });
+      Array.prototype.forEach.call(root.querySelectorAll('.dpanel'), function (p) { var on = (' ' + p.getAttribute('data-p') + ' ').indexOf(' ' + k + ' ') >= 0; p.classList.toggle('on', on); if (on) { var c3 = p.querySelector('.d3d'); if (c3) { c3.setAttribute('data-view', k); if (c3._mount) c3._mount(); var fr = c3.querySelector('iframe'); if (fr && fr.contentWindow) fr.contentWindow.postMessage({ olview: k }, '*'); } } });
       window.dispatchEvent(new Event('resize'));
     } else {
       var m = t.getAttribute('data-m');

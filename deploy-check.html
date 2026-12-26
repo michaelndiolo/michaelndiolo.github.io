@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Check a site - Michael Ndiolo</title>
 <meta name="description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michaelndiolo.github.io/deploy-check.html">
 <meta property="og:title" content="Check a site - Michael Ndiolo">
 <meta property="og:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
-<meta property="og:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Check a site - Michael Ndiolo">
 <meta name="twitter:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
-<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/olivair-logo.png">
+<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226h">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -97,13 +97,12 @@
 </header>
 <style>
 .dcm{display:flex;gap:0 34px;border-bottom:1px solid var(--border);margin-bottom:38px}.dcm button{position:relative;font:inherit;font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;border:0;background:none;color:var(--text-faint);cursor:pointer;transition:color .3s}.dcm button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}.dcm button:hover,.dcm button[aria-selected=true]{color:var(--text)}.dcm button[aria-selected=true]::after{transform:none}.dcm button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#p-co2[hidden],#p-mine[hidden]{display:none}.alt6 ul{grid-template-columns:repeat(6,1fr)!important}@media(max-width:860px){.alt6 ul{grid-template-columns:repeat(2,1fr)!important}}
-.mad{font-size:clamp(20px,2.5vw,29px);line-height:1.85;font-weight:600;letter-spacing:-.015em;color:var(--text);max-width:960px}
+#dc-tool .mad{font-size:clamp(19px,1.9vw,25px);line-height:2;font-weight:600;letter-spacing:-.015em;color:var(--text);max-width:900px}
 .mad input,.mad select{font:inherit;font-weight:800;color:var(--accent);background:none;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 2px 1px;margin:0 2px;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;font-variant-numeric:tabular-nums}
 .mad input{text-align:center;cursor:text;-moz-appearance:textfield}.mad input::-webkit-inner-spin-button,.mad input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.mad select{padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232f5fa3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M1.500 1.500l4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat right 2px center;max-width:100%;text-overflow:ellipsis}
 .mad input:focus-visible,.mad select:focus-visible{background-color:var(--accent-bg)}
 .ans{margin-top:54px;border-top:2px solid var(--accent-dark);padding-top:34px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 60px}
-.ans h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:var(--accent-dark)}.ans .why{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:16px;max-width:520px}
+.ans h2{font-size:clamp(30px,3.7vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:var(--accent-dark)}.ans .why{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:16px;max-width:520px}
 .pr{display:flex;flex-direction:column}.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);font-size:15.5px;color:var(--text-dim)}.pr div:first-child{padding-top:0}.pr b{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.pr .me{color:var(--text);font-weight:700}.pr .me b{color:var(--accent);font-size:30px}
 .alt5{margin-top:46px}.alt5 h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}.alt5 ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}.alt5 button{font:inherit;text-align:left;background:none;border:0;border-top:2px solid var(--border);padding:12px 0;width:100%;cursor:pointer;color:var(--text-dim);font-size:14.5px;transition:border-color .3s,color .3s}.alt5 button b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}.alt5 button[aria-pressed=true]{border-color:var(--accent);color:var(--text)}.alt5 button[aria-pressed=true] b{color:var(--accent)}.alt5 button:hover{border-color:var(--accent)}.alt5 button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:860px){.ans{grid-template-columns:1fr;margin-top:38px}.alt5 ul{grid-template-columns:repeat(2,1fr);gap:8px 24px}.mad{line-height:1.95}}
@@ -113,7 +112,7 @@
 <div id="p-mine" role="tabpanel" aria-labelledby="t-mine">
 <div class="mad reveal">My mine sends out <input id="dc-flow" type="number" inputmode="numeric" value="10000" min="0" step="any" aria-label="Flow, cubic metres a day" style="width:4.1em"> m&sup3; of water a day, with <input id="dc-acidity" type="number" inputmode="numeric" value="1000" min="0" step="any" aria-label="Acidity, mg per litre as calcium carbonate" style="width:3.2em"> mg/L of acidity. The nearest <select id="dc-feed" aria-label="Stone"><option value="slag">steel slag</option><option value="limestone">limestone</option><option value="dolomite">dolomite</option><option value="concrete">old concrete</option><option value="shells">shells</option></select> is <input id="dc-haul" type="number" inputmode="numeric" value="50" min="0" step="any" aria-label="Distance to the stone, km" style="width:2.6em"> km away. Today the water is treated with <select id="dc-existing" aria-label="Treatment today"><option value="no">nothing</option><option value="lime">a lime plant</option><option value="caustic">a caustic soda plant</option></select>, and <select id="dc-must" aria-label="Is someone required to pay"><option value="1">someone has to pay for it</option><option value="0">nobody has to pay for it</option></select>.</div>
 <div class="ans" aria-live="polite"><div><h2 id="dc-h"></h2><p class="why" id="dc-why"></p></div><div class="pr" id="dc-pr"></div></div>
-<div class="alt5" id="dc-alt"><h3>The other stones, at the same distance</h3><ul></ul></div>
+<div class="alt5 sub5" id="dc-alt"><h3>The other stones, at the same distance</h3><ul></ul></div>
 <p class="dim small" style="margin-top:34px;max-width:760px">A model, not a quote.</p>
 </div>
 <div id="p-co2" role="tabpanel" aria-labelledby="t-co2" hidden>
@@ -147,13 +146,13 @@
   </footer>
 </div>
 
-<script src="script.js?v=20261226h"></script>
-<script src="assets/costs.js?v=20261226h"></script>
+<script src="script.js?v=20261226n"></script>
+<script src="assets/costs.js?v=20261226n"></script>
 <script>
 (function(){
 var C=window.OLXCOST,$=function(i){return document.getElementById(i)},NM={slag:'Steel slag',limestone:'Limestone',dolomite:'Dolomite',concrete:'Old concrete',shells:'Shells'},US=C.bed('three',null).use,PASSIVE=10/30;
 function n(i){return Math.max(parseFloat($(i).value)||0,0)}
-function m2(v){return '$'+v.toFixed(2)}
+function m2(v){return '$'+(Math.round(v*100-.01)/100).toFixed(2)}
 function big(v){return v>=1e6?'$'+(v/1e6).toFixed(1)+' million':'$'+(Math.round(v/1e4)*1e4).toLocaleString('en-US')}
 function run(f){var fl=n('dc-flow'),ld=fl*n('dc-acidity')/1e6;return C.run({feed:f,uses:US,km:n('dc-haul'),flow:fl/1e4,load:ld/10,outlet:'reuse'})}
 function go(){
@@ -174,7 +173,7 @@ function go(){
  var P=[['This reactor, per m\u00b3',m2(me),1]];if(retro){P=[['To build this reactor',big(C.q(r.capR,.5)),1],['Saved each day','$'+Math.max(0,Math.round(C.q(sv,.5)/50)*50).toLocaleString('en-US')]]}
  else{P.push(['New lime plant',m2(li)],['New caustic soda plant',m2(ca)],['To build this reactor',big(C.q(r.capN,.5))])}
  $('dc-pr').innerHTML=P.map(function(p){return '<div'+(p[2]?' class="me"':'')+'><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'}).join('');
- $('dc-alt').querySelector('ul').innerHTML=Object.keys(NM).map(function(k){return '<li><button type="button" data-k="'+k+'" aria-pressed="'+(k===f)+'"><b>'+m2(C.q(k===f?r.slag:run(k).slag,.5))+'</b>'+NM[k]+'</button></li>'}).join('')}
+ $('dc-alt').querySelector('ul').innerHTML=Object.keys(NM).map(function(k){return '<li><button type="button" data-k="'+k+'" aria-pressed="'+(k===f)+'"><b>'+NM[k]+'</b>'+m2(C.q(k===f?r.slag:run(k).slag,.5))+'</button></li>'}).join('')}
 document.querySelectorAll('.mad input,.mad select').forEach(function(e){e.addEventListener('input',go);e.addEventListener('change',go)});
 $('dc-alt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('dc-feed').value=b.dataset.k;go();var x=$('dc-alt').querySelector('[data-k="'+b.dataset.k+'"]');if(x)x.focus({preventScroll:true})});
 // selects only as wide as the words in them
@@ -183,6 +182,7 @@ function fits(){document.querySelectorAll('.mad select').forEach(fit)}document.q
 })();
 </script>
 
-<script src="assets/basin-check.js?v=20261226h"></script>
+<script src="assets/basin-check.js?v=20261226n"></script>
+<script src="assets/pick.js?v=20261226n"></script>
 </body>
 </html>
