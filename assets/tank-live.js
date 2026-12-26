@@ -1,7 +1,7 @@
 /* Live 3D on the public pages: the tank story (OlivAir), the small looping tank and the rock close-ups (reactor page).
    Loads three.js and the model only when a block is about to come into view. */
 (function () {
-  var V = '?v=20261226p', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760, lib = null;
+  var V = '?v=20261226q', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760, lib = null;
   // a dropped connection should not cost the visitor the 3D: try seven times, a little longer apart each time
   function again(f) { return new Promise(function (ok, no) { var n = 0; (function go() { f(n ? '&r=' + n : '').then(ok, function (e) { if (++n > 6) return no(e); setTimeout(go, [300, 900, 2000, 4000, 8000, 15000][n - 1]); }); })(); }); }
   function script(u) { return again(function (q) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u + V + q; s.onload = ok; s.onerror = function (e) { s.remove(); no(e); }; document.head.appendChild(s); }); }); }

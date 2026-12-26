@@ -443,7 +443,13 @@
     var PART = { cup: 'c-cup', cup_beams: 'c-cup', inlet: 'c-cup', bypass: 'c-by', bypass_valve: 'c-by', float_switch: 'c-draw', siphon_pipe: 'c-siph', siphon_bell: 'c-siph', trim_ring: 'c-siph', standpipe: 'c-stand', distributor: 'c-inlet', plate_props: 'c-inlet', floor_drain: 'c-inlet', hatch: 'c-inlet', floor_draw: 'c-draw', floor_draw_2: 'c-draw', floor_draw_3: 'c-draw', feed_port: 'c-feed', launder: 'c-out', outlet_2: 'c-outlets' };
     var COL = { pad: 0xc9ccd0, floor: 0xd8d0c0, shell: 0xd8d0c0, cup: 0xd8d0c0, rim: 0xc4bba9, legs: 0x6c757f, cup_beams: 0x6c757f, plate_props: 0x8a949e, stays: 0x8a949e, inlet: 0x5f7ea3, bypass: 0x5f7ea3, bypass_valve: 0xb4553a, float_switch: 0xb4553a, standpipe: 0x7f9cc0, siphon_pipe: 0xb4553a, siphon_bell: 0xb4553a, trim_ring: 0x46525e, distributor: 0x46525e, floor_draw: 0xb4553a, floor_draw_2: 0xb4553a, floor_draw_3: 0xb4553a, feed_port: 0xb4553a, floor_drain: 0x7d8a97, hatch: 0x7d8a97, launder: 0x7d8a97, outlet_2: 0x5f7ea3 };
     var meshes = [], byPart = {}, ACC = new L.Color(0x2f5fa3), INK = 0x17324f;
+    // BAKED: the picture holds colour and light together; the shader only adds shine and the hover tint
+    COL.ctrl = 0xffffff; var MAPT = null;
+    function baked() { return new L.ShaderMaterial({ side: L.DoubleSide, uniforms: { map: { value: MAPT }, uHi: { value: new L.Color(1, 1, 1) } },
+      vertexShader: 'attribute vec4 ax;varying vec3 vW,vN;varying vec2 vUv;varying float vG;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vUv=uv;vG=ax.r;gl_Position=projectionMatrix*viewMatrix*w;}',
+      fragmentShader: 'uniform sampler2D map;uniform vec3 uHi;varying vec3 vW,vN;varying vec2 vUv;varying float vG;const vec3 SUN=vec3(-.352,.755,.553);vec3 sky(vec3 r){vec3 c=mix(vec3(.80,.86,.92),vec3(.36,.52,.74),pow(clamp(r.y,0.,1.),.55));return mix(vec3(.42,.42,.41),c,smoothstep(-.12,.06,r.y));}void main(){vec3 c=texture2D(map,vUv).rgb,N=normalize(vN),V=normalize(cameraPosition-vW);if(!gl_FrontFacing)N=-N;vec3 R=reflect(-V,N);float f=.05+.95*pow(1.-max(dot(V,N),0.),5.),lit=clamp(dot(c,vec3(.5))*1.6,.25,1.);c=mix(c,sky(R)*lit,clamp(vG*(f*.8+.06),0.,.7));c+=vec3(1.,.95,.86)*pow(max(dot(R,SUN),0.),60.)*vG*.45*lit;gl_FragColor=vec4(c*uHi,1.);\n#include <colorspace_fragment>\n}' }); }
     function addMesh(m, name) {
+      if (MAPT) { var pd = PART[name] || null, ga = m.geometry.attributes; if (ga.color) { m.geometry.setAttribute('ax', ga.color); m.geometry.deleteAttribute('color'); } m.material = baked(); m.userData = { pid: pd, map: 1 }; meshes.push(m); if (pd) (byPart[pd] = byPart[pd] || []).push(m); return; }
       var pid = PART[name] || null, c = COL[name] != null ? COL[name] : 0xb0b8c0;
       m.material = new L.MeshStandardMaterial({ color: c, roughness: name === 'floor' || name === 'shell' || name === 'cup' || name === 'pad' || name === 'rim' ? 0.75 : 0.45, metalness: name === 'floor' || name === 'shell' || name === 'cup' || name === 'pad' || name === 'rim' ? 0.0 : 0.35, side: L.DoubleSide });
       m.userData = { pid: pid, base: new L.Color(c) };
@@ -882,8 +888,8 @@
     var W = 1, H = 1, t0 = performance.now();
     var SHOT = { slag: [0, 2.6, -0.5, 9.2, 22, 9], flat: [0, 3.2, 0, 7.4, 0, 0], flow: [0, 3.2, -0.6, 8.9, 24, 10], parts: [-.4, 3.2, -0.6, 9.2, 26, 10],
       'c-cup': [0, 6.05, -0.6, 3.5, 24, 24], 'c-siph': [0, 5.95, -0.1, 1.8, 14, 8], 'c-stand': [0, 3.1, -0.3, 6.8, 20, 7], 'c-inlet': [0, 0.45, -0.7, 2.9, 22, 18], 'c-draw': [-2.5, 1.0, -0.7, 2.6, -66, 8], 'c-feed': [2.4, 0.85, -0.2, 2.0, 44, 12], 'c-by': [-3.7, 0.75, -0.6, 2.5, -34, 16],
-      'c-bed': [0, 1.2, -0.5, 4.3, 22, 14], 'c-out': [-1.8, 3.15, -0.8, 2.4, 30, 30], 'c-outlets': [0, 3.1, -2.4, 2.8, -24, 44] };
-    var TAG = { 'c-cup': [1.8, 6.6, 0], 'c-siph': [0.4, 6.2, 0], 'c-stand': [0.57, 4.4, 0], 'c-inlet': [1.3, 0.42, 0], 'c-draw': [-2.9, 1.1, -0.7], 'c-feed': [2.6, 0.95, 0], 'c-by': [-3.9, 1.2, -0.75], 'c-bed': [1.4, 1.2, 0], 'c-out': [-2.2, 3.4, 0], 'c-outlets': [0.3, 3.6, -2.75] };
+      'c-bed': [1.45, 1.15, -0.55, 2.5, 20, 13], 'c-out': [-1.75, 3.2, -0.55, 1.75, 34, 26], 'c-outlets': [0, 3.0, -2.95, 1.9, 66, 14] };
+    var TAG = { 'c-cup': [1.8, 6.6, 0], 'c-siph': [0.4, 6.2, 0], 'c-stand': [0.57, 4.4, 0], 'c-inlet': [1.3, 0.42, 0], 'c-draw': [-2.9, 1.1, -0.7], 'c-feed': [2.6, 0.95, 0], 'c-by': [-3.9, 1.2, -0.75], 'c-bed': [1.0, 1.5, 0], 'c-out': [-2.2, 3.4, 0], 'c-outlets': [0.1, 3.5, -3.1] };
     function frameFor(k) {
       var s = SHOT[k], tg = new L.Vector3(s[0], s[1], s[2]), h = s[3], fov = cam.fov * Math.PI / 180, asp = W / H;
       var d = Math.max(h / 2 / Math.tan(fov / 2), (h * 0.62) / 2 / Math.tan(fov / 2) / asp) * (k === 'flow' || k === 'parts' ? 1 : k === 'slag' ? 1.05 : 1.25);
@@ -898,6 +904,7 @@
       meshes.forEach(function (m) {
         var u = m.userData; if (!u || u.core) return; var on = u.pid && (u.pid === sel || (!sel && u.pid === hov)), mat = m.material;
         if (u.bed) { mat.emissive = new L.Color(on ? 0x2f5fa3 : 0); mat.emissiveIntensity = on ? (sel ? .22 : .15) : 0; return; }
+        if (u.map) { if (on && !sel) mat.uniforms.uHi.value.setRGB(1.16, 1.22, 1.34); else mat.uniforms.uHi.value.setRGB(1, 1, 1); return; }
         mat.color.copy(u.base); if (on) mat.color.lerp(new L.Color(0x9cc0ea), sel ? .55 : .35);
         mat.emissive.set(on ? 0x2f5fa3 : 0); mat.emissiveIntensity = on ? (sel ? .38 : .22) : 0;
         if (u.edge) { u.edge.material.color.set(on ? 0x2f5fa3 : INK); u.edge.material.opacity = on ? .75 : (sel ? .12 : .3); }
@@ -933,7 +940,7 @@
     host._onVariant = function () { reseedAll(); };
     var V3 = {
       mode: function (m) { mode = m; sel = null; hov = null; paint(); if (m !== 'flow') flat = false; setFlat(flat && m === 'flow'); setScene('water', 1); fly(m === 'flow' ? (flat ? 'flat' : 'flow') : 'parts', 1300); setWater(m === 'flow'); tagEl.classList.remove('on'); },
-      select: function (id) { mode = 'parts'; setScene('water', 1); sel = id; hov = null; paint(); fly(id, 1400); setWater(false); tagEl.textContent = (host.querySelector('.tv-li[data-p="' + id + '"] span') || {}).textContent || ''; tagEl.classList.remove('on'); void tagEl.offsetWidth; setTimeout(function () { if (sel === id) tagEl.classList.add('on'); }, 900); },
+      select: function (id) { mode = 'parts'; setScene('water', 1); sel = id; hov = null; paint(); fly(id, 1400); setWater(id === 'c-out' || id === 'c-inlet'); tagEl.textContent = (host.querySelector('.tv-li[data-p="' + id + '"] span') || {}).textContent || ''; tagEl.classList.remove('on'); void tagEl.offsetWidth; setTimeout(function () { if (sel === id) tagEl.classList.add('on'); }, 900); },
       hover: function (id) { hov = id; paint(); },
       slag: function (on) { setScene(on ? 'pulse' : 'water'); }, feed: function (k) { if (SL) SL.setFeed(k); },
       resize: resize
@@ -983,7 +990,7 @@
     // load model
     var bin = atob(gl.textContent.trim()), buf = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
     var ld = new L.GLTFLoader(); ld.setMeshoptDecoder(L.MeshoptDecoder);
-    ld.parse(buf.buffer, '', function (g) {
+    function parse3() { ld.parse(buf.buffer, '', function (g) {
       g.scene.traverse(function (o) { if (o.isMesh) { var n = o, nm = ''; while (n && !nm) { if (n.name && COL[n.name] != null) nm = n.name; n = n.parent; } addMesh(o, nm); } });
       root.add(g.scene); g.scene.updateMatrixWorld(true); if (SL) g.scene.traverse(function (o) { var n = o, nm = ''; while (n && !nm) { if (n.name === 'floor_draw') nm = 1; n = n.parent; } if (o.isMesh && nm && !SL._d) { var bx = new L.Box3().setFromObject(o), cc = bx.getCenter(new L.Vector3()); if (cc.z < 0.05) { SL._d = 1; } } });
       Array.prototype.forEach.call(document.querySelectorAll('#cfd-root .fsw'), function (w) { var bs = Array.prototype.slice.call(w.querySelectorAll('button')), ln = w.querySelector('i');
@@ -991,7 +998,8 @@
         function facts(k) { var F = D.feeds[k].facts; Array.prototype.forEach.call(document.querySelectorAll('#cfd-root [data-f]'), function (e) { var v = F[e.getAttribute('data-f')]; if (v != null) e.innerHTML = v; }); }
         bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); mv(); facts(b.getAttribute('data-k')); V3.feed(b.getAttribute('data-k')); }); }); mv(); facts(FK); window.addEventListener('resize', mv); setTimeout(mv, 400); });
       host.classList.add('is3d'); resize(); fly('flow', 0); paint(); setWater(true); requestAnimationFrame(loop); done(V3);
-    }, function (err) { if (window.console) console.error(err); done(false); });
+    }, function (err) { if (window.console) console.error(err); done(false); }); }
+    var mp = document.getElementById('cfd-map'); if (!mp) return parse3(); var mi = new Image(); mi.onload = function () { MAPT = new L.CanvasTexture(mi); MAPT.colorSpace = L.SRGBColorSpace; MAPT.flipY = false; MAPT.anisotropy = 8; parse3(); }; mi.onerror = parse3; mi.src = 'data:image/webp;base64,' + mp.textContent.trim();
   }
   function init() {
     var root = document.getElementById('cfd-root'); if (!root || root._init) return; root._init = 1;
@@ -1004,7 +1012,7 @@
     host.classList.add('loading3d');
     var start3 = function () { try { t3(D, function (v) { host.classList.remove('loading3d'); if (v) host._v3 = v; go2d(); }); } catch (e) { if (window.console) console.error(e); host.classList.remove('loading3d'); go2d(); } };
     if (window.T3) return start3();
-    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226p'; sc.onload = start3;
+    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226q'; sc.onload = start3;
     sc.onerror = function () { host.classList.remove('loading3d'); go2d(); };
     document.head.appendChild(sc);
   }
