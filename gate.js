@@ -3,7 +3,7 @@
    in the visitor's browser, and the phrase is remembered for the browser tab only. */
 (function () {
   var SALT = '3598214d77d838ac23028e921d1ed057';
-  var KEY = 'olx';
+  var KEY = 'olx', BV15 = ((document.currentScript || {}).src || '').split('?')[1]; BV15 = BV15 ? '?' + BV15 : '';
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.locked[data-src]'));
   if (!blocks.length) return;
 
@@ -25,7 +25,7 @@
   function load(src) {
     if (!cache[src]) {
       cache[src] = (function go(tries) {
-        return fetch(src, tries ? { cache: 'reload' } : {}).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.text(); })
+        return fetch(src + BV15, tries ? { cache: 'reload' } : {}).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.text(); })
           .catch(function (e) { if (tries > 3) { delete cache[src]; throw e; } return new Promise(function (ok) { setTimeout(ok, 700 * (tries + 1)); }).then(function () { return go(tries + 1); }); });
       })(0);
     }
