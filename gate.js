@@ -107,6 +107,7 @@
     else {
       el.classList.add('open');
       el.innerHTML = html;
+      Array.prototype.forEach.call(el.querySelectorAll('script[data-run]'), function (c) { var q = document.createElement('script'); q.textContent = c.textContent; c.remove(); document.body.appendChild(q); });
       Array.prototype.forEach.call(el.querySelectorAll('.reveal'), function (n) { n.classList.add('in'); });
       wire3d(el);
       Array.prototype.forEach.call(el.querySelectorAll('.d3d[data-auto]'), function (c) { if (c._mount) c._mount(); });
