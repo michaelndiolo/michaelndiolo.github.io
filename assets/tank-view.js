@@ -1004,7 +1004,7 @@
     host.classList.add('loading3d');
     var start3 = function () { try { t3(D, function (v) { host.classList.remove('loading3d'); if (v) host._v3 = v; go2d(); }); } catch (e) { if (window.console) console.error(e); host.classList.remove('loading3d'); go2d(); } };
     if (window.T3) return start3();
-    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226n'; sc.onload = start3;
+    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226p'; sc.onload = start3;
     sc.onerror = function () { host.classList.remove('loading3d'); go2d(); };
     document.head.appendChild(sc);
   }

@@ -1,13 +1,17 @@
 /* Live 3D on the public pages: the tank story (OlivAir), the small looping tank and the rock close-ups (reactor page).
    Loads three.js and the model only when a block is about to come into view. */
 (function () {
-  var V = '?v=20261226n', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760, lib = null;
-  var eng = null; function engine() { return eng || (eng = new Promise(function (ok, no) { if (window.T3 && T3.InstancedMesh) return ok(); var s = document.createElement('script'); s.src = 'assets/tank3d.js' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); })); }
+  var V = '?v=20261226p', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760, lib = null;
+  // a dropped connection should not cost the visitor the 3D: try seven times, a little longer apart each time
+  function again(f) { return new Promise(function (ok, no) { var n = 0; (function go() { f(n ? '&r=' + n : '').then(ok, function (e) { if (++n > 6) return no(e); setTimeout(go, [300, 900, 2000, 4000, 8000, 15000][n - 1]); }); })(); }); }
+  function script(u) { return again(function (q) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u + V + q; s.onload = ok; s.onerror = function (e) { s.remove(); no(e); }; document.head.appendChild(s); }); }); }
+  function bin(u) { return again(function (q) { return fetch(u + V + q).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }); }); }
+  var eng = null; function engine() { return eng || (eng = new Promise(function (ok, no) { if (window.T3 && T3.InstancedMesh) return ok(); script('assets/tank3d.js').then(ok, no); })); }
   function need() {
     if (lib) return lib;
     return (lib = new Promise(function (ok, no) {
       function go() {
-        fetch('assets/live.glb' + V).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+        bin('assets/live.glb').then(function (b) {
           var g = new T3.GLTFLoader(); g.setMeshoptDecoder(T3.MeshoptDecoder);
           g.parse(b, '', function (x) { var P = {}; x.scene.updateMatrixWorld(true); x.scene.traverse(function (m) { if (!m.isMesh) return; var re = /^(shell|trough|outlets|base|plate|rock[0-3]|shell[01]|person)$/, q = m; while (q && !re.test(q.name)) q = q.parent; if (q) P[q.name] = m; }); ok(P); }, no);
         }).catch(no);
@@ -34,7 +38,7 @@
   }
   function std(c, rough, metal, x) { return new T3.MeshStandardMaterial(Object.assign({ color: new T3.Color(c), roughness: rough == null ? .6 : rough, metalness: metal || 0 }, x || {})); }
   /* ---- grain-size copies of the scanned-looking rocks, each with its own picture */
-  var rkp = null; function rocksJs() { return rkp || (rkp = new Promise(function (ok, no) { if (window.RK) return ok(RK); var s = document.createElement('script'); s.src = 'assets/rocks.js' + V; s.onload = function () { ok(RK); }; s.onerror = no; document.head.appendChild(s); })); }
+  var rkp = null; function rocksJs() { return rkp || (rkp = new Promise(function (ok, no) { if (window.RK) return ok(RK); script('assets/rocks.js').then(function () { ok(RK); }, no); })); }
   function rockSet(k, o) {
     var c = o.rk || (o.rk = {}); if (c[k]) return c[k]; var L = T3, d = RK[k], by = function (b, T) { b = atob(b); var a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new T(a.buffer); }, p = by(d.p, Int8Array), n = by(d.n, Int8Array), u = by(d.u, Uint16Array), g = new L.BufferGeometry();
     g.setAttribute('position', new L.BufferAttribute(Float32Array.from(p, function (x) { return x / 127; }), 3)); g.setAttribute('normal', new L.BufferAttribute(Float32Array.from(n, function (x) { return x / 127; }), 3)); g.setAttribute('uv', new L.BufferAttribute(Float32Array.from(u, function (x) { return x / 65535; }), 2));
@@ -106,8 +110,8 @@
     engine().then(function () {
       var o = base(stage, 25), L = o.L, cache = {}, cur3 = null, old = null, tok = 0, T = 0, yaw = .5, pit = .16, vy = 0, drag = null, off = new L.Vector3(), ov = new L.Vector3(), q0 = new L.Quaternion(), v = new L.Vector3(), said = '';
       o.s.environmentIntensity = .34; o.r.toneMappingExposure = .98; o.s.children.forEach(function (c) { if (c.isMesh) c.material.opacity = .11; if (c.isDirectionalLight) { c.intensity = 3.3; c.position.set(-3.2, 8, 4.2); } if (c.isHemisphereLight) c.intensity = .42; });
-      function img(u, srgb) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { var t = new L.CanvasTexture(m); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = L.SRGBColorSpace; ok(t); }; m.onerror = no; m.src = u + V; }); }
-      function load(k) { return cache[k] || (cache[k] = Promise.all([fetch('assets/stone-' + k + '.glb' + V).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { var g = new L.GLTFLoader(); g.setMeshoptDecoder(L.MeshoptDecoder); g.parse(b, '', function (x) { x.scene.updateMatrixWorld(true); x.scene.traverse(function (m) { if (m.isMesh) ok(geoOf({ a: m }, 'a')); }); }, no); }); }), img('assets/stone-' + k + '-c.webp', 1), img('assets/stone-' + k + '-n.webp'), img('assets/stone-' + k + '-m.webp')])); }
+      function img(u, srgb) { return again(function (q) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { var t = new L.CanvasTexture(m); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = L.SRGBColorSpace; ok(t); }; m.onerror = no; m.src = u + V + q; }); }); }
+      function load(k) { return cache[k] || (cache[k] = Promise.all([bin('assets/stone-' + k + '.glb').then(function (b) { return new Promise(function (ok, no) { var g = new L.GLTFLoader(); g.setMeshoptDecoder(L.MeshoptDecoder); g.parse(b, '', function (x) { x.scene.updateMatrixWorld(true); x.scene.traverse(function (m) { if (m.isMesh) ok(geoOf({ a: m }, 'a')); }); }, no); }); }), img('assets/stone-' + k + '-c.webp', 1), img('assets/stone-' + k + '-n.webp'), img('assets/stone-' + k + '-m.webp')])); }
       function mat(k, a) {
         var gloss = { slag: .74, limestone: .88, dolomite: .42, concrete: .93, shells: .40 }[k], m = new L.MeshStandardMaterial({ map: a[1], normalMap: a[2], roughness: gloss, side: k === 'shells' ? L.DoubleSide : L.FrontSide }), U = { uM: { value: a[3] }, uR: { value: 0 }, uH: { value: [new L.Vector4(9, 9, 9, -1), new L.Vector4(9, 9, 9, -1), new L.Vector4(9, 9, 9, -1)] } }; m.userData.U = U;
         m.onBeforeCompile = function (s) { s.uniforms.uM = U.uM; s.uniforms.uR = U.uR; s.uniforms.uH = U.uH; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOb=position;');
@@ -234,8 +238,8 @@
     engine().then(function () {
       var o = base(stage, 25), L = o.L, cache = {}, cur3 = null, old = null, tok = 0, T = 0, yaw = .5, pit = .14, vy = 0, drag = null, said = '', v = new L.Vector3();
       o.s.environmentIntensity = .40; o.r.toneMappingExposure = 1.0; o.s.children.forEach(function (c) { if (c.isMesh) c.material.opacity = .10; if (c.isDirectionalLight) { c.intensity = 3.2; c.position.set(-3.2, 8, 4.2); } if (c.isHemisphereLight) c.intensity = .5; });
-      function img(u, srgb) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { var t = new L.CanvasTexture(m); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = L.SRGBColorSpace; ok(t); }; m.onerror = no; m.src = u + V; }); }
-      function load(k) { return cache[k] || (cache[k] = Promise.all([fetch('assets/stone-' + k + '.glb' + V).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { var g = new L.GLTFLoader(); g.setMeshoptDecoder(L.MeshoptDecoder); g.parse(b, '', function (x) { x.scene.updateMatrixWorld(true); x.scene.traverse(function (m) { if (m.isMesh) ok(geoOf({ a: m }, 'a')); }); }, no); }); }), img('assets/stone-' + k + '-c.webp', 1), img('assets/stone-' + k + '-n.webp'), img('assets/stone-' + k + '-m.webp')])); }
+      function img(u, srgb) { return again(function (q) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { var t = new L.CanvasTexture(m); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = L.SRGBColorSpace; ok(t); }; m.onerror = no; m.src = u + V + q; }); }); }
+      function load(k) { return cache[k] || (cache[k] = Promise.all([bin('assets/stone-' + k + '.glb').then(function (b) { return new Promise(function (ok, no) { var g = new L.GLTFLoader(); g.setMeshoptDecoder(L.MeshoptDecoder); g.parse(b, '', function (x) { x.scene.updateMatrixWorld(true); x.scene.traverse(function (m) { if (m.isMesh) ok(geoOf({ a: m }, 'a')); }); }, no); }); }), img('assets/stone-' + k + '-c.webp', 1), img('assets/stone-' + k + '-n.webp'), img('assets/stone-' + k + '-m.webp')])); }
       // what each kind does: shrink to, pits, pale skin, veins washed out, dark iron-rich shell left, edges rounded
       var W = { olivine: { len: 13, sz: .50, pit: .13, skin: .92, say: [[0, 'Fresh olivine'], [1.4, 'Acid water eats into it'], [5.2, 'A thin glassy skin slows it down'], [9.6, 'About 9 years later, most of it is gone']] }, slag: { len: 10.5, sz: .90, pit: .16, iron: 1, say: [[0, 'Fresh slag'], [1.3, 'The lime-rich part dissolves in weeks'], [6.4, 'A dark, iron-rich rock is left']] }, limestone: { len: 9, sz: .10, pit: .05, say: [[0, 'Fresh limestone'], [1.2, 'It dissolves smoothly, with no skin'], [6.2, 'Gone in about 5 weeks']] }, dolomite: { len: 10.5, sz: .16, pit: .09, round: 1, say: [[0, 'Fresh dolomite'], [1.3, 'The crystal edges round off first'], [6.6, 'Gone in about 7 weeks']] }, altered: { len: 11, sz: .95, pit: .015, vein: 1, say: [[0, 'Half-altered olivine rock'], [1.3, 'The white brucite veins wash out in days'], [5.4, 'The dark part barely changes'], [8.4, 'Years later it still takes up room']] } };
       function mat(k, a) {
