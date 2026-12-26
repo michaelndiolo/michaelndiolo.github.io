@@ -393,6 +393,7 @@
     }
     window.cfdSelect = select;
     mb.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+    host.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tv-seg button'); if (b && mode === 'parts') setTimeout(function () { setMode('flow'); if (b.getAttribute('data-s') !== 'water') setTimeout(function () { b.click(); }, 60); }, 0); }, true);
     Array.prototype.forEach.call(host.querySelectorAll('.tv-cta'), function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode') || 'parts'); if (b.getAttribute('data-slag') && V3 && V3.slag) setTimeout(function () { V3.slag(true); }, 60); }); });
     lis.forEach(function (b) {
       var id = b.getAttribute('data-p');
@@ -1003,7 +1004,7 @@
     host.classList.add('loading3d');
     var start3 = function () { try { t3(D, function (v) { host.classList.remove('loading3d'); if (v) host._v3 = v; go2d(); }); } catch (e) { if (window.console) console.error(e); host.classList.remove('loading3d'); go2d(); } };
     if (window.T3) return start3();
-    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226h'; sc.onload = start3;
+    var sc = document.createElement('script'); sc.src = 'assets/tank3d.js?v=20261226n'; sc.onload = start3;
     sc.onerror = function () { host.classList.remove('loading3d'); go2d(); };
     document.head.appendChild(sc);
   }

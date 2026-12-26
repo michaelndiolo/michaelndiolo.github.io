@@ -38,3 +38,6 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
 set();paint();lines();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting&&!seen){seen=true;go();io.disconnect()}},{threshold:.3});io.observe(svg)}else{seen=true;go()}
 })})();
+
+/* the sentence drives the hidden buttons */
+document.querySelectorAll('.cmp-say select').forEach(function(e){e.addEventListener('change',function(){var b=e.closest('.cmp').querySelector('[data-k='+e.dataset.for+'] button[data-v="'+e.value+'"]');if(b)b.click()})});
