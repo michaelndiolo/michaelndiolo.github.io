@@ -49,7 +49,7 @@ function paint(){var F=H-B;['a','b'].forEach(function(k){var c=cur[k],d='M0 '+F;
   [['t',17],['u',36]].forEach(function(z){var t=e[z[0]+k];t.setAttribute('x',ax);t.setAttribute('y',z[1]);t.setAttribute('text-anchor',an)});
   e['t'+k].textContent=k==='a'?mine():NM[vs];e['u'+k].textContent='middle run '+money(md[k])});
  $('[data-w]').textContent=Math.round(shown);$('.cmp-meter i').style.width=shown+'%'}
-function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;var f=calm?1:1-Math.exp(-dt*4.2),mv=0;['a','b'].forEach(function(k){for(var i=0;i<P;i++){var d=to[k][i]-cur[k][i];cur[k][i]+=d*f;mv=Math.max(mv,Math.abs(d))}md[k]+=(mt[k]-md[k])*f;mv=Math.max(mv,Math.abs(mt[k]-md[k])*20)});shown+=(goal-shown)*f;mv=Math.max(mv,Math.abs(goal-shown)*.1);
+function frame(now){var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;var f=calm?1:1-Math.exp(-dt*4.2),mv=0;['a','b'].forEach(function(k){for(var i=0;i<P;i++){var d=to[k][i]-cur[k][i];cur[k][i]+=d*f;mv=Math.max(mv,Math.abs(d))}md[k]+=(mt[k]-md[k])*f;mv=Math.max(mv,Math.abs(mt[k]-md[k])*20)});shown+=(goal-shown)*f;mv=Math.max(mv,Math.abs(goal-shown)*.1);
  if(mv<.01){['a','b'].forEach(function(k){cur[k]=to[k].slice();md[k]=mt[k]});shown=goal;on=false}paint();if(on)requestAnimationFrame(frame)}
 function go(){if(!seen||on)return;on=true;last=performance.now();requestAnimationFrame(frame)}
 function mine(){return 'This reactor'}
