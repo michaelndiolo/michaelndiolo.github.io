@@ -185,14 +185,15 @@
     document.addEventListener('keydown', key); lab();
   }
   // the pull-back shot sits right after the 3D and the tour once the page is open
-  function moveBig(el) { var t = el.querySelector('.tr'); if (!t) return; ['#stones', '#how', '#after', '#try-it', '.bigw', '#compare'].reverse().forEach(function (q) { var b = document.querySelector(q); if (b) t.parentNode.insertBefore(b, t.nextSibling); }); }
+  function moveBig(el) { var t = el.querySelector('.tr'), p = el.querySelector('.ppr'); if (!t || !p) return; p = p.closest('section'); ['#how', '#after', '#stones', '#compare', '#try-it', '.bigw'].forEach(function (q) { var b = document.querySelector(q); if (b) p.parentNode.insertBefore(b, p); }); }
+  function rise(el) { var a = el.getAttribute('data-to'), t = a && document.querySelector(a); if (t && !el.contains(t)) t.parentNode.insertBefore(el, t); }
   // the circle grows until it fills the screen, then clears
   function bloom() { var o = document.querySelector('.pw-o'); if (!o || matchMedia('(prefers-reduced-motion:reduce)').matches) return Promise.resolve(); var r = o.getBoundingClientRect(), z = document.createElement('div'), cx = r.left + r.width / 2, cy = r.top + r.height / 2, k = 2.1 * Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) / r.width; z.className = 'pw-z'; z.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.width + 'px'; document.body.appendChild(z); z.getBoundingClientRect(); z.style.transform = 'scale(' + k + ')'; return new Promise(function (ok) { setTimeout(function () { ok(); setTimeout(function () { z.style.opacity = 0; setTimeout(function () { z.remove(); }, 1200); }, 650); }, 980); }); }
   function fill(el, html) {
     var kind = el.getAttribute('data-kind') || 'html';
     if (kind === 'frame') mountFrame(el, html);
     else {
-      el.classList.add('open');
+      rise(el); el.classList.add('open');
       el.innerHTML = html;
       Array.prototype.forEach.call(el.querySelectorAll('script[data-run]'), function (c) { var q = document.createElement('script'); q.textContent = c.textContent; c.remove(); document.body.appendChild(q); });
       Array.prototype.forEach.call(el.querySelectorAll('.reveal'), function (n) { n.classList.add('in'); });
