@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two-stage fluidized-bed reactor | Michael Ndiolo</title>
+<meta name="description" content="A reactor that locks CO2 away in sea water with crushed stone. One version for warm sea water, one for cold. Modeled, not built.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelndiolo.github.io/cold.html">
+<meta property="og:title" content="Two-stage fluidized-bed reactor - Michael Ndiolo">
+<meta property="og:description" content="A reactor that locks CO2 away in sea water with crushed stone. One version for warm sea water, one for cold. Modeled, not built.">
+<meta property="og:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two-stage fluidized-bed reactor - Michael Ndiolo">
+<meta name="twitter:description" content="A reactor that locks CO2 away in sea water with crushed stone. One version for warm sea water, one for cold. Modeled, not built.">
+<meta name="twitter:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261228w">
+<script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>.alt-bg .viewer .vbar,.alt-bg .viewer{background:transparent}.subnav a small,.mnav-list a small{display:block;font-size:11px;font-weight:500;line-height:1.35;color:var(--text-faint);letter-spacing:0}.subnav a{line-height:1.25}</style><style id="pwz">
+.pw{padding:0!important;background:transparent!important}.pw .wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-top:46px!important;padding-bottom:42px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 72px;align-items:end}
+.pw h2{font-size:clamp(27px,2.7vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:var(--text);margin:0}.pw p{font-size:16.5px;line-height:1.55;color:var(--text-dim);margin:10px 0 0;max-width:420px}.pw p a{color:var(--text);font-weight:700;border-bottom:1.5px solid var(--accent)}
+.pw-r{display:flex;align-items:center;border-bottom:2px solid var(--accent-dark);transition:border-color .25s}.pw-r:focus-within{border-color:var(--accent)}
+.pw input{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;border-radius:0;font:inherit;font-size:clamp(22px,2.1vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--text);padding:8px 0 12px}.pw input::placeholder{color:#a3b0bf;opacity:1}
+.pw button{flex:none;font:inherit;font-size:17px;font-weight:700;color:var(--accent-dark);background:none;border:0;padding:10px 0 12px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}.pw button svg{width:22px;height:22px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.pw button:hover{color:var(--accent)}.pw button:hover svg{transform:translateX(5px)}.pw button[disabled]{opacity:.55;cursor:wait}.pw button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.pw .err{min-height:22px;margin-top:9px;font-size:14.5px;font-weight:600;color:#b3402f}.pw label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){.pw .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:34px!important;padding-bottom:26px!important}.pw input{font-size:22px}}
+.olx .pw form,.olx .pw .pw-t{visibility:hidden}.olx .herogrid .hart,.olx .herogrid .hero-cta,.olx #how{display:none!important}.olx .herogrid{display:block!important;min-height:0!important;padding-bottom:30px!important}.olx .herogrid h1{max-width:none}.olx .herogrid{-webkit-mask-image:none!important;mask-image:none!important;background-image:none!important}.olx .herogrid .lead{max-width:640px}
+.olx .locked:not(.open){min-height:70vh}
+@media(max-width:860px){.olx .herogrid .lead,.olx .top-row>span{display:none!important}.olx .herogrid{padding-top:18px!important;padding-bottom:20px!important}.olx .top-row{padding-bottom:0!important}}
+
+/*fit*/@media(min-width:900px){.pw .wrap{padding-top:37px!important;padding-bottom:34px!important;gap:10px 58px}.pw h2{font-size:clamp(24.5px,2.27vw,29.5px)}.pw p{font-size:16px}.pw input{font-size:clamp(20.5px,1.76vw,23px)}.pw button{font-size:16.5px}.olx .locked:not(.open){min-height:60vh}}</style><script>try{if(sessionStorage.getItem('olx'))document.documentElement.classList.add('olx')}catch(e){}</script></head>
+<body class="" data-ver="cold">
+
+<aside class="sidebar">
+  <div class="name"><a href="index.html">Michael Ndiolo</a></div>
+  <nav id="sidenav">
+<a class="" href="index.html">Home</a>
+<a class="" href="about.html">About</a>
+<a class="" href="olivair.html">OlivAir</a>
+<div class="subnav"><a class="" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class="" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class="active" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small><i class="nav-dot" aria-hidden="true"></i></a><a class="" href="deploy-check.html">Check a site</a></div>
+<a class="" href="engineering.html">Engineering</a>
+<a class="" href="contact.html">Contact</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="status-pill"><span class="dot"></span>Open to research collaboration</div>
+    <a class="sidebar-link" href="olivair.html">View OlivAir &rarr;</a>
+    <a class="sidebar-link" href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Download resume &rarr;</a>
+    <div class="sidebar-cta">Have a project in mind?<strong>Let's talk</strong></div>
+    <a class="social" href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  </div>
+</aside>
+<!--rx--><script>
+(function(){
+  var doc=document,w=doc.querySelector('.subnav-wrap'),nav=doc.getElementById('sidenav');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
+  var dot=nav&&nav.querySelector('.nav-dot');
+  function center(el){var r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
+  function saveDot(){ if(dot){var c=center(dot); set('rxDot',c.x.toFixed(1)+','+c.y.toFixed(1)); set('rxOpen',w&&w.classList.contains('open')?'1':'0');} }
+  if(w&&nav&&!reduce){
+    var target=w.classList.contains('open'),prev=get('rxOpen');
+    if(prev!==null&&(prev==='1')!==target){
+      w.style.transition='none'; w.classList.toggle('open',prev==='1'); void w.offsetHeight; w.style.transition='';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.toggle('open',target);});});
+    }
+  }
+  if(dot&&!reduce){
+    var pd=get('rxDot');
+    if(pd){
+      var a=pd.split(','),c=center(dot),dx=parseFloat(a[0])-c.x,dy=parseFloat(a[1])-c.y;
+      if(isFinite(dx)&&isFinite(dy)&&(Math.abs(dx)>.5||Math.abs(dy)>.5)){
+        dot.style.transition='none'; dot.style.transform='translate('+dx+'px,'+dy+'px)'; void dot.offsetHeight; dot.style.transition='';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){dot.style.transform='';});});
+      }
+    }
+  }
+  window.addEventListener('pagehide',saveDot);
+  doc.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(a.target&&a.target!=='_self') return; if(a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.href,location.href);}catch(x){return;}
+    if(u.origin!==location.origin||!/\.html?$|\/$/.test(u.pathname)) return;
+    if(u.pathname===location.pathname&&u.search===location.search) return;
+    saveDot(); if(reduce) return;
+    var m=doc.querySelector('.main'); if(!m) return;
+    e.preventDefault(); m.classList.add('page-out');
+    setTimeout(function(){location.href=a.href;},190);
+  });
+  window.addEventListener('pageshow',function(e){ if(e.persisted){var m=doc.querySelector('.main'); if(m) m.classList.remove('page-out');} });
+})();
+</script><!--/rx-->
+<div class="main">
+  <div class="top-row">
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class=" sub" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class="active sub" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small></a><a class=" sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <span>Chemical Engineering &middot; Hamilton College</span>
+    <span class="status"><span class="dot"></span>Available for research work</span>
+  </div>
+<style>
+.steps4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;counter-reset:s}.steps4 li{border-top:2px solid var(--accent-dark);padding-top:16px;counter-increment:s}.steps4 li::before{content:counter(s);display:block;font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.steps4 b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}.steps4 span{font-size:14.5px;line-height:1.6;color:var(--text-dim)}
+.st5 table{border-collapse:collapse;width:100%;font-size:15px}.st5 th,.st5 td{text-align:left;padding:15px 18px 15px 0;border-bottom:1px solid var(--border);vertical-align:baseline}.st5 thead th{font-size:12.5px;font-weight:600;color:var(--text-dim);padding-bottom:9px;border-bottom:1.5px solid var(--accent-dark)}.st5 tbody th{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}.st5 td b{font-size:17px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}.st5 .rg{display:block;font-size:12.5px;color:var(--text-dim);font-variant-numeric:tabular-nums}.st5 .ct{color:var(--text-dim);font-size:14.5px;line-height:1.5;max-width:300px}.st5 .ref th,.st5 .ref td b{color:var(--text-dim)}.st5 tr:last-child th,.st5 tr:last-child td{border-bottom:0}
+.cmp .cmp-full{flex:1 1 100%}
+@media(max-width:860px){.steps4{grid-template-columns:1fr 1fr;gap:26px 24px}.st5 thead{display:none}.st5 tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--border)}.st5 tbody th{grid-column:1/-1}.st5 th,.st5 td{padding:0;border:0}.st5 .ct{grid-column:1/-1;max-width:none;margin-top:4px}.st5 td:nth-child(2)::before,.st5 td:nth-child(3)::before,.st5 td:nth-child(4)::before{display:block;font-size:12px;color:var(--text-dim)}.st5 td:nth-child(2)::before{content:"needed a day"}.st5 td:nth-child(3)::before{content:"per m\00b3"}.st5 td:nth-child(4)::before{content:"CO\2082 a day"}.st5 tr.ref td:nth-child(2){visibility:hidden}}
+@media(max-width:520px){.steps4{grid-template-columns:1fr}}
+
+/*fit*/@media(min-width:900px){.steps4 b{font-size:16.5px}.st5 tbody th{font-size:16.5px}.st5 td b{font-size:16.5px}}</style>
+<style>
+.hart.live3{aspect-ratio:1.16;background:linear-gradient(#eef3f9,#dfe7f1);overflow:hidden;padding:0}.hart.live3.nolive{display:none}
+.hp-n{position:relative;display:flex;flex-wrap:wrap;gap:4px 30px;border-bottom:1px solid var(--border)}.hp-n button{font:inherit;font-size:19px;font-weight:800;letter-spacing:-.015em;color:#7a8494;background:none;border:0;padding:4px 0 13px;cursor:pointer;transition:color .25s}.hp-n button:hover{color:var(--text-dim)}.hp-n button[aria-selected=true]{color:var(--text)}.hp-n i{position:absolute;left:0;top:0;height:3px;width:0;background:var(--accent);transition:transform .45s cubic-bezier(.3,.8,.3,1),width .45s cubic-bezier(.3,.8,.3,1)}
+.hp-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 56px;align-items:center;margin-top:8px}.hp-l{position:relative}.hp-c{height:430px;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(#000 86%,transparent);mask-composite:intersect}.hp-c.dr{cursor:grabbing}.hp-st{font-size:17px;font-weight:700;color:var(--text);min-height:1.5em}.hp-cap{font-size:13.5px;color:var(--text-dim);padding-right:110px}
+.hp-a{position:absolute;right:0;bottom:-8px;display:flex;gap:6px}.hp-a button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--accent-dark);cursor:pointer}.hp-a svg{width:22px;height:22px}.hp-a button:hover{color:var(--accent)}
+.hp button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hp-d h3{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.hp-say{font-size:16.5px;line-height:1.55;color:var(--text-dim);margin-top:8px;min-height:3.1em}.hp-d dl{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0 18px;border-top:1.5px solid var(--accent-dark);margin-top:18px;padding-top:16px}.hp-d dt{font-size:13px;color:var(--text-dim)}.hp-d dd{margin:2px 0 0;font-size:31px;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark);font-variant-numeric:tabular-nums;white-space:nowrap}.hp-d small{display:block;font-size:12.5px;line-height:1.35;color:var(--text-dim)}.hp-vs{font-size:14.5px;color:var(--text-dim);margin-top:20px}.hp-vs b{color:var(--text)}
+.hp.sw .hp-d h3,.hp.sw .hp-d dd,.hp.sw .hp-say{animation:hpi .5s cubic-bezier(.2,.8,.2,1)}@keyframes hpi{from{opacity:0;transform:translateY(8px)}}
+.hp-all{margin-top:30px}.hp-all summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--accent-dark)}.hp-all .st5{margin-top:18px}.hp.nolive .hp-l{display:none}.hp.nolive .hp-g{grid-template-columns:1fr}
+@media(max-width:860px){.hp-g{grid-template-columns:minmax(0,1fr)}.hp-c{height:290px}.hp-n{gap:2px 20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hp-n::-webkit-scrollbar{display:none}.hp-n button{font-size:16.5px;white-space:nowrap;padding-bottom:11px}.hp-d dd{font-size:27px}.hp-d h3{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.hp *{animation:none!important;transition:none!important}}
+
+/*fit*/@media(min-width:900px){.hp-n button{font-size:17.5px}.hp-g{gap:10px 45px}.hp-st{font-size:16.5px}.hp-d h3{font-size:28.5px}.hp-say{font-size:16px}.hp-d dd{font-size:26px}}</style><style>
+.cmp-ctl{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-end;margin-bottom:22px}
+.cmp-ctl .k{font-size:12.5px;color:var(--text-dim);display:block;margin-bottom:7px}
+.cmp-share{flex:1 1 100%}.cmp-share b{color:var(--accent-dark);font-size:15px}
+.cmp-share input{width:100%;accent-color:var(--accent);height:28px;display:block}
+.cmp-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.cmp-seg button{font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border:0;background:none;color:var(--text-dim);cursor:pointer}
+.cmp-seg button+button{border-left:1px solid var(--border)}
+.cmp-seg button[aria-pressed=true]{background:var(--accent-dark);color:#fff}
+.cmp-seg button:focus-visible,.cmp-share input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmp-plot{position:relative;margin-top:26px}.cmp-plot svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.cmp-plot .g{stroke:#e9edf3}.cmp-plot .fl{stroke:var(--accent-dark);stroke-width:2}.cmp-plot .cx{stroke:var(--accent-dark);stroke-width:1}
+.cmp-plot text{font-family:inherit;fill:var(--text-dim)}.cmp-plot .ax{font-size:12.5px}.cmp-plot .nm{font-size:16px;font-weight:800}.cmp-plot .nm.a{fill:var(--accent)}.cmp-plot .sb{font-size:13px;font-weight:600}
+.cmp-plot .hill{stroke-width:2.6}.cmp-plot .hill.a{fill:var(--accent);fill-opacity:.42;stroke:var(--accent)}.cmp-plot .hill.b{fill:#8a95a5;fill-opacity:.32;stroke:#6d7889}
+.cmp-plot .md{stroke-width:1.6;stroke-dasharray:3 4;stroke:#6d7889}.cmp-plot .md.a{stroke:var(--accent)}
+.cmp-tip{position:absolute;top:44px;transform:translate(-50%,0);width:max-content;max-width:320px;background:var(--accent-dark);color:#fff;font-size:12.5px;line-height:1.45;padding:7px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+.cmp-win{margin-top:20px;padding-top:22px;border-top:1px solid var(--border)}
+.cmp-win h4{font-size:19px;font-weight:800;letter-spacing:-.01em}.cmp-win p{font-size:14.5px;color:var(--text-dim);margin-top:4px}.cmp-win p b{color:var(--text)}
+.cmp-meter{height:7px;border-radius:4px;background:#dfe4ec;margin-top:12px;overflow:hidden}.cmp-meter i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.cmp-cap{font-size:14px;color:var(--text-dim);margin-bottom:20px}
+.cmp details{margin-top:20px;font-size:13.5px;color:var(--text-dim)}.cmp summary{cursor:pointer;font-weight:600;color:var(--accent-dark)}
+.cmp table{border-collapse:collapse;margin-top:12px;width:100%;max-width:640px}.cmp td,.cmp th{text-align:right;padding:7px 10px;border-bottom:1px solid var(--border)}.cmp td:first-child,.cmp th:first-child{text-align:left;padding-left:0}
+.cmp-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.cmp-two .vs-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em}.cmp-two .n{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark);line-height:1.1;margin:14px 0 2px}.cmp-two .nl{font-size:13.5px;color:var(--text-dim)}.cmp-two p{font-size:14.5px;line-height:1.65;color:var(--text-dim);margin-top:14px}
+.ev h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}.ev table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}.ev thead th{font-size:12.5px;font-weight:600;color:var(--text-dim);text-align:left;padding:0 16px 8px 0;border-bottom:1px solid var(--border)}.ev tbody th{text-align:left;font-weight:700;width:19%}.ev tbody th,.ev td{vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--border)}.ev tr:last-child th,.ev tr:last-child td{border-bottom:0}.ev td{color:var(--text-dim)}.ev .c{font-weight:800;font-size:17px;color:var(--accent-dark);width:17%}.ev .c span{display:block;font-size:12.5px;font-weight:500;color:var(--text-dim)}.ev td:nth-child(3){width:17%}.ev5 .c{width:15%}.ev5 td:nth-child(3){width:15%}.ev .u{color:var(--text-dim);font-size:12.5px;font-weight:500}.ev3 tbody th{width:25%}.ev3 td:nth-child(2){width:22%}.ev3 td:nth-child(3){width:auto}
+.ev .mb{display:none;font-style:normal}
+@media (max-width:760px){.ev .mb{display:inline}.ev thead{display:none}.ev tr{display:block;padding:14px 0;border-bottom:1px solid var(--border)}.ev tr:last-child{border-bottom:0}.ev tbody th,.ev td,.ev .c,.ev td:nth-child(3),.ev3 tbody th,.ev3 td:nth-child(2),.ev3 td:nth-child(3),.ev5 .c,.ev5 td:nth-child(3){display:block;width:auto;padding:2px 0;border:0}}
+@media (max-width:760px){.cmp-two{grid-template-columns:1fr}.cmp-seg button{padding:9px 10px;font-size:12.5px}.cmp-ctl{gap:16px 20px}}
+
+/*fit*/@media(min-width:900px){.cmp-plot .nm{font-size:15.5px}.cmp-win h4{font-size:17.5px}.cmp-two .vs-card h3{font-size:17.5px}.cmp-two .n{font-size:28.5px}.ev h3{font-size:17.5px}.ev .c{font-size:16.5px}}</style><style>
+.cmp .cmp-seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:0 24px;border:0;border-radius:0;overflow:visible;background:none}
+.cmp .cmp-seg button{padding:7px 0 9px;border:0;background:none;font-size:14.5px;font-weight:600;color:var(--text-dim);transition:color .25s}
+.cmp .cmp-seg button:hover{color:var(--text)}.cmp .cmp-seg button[aria-pressed=true]{background:none;color:var(--accent-dark);font-weight:600}
+.cmp .cmp-seg .ln{position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:left .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1)}
+.cmp .cmp-ctl{gap:20px 44px}.cmp .cmp-ctl .k{margin-bottom:1px}
+.cmp-me{margin-bottom:20px}.cmp .cmp-me .cmp-seg{display:flex;gap:0 34px;border-bottom:1px solid var(--border)}
+.cmp .cmp-me .cmp-seg button{font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;color:#7a8494}.cmp .cmp-me .cmp-seg button:hover{color:var(--text-dim)}.cmp .cmp-me .cmp-seg button[aria-pressed=true]{color:var(--text);font-weight:800}
+.cmp .cmp-me .ln{height:3px;margin-top:1px}
+.cmp-seg button[hidden],.cmp [data-only][hidden]{display:none!important}
+@media (max-width:760px){.cmp .cmp-me .cmp-seg{gap:0 18px;flex-wrap:nowrap}.cmp .cmp-me .cmp-seg button{font-size:15.5px;padding-bottom:11px;white-space:nowrap}.cmp .cmp-seg{gap:0 20px}.cmp .cmp-seg button{font-size:14px;padding:9px 0}}
+@media (max-width:760px){.cmp .cmp-me .cmp-seg{gap:0 14px}.cmp .cmp-me .cmp-seg button{font-size:14.5px;letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){.cmp .cmp-seg .ln{transition:none}}
+
+/*fit*/@media(min-width:900px){.cmp .cmp-ctl{gap:20px 35px}.cmp .cmp-me .cmp-seg button{font-size:19.5px}}</style><style>.nw{margin-top:22px;max-width:860px}.nw div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 28px;padding:15px 0;border-bottom:1px solid var(--border)}.nw b{font-size:16px}.nw span{font-size:15px;line-height:1.6;color:var(--text-dim)}.nw-h{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-top:44px}@media(max-width:760px){.nw div{grid-template-columns:1fr}}
+/*fit*/@media(min-width:900px){.nw b{font-size:15.5px}.nw-h{font-size:17.5px;margin-top:35px}}</style><style>.cmp-plot .band{fill:#8a95a5;fill-opacity:.16}.cmp-plot .md.pb{stroke-dasharray:none;stroke-width:2.6}.dk{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin:0 6px 0 10px}.hp-cap .dk:first-child{margin-left:0}
+@media(max-width:860px){.st5.rk7 td:nth-child(2)::before{content:"rock"}.st5.rk7 td:nth-child(3)::before{content:"per t of CO\2082"}.st5.rk7 td:nth-child(4)::before{content:"one fill"}}
+.ut table{width:100%;max-width:860px;border-collapse:collapse;font-size:15px;margin-top:14px}.ut th{text-align:left;font-size:13px;font-weight:700;color:var(--text-dim);padding:0 14px 8px 0;border-bottom:1px solid var(--accent-dark)}.ut td{padding:11px 14px 11px 0;border-bottom:1px solid var(--border);color:var(--text-dim)}.ut td:first-child{font-weight:700;color:var(--text)}.ut .me td{color:var(--accent);font-weight:700}@media(max-width:620px){.ut table{font-size:13px}.ut th{font-size:12px}.ut th,.ut td{padding-right:8px}}</style>
+<header class="hero small herogrid reveal"><div>
+  <div class="eyebrow">OlivAir &middot; CO&#8322; storage in cold sea water</div>
+  <h1>The two&#8209;stage fluidized&#8209;bed reactor</h1>
+  <p class="lead">Two beds of floating stone, one after the other. Limestone goes first, steel slag finishes. Together they turn CO&#8322; into bicarbonate in minutes. Not built yet.</p>
+  <div class="hero-cta"><a class="link-btn magnet" href="#compare">How it compares &darr;</a><a class="link-btn magnet" href="#inside">See inside &darr;</a></div></div><div class="hart live3" data-live="bloop" role="img" aria-label="A clear box of sea water with grains of stone floating in it"></div>
+</header>
+<div class="locked" id="inside" data-src="assets/x-cold.enc" data-kind="html">
+<section class="pw"><div class="wrap"><div class="pw-t"><h2>See the real one.</h2><p>A guided tour, the reactor in 3D, and every test so far. No password? <a href="#contact">Ask me</a>.</p></div><form autocomplete="off" onsubmit="return false"><label for="pw-cold">Password</label><div class="pw-r"><input type="password" id="pw-cold" autocomplete="off" spellcheck="false" placeholder="Password"><button type="submit"><span>Open</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="err" role="alert"></div></form></div></section>
+</div>
+
+
+<style>
+.vb{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border)}.vb .wrap{display:flex;gap:4px 34px;padding-top:0;padding-bottom:0}.vb button{position:relative;font:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#6b7687;background:none;border:0;padding:17px 0 15px;cursor:pointer;white-space:nowrap;transition:color .25s}.vb button:hover{color:var(--text)}.vb button[aria-selected=true]{color:var(--text)}.vb button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.3,.8,.3,1)}.vb button[aria-selected=true]::after{transform:none}.vb button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+[data-v]{display:none}body[data-ver=warm] [data-v~=warm],body[data-ver=cold] [data-v~=cold]{display:block}body[data-ver=warm] ol[data-v~=warm],body[data-ver=cold] ol[data-v~=cold]{display:grid}#how,#compare,#stones,#inside{scroll-margin-top:60px}
+.vw{font-size:21px;line-height:1.45;font-weight:600;letter-spacing:-.01em;max-width:760px;margin:0 0 34px}.vw em{font-style:normal;color:var(--text-dim)}
+@media(max-width:620px){.vb .wrap{gap:0 28px}.vb button{font-size:16px;padding:15px 0 13px}.vw{font-size:18px}}@media(prefers-reduced-motion:reduce){.vb button::after{transition:none}}
+
+/*fit*/@media(min-width:900px){.vb button{font-size:16.5px}#how,#compare,#stones,#inside{margin-top:48px}.vw{font-size:19.5px}}</style>
+
+<style>.after1{font-size:17px;color:var(--text-dim);margin-top:26px;max-width:640px}
+/*fit*/@media(min-width:900px){.after1{font-size:16.5px}}</style>
+
+
+<style>.hp-n{display:none!important}.hp-sel{appearance:none;-webkit-appearance:none;font:inherit;font-size:clamp(27px,2.7vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--text);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232b5da8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 4px center/15px;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 32px 4px 0;margin:0 0 10px;cursor:pointer;max-width:100%}.hp-sel:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.hp-sel option{font-size:16px;font-weight:500}
+/*fit*/@media(min-width:900px){.hp-sel{font-size:clamp(24.5px,2.27vw,29.5px)}.hp-sel option{font-size:15.5px}}</style>
+
+
+
+
+
+
+
+  <section id="stones" class="alt-bg"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">Which stones work</span><span class="sec-line"></span></div>
+<p class="big-lede" data-v="cold">Limestone and dolomite come out about even. <em>Use whatever is near the coast.</em></p>
+
+<div data-v="cold"><div class="hp" data-live="brock" data-set="cold"><script type="application/json">{"limestone": {"n": "Limestone", "c": "$144", "r": "123 to 171 per tonne of CO₂", "t": "3.5 t", "tn": "per tonne of CO₂", "co": "9 days", "say": "The first pool. Works best with some slag after it."}, "slag": {"n": "Steel slag", "c": "$144", "r": "123 to 171 per tonne of CO₂", "t": "0.5 t", "tn": "per tonne of CO₂, after the limestone", "co": "~6 weeks", "say": "It goes in the second pool and uses up the CO₂ limestone leaves behind. On its own it costs $210."}, "dolomite": {"n": "Dolomite", "c": "$152", "r": "125 to 192 per tonne of CO₂", "t": "3.1 t", "tn": "per tonne of CO₂", "co": "2 weeks", "say": "With some slag. A little slower, but it takes less stone."}, "concrete": {"n": "Old concrete", "c": "$169", "r": "140 to 194 per tonne of CO₂", "t": "4.4 t", "tn": "per tonne of CO₂", "co": "12 days", "say": "In place of the slag, with limestone. Fewer metals, more weight to haul."}, "shells": {"n": "Seashells", "c": "$181", "r": "146 to 237 per tonne of CO₂", "t": "3.5 t", "tn": "per tonne of CO₂", "co": "9 days", "say": "In place of the limestone. Same chemistry, harder to get enough of."}, "olivine": {"n": "Fresh olivine", "c": "No", "r": "it stores almost nothing here", "t": "too slow", "tn": "in cold water", "co": "years", "say": "In the few minutes the water spends with it, hardly any dissolves. Use the single-stage reactor for olivine."}}</script>
+<div class="hp-n" role="tablist" aria-label="Rock"><button type="button" role="tab" aria-selected="true">Limestone</button><button type="button" role="tab" aria-selected="false">Steel slag</button><button type="button" role="tab" aria-selected="false">Dolomite</button><button type="button" role="tab" aria-selected="false">Old concrete</button><button type="button" role="tab" aria-selected="false">Seashells</button><button type="button" role="tab" aria-selected="false">Fresh olivine</button><i></i></div>
+<div class="hp-g"><div class="hp-l"><div class="hp-c"></div><p class="hp-st" data-h="st">Limestone</p><p class="hp-cap">Sped up. Drag to turn it.</p><div class="hp-a"><button type="button" data-d="-1" aria-label="Previous stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next stone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="hp-d" aria-live="polite"><h3 data-h="name" hidden></h3><select class="hp-sel" aria-label="Stone"><option value="0">Limestone</option><option value="1">Steel slag</option><option value="2">Dolomite</option><option value="3">Old concrete</option><option value="4">Seashells</option><option value="5">Fresh olivine</option></select><p class="hp-say" data-h="say">The first pool. Works best with some slag after it.</p><dl><div><dt>Cost</dt><dd data-h="c">$144</dd><small data-h="r">123 to 171 per tonne of CO₂</small></div><div><dt>Stone</dt><dd data-h="t">3.5 t</dd><small data-h="tn">per tonne of CO₂</small></div><div><dt>One fill lasts</dt><dd data-h="co">9 days</dd></div></dl><p class="hp-vs">Limestone then lime, published: <b>$149 to $198</b>.</p></div></div>
+</div></div>
+<p class="dim small" style="margin-top:26px" data-v="cold">Also checked: brucite, wollastonite and basalt are too slow here. Lime is fast, but making it gives off about as much CO&#8322; as it would store.</p>
+</div></section>
+<section id="how"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">How it works</span><span class="sec-line"></span></div>
+<p class="vw" data-v="cold">For data centers, gas terminals and steel mills by a cold sea. <em>Runs on limestone and steel slag.</em></p>
+
+<ol class="steps4" data-v="cold">
+<li><b>Cold sea water comes in</b><span>It has just cooled the servers. Cold water also holds more CO&#8322;.</span></li>
+<li><b>CO&#8322; soaks into it</b><span>It comes from fuel cells or a gas plant on the same site.</span></li>
+<li><b>The stone turns it into bicarbonate</b><span>Rising water keeps the grains floating while they dissolve.</span></li>
+<li><b>The water goes back to the sea</b><span>It gets well mixed on the way out, so metals from the slag stay low.</span></li>
+</ol>
+<p class="dim small" style="margin-top:26px">Warm sea water? See the <a class="ul" href="basin.html">single-stage reactor</a>.</p>
+</div></section>
+<section id="after" class="alt-bg"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">Where everything ends up</span><span class="sec-line"></span></div><div class="split reveal"><p class="pullquote">The CO&#8322; leaves as bicarbonate, <em>the form most of the sea&rsquo;s carbon is already in.</em></p><p class="dim">A permit and a leach test come first, for the water and for the stone that is left. With slag, the metal to watch is vanadium.</p></div><p class="small reveal" style="margin:26px 0 0"><a class="ul" href="sources.html#cold">Where these numbers come from</a></p>
+</div></section>
+<section id="try-it"><div class="wrap"><div class="callout reveal"><div><h4 class="it">Would it make sense at your site?</h4><p>Five blanks to fill in, same cost model.</p></div><a class="link-btn magnet" href="deploy-check.html#co2">Check a site &rarr;</a></div></div></section>
+<section class="bigw" id="scale-co2" aria-label="How big it could get"><style id="bigc">.bigw{background:transparent}.bigw .up{border:1px solid var(--border);border-radius:16px;padding:32px 34px 26px;background:var(--bg,#fff)}.up .up-q{font-size:clamp(19px,1.85vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--text);margin:0}.up .up-c{font-size:14px;color:var(--text-dim);margin:6px 0 0}.up .cmp-plot{position:relative;margin-top:18px}.up svg{display:block;width:100%;overflow:visible;touch-action:pan-y}.up text{font-family:inherit;fill:var(--text-dim)}.up .ax{font-size:12.5px}.up .g{stroke:#e9edf3}.up .tk{stroke:var(--accent-dark)}.up .fl{stroke:var(--accent-dark);stroke-width:2}.up .cx{stroke:var(--accent-dark);stroke-width:1}.up .nm{font-size:16px;font-weight:800;fill:var(--accent)}.up .sb{font-size:13px;font-weight:600}.up .ar{fill:var(--accent);fill-opacity:.36}.up .ln{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}.up .dt{fill:var(--accent);stroke:#fff;stroke-width:2}.up .en{transition:opacity .6s}.up .mk path{fill:#7d8a9b}.up .mk path.pool{fill:none;stroke:#7d8a9b;stroke-width:1.7;stroke-linecap:round}
+.up .cmp-tip{position:absolute;top:-6px;transform:translate(-50%,0);width:max-content;max-width:300px;background:var(--accent-dark);color:#fff;font-size:12.5px;line-height:1.45;padding:7px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s}
+.up-b{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 40px;margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}.up-b>div:first-child{max-width:400px}.up-b h3{font-size:clamp(20px,1.9vw,25px);font-weight:800;letter-spacing:-.025em;line-height:1.2;color:var(--text);margin:0}.up-b p{font-size:14.5px;line-height:1.55;color:var(--text-dim);margin:5px 0 0}.up-v{text-align:right;flex:0 1 330px}.up-v b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.om{display:inline-flex;line-height:1.12;height:1.12em;overflow:hidden;vertical-align:bottom;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}.od{display:block;height:1.12em;overflow:hidden}.od>span{display:block;will-change:transform}.od i{display:block;height:1.12em;font-style:normal;text-align:center}.up-b h3{font-variant-numeric:tabular-nums}.up .nm{font-variant-numeric:tabular-nums}.up details{margin-top:18px;font-size:13.5px}.up summary{cursor:pointer;font-weight:600;color:var(--accent-dark)}.up details p{font-size:14.5px;line-height:1.65;color:var(--text-dim);margin:10px 0 0;max-width:760px}@media(max-width:640px){.bigw .up{padding:24px 18px 20px}.up .nm{font-size:14.5px}.up .sb{font-size:12px}.up-b{flex-direction:column;align-items:flex-start}.up-v{text-align:left;max-width:none;flex:none}.up-b>div:first-child{max-width:none}}
+/*fit*/@media(min-width:900px){.up .up-q{font-size:clamp(18px,1.55vw,19.5px)}.up .nm{font-size:15.5px}.up-b{gap:16px 32px}.up-b h3{font-size:clamp(19px,1.60vw,20.5px)}.up-v b{font-size:clamp(23.5px,2.18vw,28px)}}</style><div class="wrap"><div class="up" data-up="cold"><h2 class="up-q">What if every new data center had one?</h2><p class="up-c">CO&#8322; stored a year, by how many of the planned US sites have one. The scale runs in tenfold steps.</p><div class="cmp-plot"><svg role="img" aria-label="A curve that climbs to about 35 million tonnes of CO2 a year"></svg><div class="cmp-tip" role="status"></div></div><div class="up-b"><div><h3>7.5 million cars</h3><p>give off as much CO&#8322; in a year as this would store. It&rsquo;s a tenth of what those sites could give off, and it only works by a cold sea, on fuel cells.</p></div><div class="up-v"><b data-n>0</b><p>tonnes of greenhouse gas since you opened this page, at the 2035 pace if every planned plant is built</p></div></div><details><summary>My sums. Nothing is built yet. Where the numbers come from</summary><p>If every gas plant planned at US data centers goes ahead, they <a class="ul" href="https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/" target="_blank" rel="noopener">could give off 345 million tonnes a year by 2035</a>, counted as CO&#8322;. Not all of them will be built. The same article counts over 115 gigawatts of it. My model stores 30,000 to 40,000 tonnes a year for each 100 megawatts, and I use the low end here, or about 35 million in all, but only at a site by a cold sea that runs on fuel cells. Most don&rsquo;t today, and I haven&rsquo;t found a count of how many could. A typical US car gives off <a class="ul" href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" target="_blank" rel="noopener">about 4.6 tonnes a year</a>. The CO&#8322; from power, grinding, the quarry and trucks is already taken off.</p></details></div></div></section>
+<section id="compare" class="vs"><div class="wrap"><div class="sec-head reveal"><span class="sec-title">How it compares</span><span class="sec-line"></span></div>
+<p class="big-lede" data-v="cold">Olivine barely dissolves in cold water. <em>Limestone and slag do the job in minutes.</em></p>
+<article class="reveal vs-card cmp" data-hills="pub"><style>.cmp-say{font-size:clamp(19px,1.85vw,25px);line-height:1.75;font-weight:700;letter-spacing:-.02em;color:var(--text);margin:0 0 6px}.cmp .cmp-cap{margin:0 0 6px}.cmp .cmp-plot{margin-top:22px}.cmp-win{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px;align-items:end}.cmp-win h4{font-size:clamp(21px,2vw,26px)}.cmp-win p{grid-column:1}.cmp-win .cmp-n{grid-column:2;grid-row:1/3;text-align:right;font-size:clamp(32px,3.5vw,48px);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--accent-dark);font-variant-numeric:tabular-nums}.cmp-win .cmp-n small{display:block;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--text-dim);margin-top:4px}.cmp-win .cmp-meter{grid-column:1/-1}@media(max-width:620px){.cmp-win{grid-template-columns:minmax(0,1fr);gap:4px}.cmp-win .cmp-n{grid-column:1;grid-row:auto;text-align:left;margin-top:14px}.cmp-win .cmp-meter{margin-top:8px}}
+/*fit*/@media(min-width:900px){.cmp-say{font-size:clamp(18px,1.55vw,20.5px)}.cmp-win{gap:4px 32px}.cmp-win h4{font-size:clamp(19.5px,1.68vw,21.5px)}.cmp-win .cmp-n{font-size:clamp(29px,2.94vw,39.5px)}}</style><p class="cmp-say"><span data-me>This reactor</span>, running on <select data-stone aria-label="Stone"></select>, against <select data-vs aria-label="Compare with"></select>.</p><p class="cmp-cap"><span data-sub></span></p>
+<div class="cmp-plot"><svg role="img" aria-label="Two hills showing the spread of 240 model runs for each design"></svg><div class="cmp-tip" role="status"></div></div><div class="cmp-win"><h4 data-t></h4><p><span data-gap></span></p><div class="cmp-n"><span data-w></span> of 100<small>model runs beat <span data-v-name></span></small></div><div class="cmp-meter"><i></i></div></div></article>
+
+<p class="after1" data-v="cold">If there&rsquo;s a CO&#8322; pipeline and good rock nearby, bury it. This is for places without them. <b>Best spot: a data center on a cold coast that makes its own power.</b> About $123 to $171 a tonne in the model. A 100 MW site could store about 35,000 tonnes a year, near a tenth of what its gas power gives off.</p>
+<p class="dim small reveal" style="margin-top:14px">Published numbers: <a class="ul" href="https://link.springer.com/article/10.1007/s11027-023-10052-x" target="_blank" rel="noopener">limestone, then lime</a> (&euro;142 to &euro;189, turned into dollars at the study&rsquo;s own rate), <a class="ul" href="https://netl.doe.gov/projects/files/EvaluatingCCSCostOptionsforCO2SourcesintheCentralUnitedStates_082523.pdf" target="_blank" rel="noopener">catching, piping and burying</a> (US Department of Energy, coal and cement plants, worked out from its cost shares, 2018 dollars). Each study counts costs its own way. High-pressure olivine isn&rsquo;t here because it starts from pure CO&#8322;, and this exhaust is about half.</p></div></section>
+<section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-title">Let's build together</span><span class="sec-line"></span></div>
+      <div class="contact-inner reveal">
+        <div>
+          <h2>Let's talk.</h2>
+          <p style="color:#9fadbd;max-width:380px;margin-top:8px">I'm always glad to talk chemistry, reactors, mine water, CO&#8322;, or anything OlivAir related.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
+          <a href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
+          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton, NY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Ndiolo &copy; 2026</span>
+    <span>TRL 2 &middot; still reacting</span>
+  </footer>
+</div>
+
+<script src="gate.js?v=20261228w"></script>
+<script src="assets/scale.js?v=20261228w" defer></script>
+<script src="script.js?v=20261228w"></script>
+<script src="assets/basin-costs.js?v=20261228w"></script>
+
+<script src="assets/tank-live.js?v=20261228w" defer></script>
+<script src="assets/pick.js?v=20261228w"></script>
+</body>
+</html>

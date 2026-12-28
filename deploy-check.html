@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Check a site - Michael Ndiolo</title>
-<meta name="description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
+<meta name="description" content="Put in what you know about a mine, or a plant that gives off CO2, and see whether one of the reactors is worth a closer look.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=2">
 <link rel="apple-touch-icon" href="assets/favicon-180.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michaelndiolo.github.io/deploy-check.html">
 <meta property="og:title" content="Check a site - Michael Ndiolo">
-<meta property="og:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
+<meta property="og:description" content="Put in what you know about a mine, or a plant that gives off CO2, and see whether one of the reactors is worth a closer look.">
 <meta property="og:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Check a site - Michael Ndiolo">
-<meta name="twitter:description" content="Fill in five blanks about a mine, or a plant with CO2, and see whether the reactor for it would make sense there. A model, not a quote.">
+<meta name="twitter:description" content="Put in what you know about a mine, or a plant that gives off CO2, and see whether one of the reactors is worth a closer look.">
 <meta name="twitter:image" content="https://michaelndiolo.github.io/assets/mark-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226u">
+<link rel="stylesheet" href="style.css?v=20261228w">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
+<style>.alt-bg .viewer .vbar,.alt-bg .viewer{background:transparent}.subnav a small,.mnav-list a small{display:block;font-size:11px;font-weight:500;line-height:1.35;color:var(--text-faint);letter-spacing:0}.subnav a{line-height:1.25}</style></head>
 <body class="">
 
 <aside class="sidebar">
@@ -31,7 +31,7 @@
 <a class="" href="index.html">Home</a>
 <a class="" href="about.html">About</a>
 <a class="" href="olivair.html">OlivAir</a>
-<div class="subnav"><a class="" href="reactor.html">Mine water reactor</a><a class="" href="basin.html">CO&#8322; reactor</a><a class="active" href="deploy-check.html">Check a site<i class="nav-dot" aria-hidden="true"></i></a></div>
+<div class="subnav"><a class="" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class="" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class="" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small></a><a class="active" href="deploy-check.html">Check a site<i class="nav-dot" aria-hidden="true"></i></a></div>
 <a class="" href="engineering.html">Engineering</a>
 <a class="" href="contact.html">Contact</a>
   </nav>
@@ -86,7 +86,7 @@
 </script><!--/rx-->
 <div class="main">
   <div class="top-row">
-    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Mine water reactor</a><a class=" sub" href="basin.html">CO&#8322; reactor</a><a class="active sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class=" sub" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class=" sub" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small></a><a class="active sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
     <span>Chemical Engineering &middot; Hamilton College</span>
     <span class="status"><span class="dot"></span>Available for research work</span>
   </div>
@@ -94,33 +94,57 @@
 <header class="hero small reveal">
   <div class="eyebrow">OlivAir &middot; tool</div>
   <h1>Would it make sense at your site?</h1>
+  <p class="lead">Put in what you know about the place. The answer updates as you type, and it will tell you when something else is the better choice.</p>
 </header>
 <style>
-.dcm{display:flex;gap:0 34px;border-bottom:1px solid var(--border);margin-bottom:38px}.dcm button{position:relative;font:inherit;font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;border:0;background:none;color:var(--text-faint);cursor:pointer;transition:color .3s}.dcm button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}.dcm button:hover,.dcm button[aria-selected=true]{color:var(--text)}.dcm button[aria-selected=true]::after{transform:none}.dcm button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#p-co2[hidden],#p-mine[hidden]{display:none}.alt6 ul{grid-template-columns:repeat(6,1fr)!important}@media(max-width:860px){.alt6 ul{grid-template-columns:repeat(2,1fr)!important}}
-#dc-tool .mad{font-size:clamp(19px,1.9vw,25px);line-height:2;font-weight:600;letter-spacing:-.015em;color:var(--text);max-width:900px}
-.mad input,.mad select{font:inherit;font-weight:800;color:var(--accent);background:none;border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0 2px 1px;margin:0 2px;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;font-variant-numeric:tabular-nums}
-.mad input{text-align:center;cursor:text;-moz-appearance:textfield}.mad input::-webkit-inner-spin-button,.mad input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.mad input:focus-visible,.mad select:focus-visible{background-color:var(--accent-bg)}
-.ans{margin-top:54px;border-top:2px solid var(--accent-dark);padding-top:34px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 60px}
-.ans h2{font-size:clamp(30px,3.7vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:var(--accent-dark)}.ans .why{font-size:17px;line-height:1.6;color:var(--text-dim);margin-top:16px;max-width:520px}
-.pr{display:flex;flex-direction:column}.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);font-size:15.5px;color:var(--text-dim)}.pr div:first-child{padding-top:0}.pr b{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.pr .me{color:var(--text);font-weight:700}.pr .me b{color:var(--accent);font-size:30px}
-.alt5{margin-top:46px}.alt5 h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}.alt5 ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}.alt5 button{font:inherit;text-align:left;background:none;border:0;border-top:2px solid var(--border);padding:12px 0;width:100%;cursor:pointer;color:var(--text-dim);font-size:14.5px;transition:border-color .3s,color .3s}.alt5 button b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}.alt5 button[aria-pressed=true]{border-color:var(--accent);color:var(--text)}.alt5 button[aria-pressed=true] b{color:var(--accent)}.alt5 button:hover{border-color:var(--accent)}.alt5 button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media(max-width:860px){.ans{grid-template-columns:1fr;margin-top:38px}.alt5 ul{grid-template-columns:repeat(2,1fr);gap:8px 24px}.mad{line-height:1.95}}
-</style>
+.dcm{display:flex;gap:34px;border-bottom:1px solid var(--border);margin-bottom:34px}.dcm button{position:relative;font:inherit;font-size:21px;font-weight:800;letter-spacing:-.015em;padding:2px 0 13px;border:0;background:none;color:var(--text-faint);cursor:pointer;transition:color .3s}.dcm button::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.8,.3,1)}.dcm button:hover,.dcm button[aria-selected=true]{color:var(--text)}.dcm button[aria-selected=true]::after{transform:none}.dcm button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#dc-tool [hidden]{display:none!important}
+.sc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 64px;align-items:start}
+.sc fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}.sc legend{font-size:18px;font-weight:800;letter-spacing:-.012em;color:var(--text);padding:0;margin-bottom:12px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:4px 20px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)}.fr label,.fr .lb{font-size:15.5px;font-weight:600;color:var(--text);line-height:1.35}.fr small{display:block;font-size:13px;font-weight:500;line-height:1.45;color:var(--text-dim);margin-top:2px}
+.in{position:relative;display:block}.in input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;color:var(--text);background:#fff;border:1.5px solid #b9c5d3;border-radius:8px;padding:9px 78px 9px 12px;font-variant-numeric:tabular-nums;-moz-appearance:textfield}.in input::-webkit-inner-spin-button,.in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.in input:hover{border-color:var(--accent)}.in input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}.in input::placeholder{color:#8b97a5;font-weight:500}.in u{position:absolute;right:12px;top:50%;transform:translateY(-50%);text-decoration:none;font-size:13.5px;font-weight:600;color:var(--text-dim);pointer-events:none}
+.sc .lk{font:inherit;font-size:14px;font-weight:700;color:var(--accent);background:none;border:0;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.sub{background:#f4f6fa;padding:6px 16px 14px;margin-top:10px;border-radius:8px}.sub p{font-size:13.5px;line-height:1.5;color:var(--text-dim);margin-top:10px}
+.ck{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:600;color:var(--text);cursor:pointer;line-height:1.4}.ck input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}.ck2 .ck{padding:7px 0;font-weight:500}.ck2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.rd{display:flex;flex-wrap:wrap;gap:8px 24px;padding:4px 0 2px}.rd label{display:flex;gap:9px;align-items:center;font-size:15.5px;font-weight:500;cursor:pointer}.rd input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.qn{font-size:15.5px;font-weight:600;margin:16px 0 6px}
+.un{display:flex;gap:18px;align-items:center;margin-bottom:22px;font-size:14px;color:var(--text-dim)}.un .rd{padding:0}.un .rd label{font-size:14.5px}
+.sc textarea{width:100%;box-sizing:border-box;min-height:84px;font:inherit;font-size:15.5px;line-height:1.5;color:var(--text);border:1.5px solid #b9c5d3;border-radius:8px;padding:10px 12px;resize:vertical}.sc textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.rs{position:sticky;top:26px;border-top:3px solid var(--accent-dark);padding-top:22px}.rs .k{font-size:14px;font-weight:700;color:var(--text-dim)}.rs h2{font-size:clamp(29px,3.2vw,42px);line-height:1.06;letter-spacing:-.034em;font-weight:800;color:var(--accent-dark);margin-top:4px;text-wrap:balance}.rs .why{font-size:16px;line-height:1.6;color:var(--text-dim);margin-top:12px}
+.br{margin-top:26px}.br h3,.al h3{font-size:15.5px;font-weight:800;margin-bottom:10px;color:var(--text)}.bw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:8px 0}.bw span{font-size:14.5px;color:var(--text-dim);line-height:1.35}.bw b{font-size:15.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.bw i{grid-column:1/3;position:relative;display:block;height:10px;background:#e9eef4}.bw i s{position:absolute;top:0;bottom:0;background:#a9b8c9;border-radius:2px;transition:left .4s,width .4s}.bw i em{position:absolute;top:-3px;bottom:-3px;width:2.5px;margin-left:-1px;background:var(--text);transition:left .4s}.bw.me span{color:var(--text);font-weight:700}.bw.me b{color:var(--accent);font-size:19px}.bw.me i s{background:var(--accent)}.br p{font-size:13px;line-height:1.5;color:var(--text-dim);margin-top:8px}
+.fx{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--border)}.fx li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--text-dim)}.fx b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.al{margin-top:24px}.al ul{list-style:none;padding:0;margin:0}.al li{font-size:15px;line-height:1.55;color:var(--text-dim);padding:9px 0;border-bottom:1px solid var(--border)}.al li b{color:var(--text)}
+.sd{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}.lim{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:20px 64px}.lim h3{font-size:16px;font-weight:800;margin-bottom:6px}.lim p{font-size:15px;line-height:1.6;color:var(--text-dim)}
+#sb{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:16px;width:100%;font:inherit;text-align:left;background:#17324f;color:#fff;border:0;padding:13px 24px calc(13px + env(safe-area-inset-bottom));cursor:pointer;transform:translateY(105%);transition:transform .35s}#sb b{font-size:16px;font-weight:800;letter-spacing:-.01em}#sb span{font-size:14px;font-weight:600;white-space:nowrap}#sb.on{transform:none}
+@media(max-width:940px){#sb{display:flex}.sc{grid-template-columns:1fr}.rs{position:static;margin-top:8px}.lim{grid-template-columns:1fr}}@media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr) 150px;gap:4px 14px}.in input{padding-right:70px}.ck2{grid-template-columns:1fr}.dcm{gap:26px}}
+
+/*fit*/@media(min-width:900px){.dcm button{font-size:19.5px}.sc{gap:0 51px}.sc legend{font-size:16.5px}.in input{font-size:15.5px}.rs h2{font-size:clamp(26px,2.69vw,34.5px)}.rs .why{font-size:15.5px}.bw.me b{font-size:17.5px}.lim{margin-top:35px;gap:20px 51px}.lim h3{font-size:15.5px}#sb b{font-size:15.5px}}</style>
 <section id="dc-tool"><div class="wrap">
-<div class="dcm reveal" role="tablist" aria-label="What to check"><button type="button" role="tab" id="t-mine" aria-controls="p-mine" aria-selected="true">Mine water</button><button type="button" role="tab" id="t-co2" aria-controls="p-co2" aria-selected="false">CO&#8322;</button></div>
-<div id="p-mine" role="tabpanel" aria-labelledby="t-mine">
-<div class="mad reveal">My mine sends out <input id="dc-flow" type="number" inputmode="numeric" value="10000" min="0" step="any" aria-label="Flow, cubic metres a day" style="width:4.1em"> m&sup3; of water a day, with <input id="dc-acidity" type="number" inputmode="numeric" value="1000" min="0" step="any" aria-label="Acidity, mg per litre as calcium carbonate" style="width:3.2em"> mg/L of acidity. The nearest <select id="dc-feed" aria-label="Stone"><option value="slag">steel slag</option><option value="limestone">limestone</option><option value="dolomite">dolomite</option><option value="concrete">old concrete</option><option value="shells">shells</option></select> is <input id="dc-haul" type="number" inputmode="numeric" value="50" min="0" step="any" aria-label="Distance to the stone, km" style="width:2.6em"> km away. Today the water is treated with <select id="dc-existing" aria-label="Treatment today"><option value="no">nothing</option><option value="lime">a lime plant</option><option value="caustic">a caustic soda plant</option></select>, and <select id="dc-must" aria-label="Is someone required to pay"><option value="1">someone has to pay for it</option><option value="0">nobody has to pay for it</option></select>.</div>
-<div class="ans" aria-live="polite"><div><h2 id="dc-h"></h2><p class="why" id="dc-why"></p></div><div class="pr" id="dc-pr"></div></div>
-<div class="alt5 sub5" id="dc-alt"><h3>The other stones, at the same distance</h3><ul></ul></div>
-<p class="dim small" style="margin-top:34px;max-width:760px">A model, not a quote.</p>
-</div>
-<div id="p-co2" role="tabpanel" aria-labelledby="t-co2" hidden>
-<div class="mad">My plant gives off <input id="cc-t" type="number" inputmode="numeric" value="14000" min="0" step="any" aria-label="Tonnes of CO2 a year" style="width:4.1em"> tonnes of <select id="cc-p" aria-label="Kind of gas"><option value="1">nearly pure</option><option value="0">diluted</option></select> CO&#8322; a year. It has sea water at <input id="cc-c" type="number" inputmode="numeric" value="47" min="0" max="60" step="any" aria-label="Water temperature, degrees C" style="width:2.2em"> &deg;C. The nearest <select id="cc-r" aria-label="Rock"><option value="olivine">fresh olivine</option><option value="slag">steel slag</option><option value="limestone">limestone</option><option value="dolomite">dolomite</option><option value="concrete">old concrete</option><option value="shells">shells</option></select> is <input id="cc-k" type="number" inputmode="numeric" value="50" min="0" step="any" aria-label="Distance to the rock, km" style="width:2.6em"> km away. There is <select id="cc-u" aria-label="Storage rock or a pipeline nearby"><option value="0">no</option><option value="1">good</option></select> storage rock or a CO&#8322; pipeline nearby.</div>
-<div class="ans" aria-live="polite"><div><h2 id="cc-h"></h2><p class="why" id="cc-why"></p></div><div class="pr" id="cc-pr"></div></div>
-<div class="alt5 alt6" id="cc-alt"><h3>The other rocks, at the same distance</h3><ul></ul></div>
-<p class="dim small" style="margin-top:34px;max-width:760px">A model, not a quote.</p>
-</div></div></section>
+<div class="dcm" role="tablist" aria-label="What to check"><button type="button" role="tab" id="t-mine" aria-controls="p-mine" aria-selected="true">Mine water</button><button type="button" role="tab" id="t-co2" aria-controls="p-co2" aria-selected="false">CO&#8322;</button></div>
+<div class="un"><span>Units</span><div class="rd" role="radiogroup" aria-label="Units"><label><input type="radio" name="un" value="m" checked>Metric</label><label><input type="radio" name="un" value="u">US</label></div></div>
+<div id="p-mine" role="tabpanel" aria-labelledby="t-mine"><div class="sc"><form onsubmit="return false" aria-label="Your mine water">
+<fieldset><legend>Your water</legend>
+<div class="fr"><label for="m-fl">Flow<small>The average over a year</small></label><span class="in"><input id="m-fl" type="number" inputmode="decimal" min="0" step="any" value="10000"><u data-u="flow">m&#179;/day</u></span></div>
+<div class="fr"><label for="m-ac">Acidity<small>As calcium carbonate, from a lab report</small></label><span class="in"><input id="m-ac" type="number" inputmode="decimal" min="0" step="any" value="1000"><u>mg/L</u></span></div>
+<button type="button" class="lk" id="m-help" aria-expanded="false" aria-controls="m-sub">I only know the pH and metals</button>
+<div class="sub" id="m-sub" hidden><div class="fr"><label for="m-ph">pH</label><span class="in"><input id="m-ph" type="number" inputmode="decimal" step="any" min="0" max="9" placeholder="3.0"></span></div><div class="fr"><label for="m-fe">Dissolved iron</label><span class="in"><input id="m-fe" type="number" inputmode="decimal" step="any" min="0" placeholder="200"><u>mg/L</u></span></div><div class="fr"><label for="m-al">Aluminum</label><span class="in"><input id="m-al" type="number" inputmode="decimal" step="any" min="0" placeholder="50"><u>mg/L</u></span></div><div class="fr"><label for="m-mn">Manganese</label><span class="in"><input id="m-mn" type="number" inputmode="decimal" step="any" min="0" placeholder="20"><u>mg/L</u></span></div><p>These fill in the acidity above with the standard formula. A lab measurement is better.</p></div></fieldset>
+<fieldset><legend>Stone you can get</legend><div id="m-st"></div></fieldset>
+<fieldset><legend>Today</legend><p class="qn" style="margin-top:0" id="q-ex">How is the water treated now?</p><div class="rd" role="radiogroup" aria-labelledby="q-ex"><label><input type="radio" name="ex" value="no" checked>It isn&rsquo;t</label><label><input type="radio" name="ex" value="lime">Lime plant</label><label><input type="radio" name="ex" value="caustic">Caustic soda plant</label><label><input type="radio" name="ex" value="other">Something else</label></div><p class="qn" id="q-mu">Is someone required to treat it?</p><div class="rd" role="radiogroup" aria-labelledby="q-mu"><label><input type="radio" name="mu" value="1" checked>Yes</label><label><input type="radio" name="mu" value="0">No</label><label><input type="radio" name="mu" value="q">Not sure</label></div></fieldset>
+<fieldset><legend>Anything else true here?</legend><div class="ck2" id="m-ex"></div></fieldset>
+<fieldset><legend><label for="m-no">Something this form missed</label></legend><textarea id="m-no" placeholder="Seasonal floods, a metal that isn&rsquo;t listed, an old pond on site&hellip;"></textarea></fieldset>
+</form><div class="rs" id="m-rs"></div></div></div>
+<div id="p-co2" role="tabpanel" aria-labelledby="t-co2" hidden><div class="sc"><form onsubmit="return false" aria-label="Your CO2 source">
+<fieldset><legend>Your gas</legend>
+<div class="fr"><label for="c-t">CO&#8322; given off</label><span class="in"><input id="c-t" type="number" inputmode="decimal" min="0" step="any" value="14000"><u data-u="mass">t/year</u></span></div>
+<div class="fr"><label for="c-p">CO&#8322; in the gas<small>Ammonia or ethanol plant 98%, fuel cells about 50%, cement about 20%, gas turbine about 4%</small></label><span class="in"><input id="c-p" type="number" inputmode="decimal" min="0" max="100" step="any" value="98"><u>%</u></span></div></fieldset>
+<fieldset><legend>Your sea water</legend>
+<div class="fr"><label for="c-c">Temperature<small>Going into the reactor, in the coldest month</small></label><span class="in"><input id="c-c" type="number" inputmode="decimal" step="any" value="47"><u data-u="temp">&deg;C</u></span></div>
+<div class="fr"><label for="c-w">Flow you have<small>Leave empty if you don&rsquo;t know</small></label><span class="in"><input id="c-w" type="number" inputmode="decimal" min="0" step="any" placeholder="not sure"><u data-u="sea">m&#179;/s</u></span></div></fieldset>
+<fieldset><legend>Stone you can get</legend><div id="c-st"></div></fieldset>
+<fieldset><legend>Burying it instead</legend><p class="qn" style="margin-top:0" id="q-un">Is there a CO&#8322; pipeline, or rock that can hold CO&#8322;, close by?</p><div class="rd" role="radiogroup" aria-labelledby="q-un"><label><input type="radio" name="ug" value="0" checked>No</label><label><input type="radio" name="ug" value="1">Yes</label><label><input type="radio" name="ug" value="q">Not sure</label></div></fieldset>
+<fieldset><legend>Anything else true here?</legend><div class="ck2" id="c-ex"></div></fieldset>
+<fieldset><legend><label for="c-no">Something this form missed</label></legend><textarea id="c-no" placeholder="Other gases in the exhaust, a shared outfall, space on a barge&hellip;"></textarea></fieldset>
+</form><div class="rs" id="c-rs"></div></div></div>
+<div class="lim"><div><h3>What the numbers cover</h3><p>Building, running, stone, trucking and what is left over, from hundreds of model runs with prices and reaction speeds varied. The bars show the middle 80 of every 100.</p></div><div><h3>What they don&rsquo;t</h3><p>Permits, land, and anything you tick or type under &ldquo;anything else&rdquo;. Those show up as notes, not in the price. It&rsquo;s a model, not a quote.</p></div></div>
+</div><button type="button" id="sb"><b></b><span>See why &darr;</span></button></section>
+
 
   <section id="contact">
     <div class="wrap">
@@ -134,7 +158,7 @@
           <a href="mailto:michaelndiolo@gmail.com">michaelndiolo@gmail.com</a>
           <a href="https://www.linkedin.com/in/michael-ndiolo-245876327" target="_blank" rel="noopener">LinkedIn &#8599;</a>
           <a href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
-          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton County, NY</span>
+          <span style="font-size:13px;color:#7c8b9c;font-weight:500">Miami, FL / Clinton, NY</span>
         </div>
       </div>
     </div>
@@ -146,43 +170,11 @@
   </footer>
 </div>
 
-<script src="script.js?v=20261226u"></script>
-<script src="assets/costs.js?v=20261226u"></script>
-<script>
-(function(){
-var C=window.OLXCOST,$=function(i){return document.getElementById(i)},NM={slag:'Steel slag',limestone:'Limestone',dolomite:'Dolomite',concrete:'Old concrete',shells:'Shells'},US=C.bed('three',null).use,PASSIVE=10/30;
-function n(i){return Math.max(parseFloat($(i).value)||0,0)}
-function m2(v){return '$'+(Math.round(v*100-.01)/100).toFixed(2)}
-function big(v){return v>=1e6?'$'+(v/1e6).toFixed(1)+' million':'$'+(Math.round(v/1e4)*1e4).toLocaleString('en-US')}
-function run(f){var fl=n('dc-flow'),ld=fl*n('dc-acidity')/1e6;return C.run({feed:f,uses:US,km:n('dc-haul'),flow:fl/1e4,load:ld/10,outlet:'reuse'})}
-function go(){
- var fl=n('dc-flow'),ac=n('dc-acidity'),ld=fl*ac/1e6,f=$('dc-feed').value,ex=$('dc-existing').value,must=$('dc-must').value==='1',h,w;
- if(!fl||!ac){$('dc-h').textContent='Fill in the blanks';$('dc-why').textContent='It needs a flow and an acidity.';$('dc-pr').innerHTML='';$('dc-alt').hidden=true;return}
- $('dc-alt').hidden=false;
- var r=run(f),me=C.q(r.slag,.5),li=C.q(r.lime,.5),ca=C.q(r.caus,.5),retro=ex!=='no',net=ex==='caustic'?r.nCaus:r.nLime,sv=ex==='caustic'?r.sCaus:r.sLime,win=retro?C.pos(net):C.wins(r.slag,r.lime),st=NM[f].toLowerCase();
- if(!must){h='Not yet';w='No one is required to treat this water, so there is no budget for any plant. That comes first.'}
- else if(ld<PASSIVE){h='Too small for this';w='At '+(Math.round(ld*100)/100)+' tonnes of acidity a day, a simple passive bed of stone is probably cheaper than any plant with pumps.'}
- else if(retro){var pb=C.q(r.capR,.5)/(Math.max(C.q(sv,.5),1)*365),nm=ex==='caustic'?'caustic soda plant':'lime plant';
-  if(win>=65){h='Worth a closer look';w='It pays for itself in '+win+' of 100 model runs, in about '+(pb<10?Math.round(pb*10)/10:Math.round(pb))+' years.'}
-  else if(win>35){h='Too close to call';w='It pays for itself in '+win+' of 100 model runs. A real quote would decide it.'}
-  else{h='Keep the '+nm;w='It already works and is paid for. The savings from switching are too small.'}}
- else if(win>=65){h='Worth a closer look';w='On '+st+', the reactor is cheaper than a new lime plant in '+win+' of 100 model runs.'}
- else if(win>35){h='Too close to call';w='On '+st+', the reactor is cheaper than a new lime plant in '+win+' of 100 model runs. A real quote would decide it.'}
- else{h='A lime plant is cheaper';w='On '+st+', the reactor wins only '+win+' of 100 model runs here.'}
- $('dc-h').textContent=h;$('dc-why').textContent=w;
- var P=[['This reactor, per m\u00b3',m2(me),1]];if(retro){P=[['To build this reactor',big(C.q(r.capR,.5)),1],['Saved each day','$'+Math.max(0,Math.round(C.q(sv,.5)/50)*50).toLocaleString('en-US')]]}
- else{P.push(['New lime plant',m2(li)],['New caustic soda plant',m2(ca)],['To build this reactor',big(C.q(r.capN,.5))])}
- $('dc-pr').innerHTML=P.map(function(p){return '<div'+(p[2]?' class="me"':'')+'><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'}).join('');
- $('dc-alt').querySelector('ul').innerHTML=Object.keys(NM).map(function(k){return '<li><button type="button" data-k="'+k+'" aria-pressed="'+(k===f)+'"><b>'+NM[k]+'</b>'+m2(C.q(k===f?r.slag:run(k).slag,.5))+'</button></li>'}).join('')}
-document.querySelectorAll('.mad input,.mad select').forEach(function(e){e.addEventListener('input',go);e.addEventListener('change',go)});
-$('dc-alt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('dc-feed').value=b.dataset.k;go();var x=$('dc-alt').querySelector('[data-k="'+b.dataset.k+'"]');if(x)x.focus({preventScroll:true})});
-// selects only as wide as the words in them
-function fit(e){var c=getComputedStyle(e),s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-family:'+c.fontFamily+';font-size:'+c.fontSize+';font-weight:'+c.fontWeight+';letter-spacing:'+c.letterSpacing;s.textContent=e.options[e.selectedIndex].text;document.body.appendChild(s);e.style.width=Math.min(s.offsetWidth+32,e.closest('.mad').clientWidth)+'px';s.remove()}
-function fits(){document.querySelectorAll('.mad select').forEach(fit)}document.querySelectorAll('.mad select').forEach(function(e){e.addEventListener('change',function(){fit(e)})});window.addEventListener('resize',fits);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fits);$('dc-alt').addEventListener('click',fits);fits();go();
-})();
-</script>
+<script src="script.js?v=20261228w"></script>
+<script src="assets/costs.js?v=20261228w"></script>
 
-<script src="assets/basin-check.js?v=20261226u"></script>
-<script src="assets/pick.js?v=20261226u"></script>
+
+<script src="assets/basin-check.js?v=20261228w"></script>
+<script src="assets/site-check.js?v=20261228w"></script>
 </body>
 </html>
