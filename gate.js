@@ -51,29 +51,54 @@
     var v = el.querySelector('.viewer'), f = el.querySelector('iframe'), btn = el.querySelector('.vfs');
     var sc = el.getAttribute('data-scene');
     if (sc) html = html.replace('<head>', '<head><script>window.OLSCENE=' + JSON.stringify(sc) + '</script>');
-    f.addEventListener('load', function () { var q = el.getAttribute('data-view'); if (q) f.contentWindow.postMessage({ olview: q }, '*'); });
+    f.addEventListener('load', function () { var q = el.getAttribute('data-view'); if (q) f.contentWindow.postMessage({ olview: q }, '*'); tell(); });
     f.srcdoc = html;
     function tell() { if (f.contentWindow) f.contentWindow.postMessage({ olfs: inFs() }, '*'); }
     window.addEventListener('message', function (e) { if (e.source !== f.contentWindow || !e.data || !e.data.olfull) return; if (inFs()) leave(); else enter(); setTimeout(tell, 60); });
-    document.addEventListener('fullscreenchange', tell);
-    document.addEventListener('webkitfullscreenchange', tell);
-    function inFs() { return v.classList.contains('fs') || document.fullscreenElement === v || document.webkitFullscreenElement === v; }
+    /* Full screen lays the viewer over the whole page. Where the browser can, the page itself also goes full screen (an iPhone cannot).
+       Anything around the viewer that moves or clips would trap it, so that is switched off while it is open. */
+    function inFs() { return v.classList.contains('fs'); }
+    var trap = [], y0 = 0, skb = null, skh = null, ro = null, want = 0;
     function setLabel() { btn.textContent = inFs() ? 'Exit full screen' : 'Full screen'; }
+    function hid() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function lay() {
+      y0 = window.pageYOffset;
+      for (var p = v.parentElement; p && p !== document.documentElement; p = p.parentElement) { trap.push([p, p.getAttribute('style'), getComputedStyle(p).animationName !== 'none']); ['transform', 'filter', 'backdrop-filter', '-webkit-backdrop-filter', 'perspective', 'mask-image', '-webkit-mask-image', 'clip-path', 'animation', 'transition', 'contain'].forEach(function (k) { p.style.setProperty(k, 'none', 'important'); }); p.style.setProperty('will-change', 'auto', 'important'); p.style.setProperty('opacity', '1', 'important'); if (getComputedStyle(p).position !== 'static') p.style.setProperty('z-index', '2147483000', 'important'); }
+      document.documentElement.classList.add('olfs'); v.classList.add('fs');
+      /* the Skip button sits beside the viewer on the page; it comes along */
+      var pn = v.closest('.dpanel'); skb = pn && pn.querySelector('.rd-k'); if (skb) { skh = skb.parentNode; v.appendChild(skb); }
+      if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (inFs() && !v.offsetWidth) pass(); }); ro.observe(v); }
+      setLabel(); tell();
+    }
+    function lift() {
+      if (ro) { ro.disconnect(); ro = null; }
+      v.classList.remove('fs'); document.documentElement.classList.remove('olfs');
+      if (skb) { skh.appendChild(skb); skb = null; }
+      trap.forEach(function (q) { if (q[1] == null) q[0].removeAttribute('style'); else q[0].setAttribute('style', q[1]); if (q[0].classList.contains('d3d')) { q[0].style.opacity = ''; q[0].style.transition = ''; } if (q[2]) q[0].style.animation = 'none'; }); trap = [];
+      window.scrollTo(0, y0); setLabel(); tell();
+    }
+    /* the page can swap this view for the next one, as at the end of the zoom: full screen moves over to it */
+    function pass() {
+      lift(); var n = 0;
+      (function look() {
+        var c = [].slice.call(document.querySelectorAll('.locked .viewer')).filter(function (q) { return q.offsetWidth && q._lay; })[0];
+        if (c) return c._lay();
+        if (n++ < 40) return setTimeout(look, 100);
+        if (hid()) out();
+      })();
+    }
+    function out() { var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) try { ex.call(document); } catch (e) {} }
+    v._lay = lay;
     function enter() {
-      var rq = v.requestFullscreen || v.webkitRequestFullscreen;
-      if (rq) { try { var r = rq.call(v); if (r && r.catch) r.catch(function () { v.classList.add('fs'); setLabel(); }); } catch (e) { v.classList.add('fs'); } }
-      else v.classList.add('fs');
-      setLabel();
+      var d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen;
+      want = 1; lay();
+      if (rq) try { var r = rq.call(d); if (r && r.then) r.then(function () { if (!want) out(); }, function () {}); } catch (e) {}
     }
-    function leave() {
-      v.classList.remove('fs');
-      var ex = document.exitFullscreen || document.webkitExitFullscreen;
-      if (ex && (document.fullscreenElement || document.webkitFullscreenElement)) { try { ex.call(document); } catch (e) {} }
-      setLabel();
-    }
+    function leave() { want = 0; lift(); if (hid()) out(); }
+    function gone() { if (!hid() && inFs()) lift(); }
     btn.addEventListener('click', function () { if (inFs()) leave(); else enter(); });
-    document.addEventListener('fullscreenchange', setLabel);
-    document.addEventListener('webkitfullscreenchange', setLabel);
+    document.addEventListener('fullscreenchange', gone);
+    document.addEventListener('webkitfullscreenchange', gone);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && v.classList.contains('fs')) leave(); });
   }
 
