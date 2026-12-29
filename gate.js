@@ -53,6 +53,10 @@
     if (sc) html = html.replace('<head>', '<head><script>window.OLSCENE=' + JSON.stringify(sc) + '</script>');
     f.addEventListener('load', function () { var q = el.getAttribute('data-view'); if (q) f.contentWindow.postMessage({ olview: q }, '*'); });
     f.srcdoc = html;
+    function tell() { if (f.contentWindow) f.contentWindow.postMessage({ olfs: inFs() }, '*'); }
+    window.addEventListener('message', function (e) { if (e.source !== f.contentWindow || !e.data || !e.data.olfull) return; if (inFs()) leave(); else enter(); setTimeout(tell, 60); });
+    document.addEventListener('fullscreenchange', tell);
+    document.addEventListener('webkitfullscreenchange', tell);
     function inFs() { return v.classList.contains('fs') || document.fullscreenElement === v || document.webkitFullscreenElement === v; }
     function setLabel() { btn.textContent = inFs() ? 'Exit full screen' : 'Full screen'; }
     function enter() {
@@ -81,7 +85,7 @@
     Array.prototype.forEach.call(el.querySelectorAll('.d3d[data-scene]'), function (c) {
       c._mount = function () {
         if (c._done || !curKey) return; c._done = true;
-        c.innerHTML = '<p class="d3d-wait">Loading the 3D model...</p>';
+        c.innerHTML = '<p class="d3d-wait">Loading</p>';
         decrypt(curKey, c.getAttribute('data-src') || 'assets/x-3d.enc').then(function (h) { c.innerHTML = ''; mountFrame(c, h); })
           .catch(function () { c._done = false; c.innerHTML = '<p class="d3d-wait">Could not load the 3D model. Please try again.</p>'; });
       };

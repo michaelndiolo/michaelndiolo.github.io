@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229b">
+<link rel="stylesheet" href="style.css?v=20261229c">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>.alt-bg .viewer .vbar,.alt-bg .viewer{background:transparent}.subnav a small,.mnav-list a small{display:block;font-size:11px;font-weight:500;line-height:1.35;color:var(--text-faint);letter-spacing:0}.subnav a{line-height:1.25}</style><style>@media(max-width:760px){#hackathon{grid-template-columns:minmax(0,1fr)!important}}</style></head>
+<style>.alt-bg .viewer .vbar,.alt-bg .viewer{background:transparent}.subnav a small,.mnav-list a small{display:block;font-size:11px;font-weight:500;line-height:1.35;color:var(--text-faint);letter-spacing:0}.subnav a{line-height:1.25}</style></head>
 <body class="">
 
 <aside class="sidebar">
@@ -31,7 +31,7 @@
 <a class="" href="index.html">Home</a>
 <a class="active" href="about.html">About<i class="nav-dot" aria-hidden="true"></i></a>
 <a class="" href="olivair.html">OlivAir</a>
-<div class="subnav"><a class="" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class="" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class="" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small></a><a class="" href="deploy-check.html">Check a site</a></div>
+<div class="subnav"><a class="" href="reactor.html">Pulsed bed</a><a class="" href="basin.html">Single-stage fluidized bed</a><a class="" href="cold.html">Two-stage fluidized bed</a><a class="" href="deploy-check.html">Check a site</a></div>
 <a class="" href="engineering.html">Engineering</a>
 <a class="" href="contact.html">Contact</a>
   </nav>
@@ -86,128 +86,150 @@
 </script><!--/rx-->
 <div class="main">
   <div class="top-row">
-    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="active" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Pulsed bed<small>acid mine water</small></a><a class=" sub" href="basin.html">Single-stage fluidized bed<small>CO&#8322;, warm sea water</small></a><a class=" sub" href="cold.html">Two-stage fluidized bed<small>CO&#8322;, cold sea water</small></a><a class=" sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div class="mnav-list"><a class="" href="index.html">Home</a><a class="active" href="about.html">About</a><a class="" href="olivair.html">OlivAir</a><a class=" sub" href="reactor.html">Pulsed bed</a><a class=" sub" href="basin.html">Single-stage fluidized bed</a><a class=" sub" href="cold.html">Two-stage fluidized bed</a><a class=" sub" href="deploy-check.html">Check a site</a><a class="" href="engineering.html">Engineering</a><a class="" href="contact.html">Contact</a></div></details>
     <span>Chemical Engineering &middot; Hamilton College</span>
     <span class="status"><span class="dot"></span>Available for research work</span>
   </div>
 
   
-<header class="hero small ab-hero reveal">
-  <div class="ab-t">
+<style>
+.abp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center}
+.abp .ph{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:1/1.04;justify-self:end;width:min(100%,430px)}.abp .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.abs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0 64px;align-items:center}
+.abs figure{position:relative;margin:0;border-radius:18px;background:linear-gradient(180deg,#e3ebf6,#f7f9fc);aspect-ratio:16/9;overflow:hidden}.abs figure img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.abs h2,.reo-t h2{font-size:var(--h-show);line-height:1.08;margin:0 0 14px}
+.abs p,.reo-t p,.abm p{font-size:17px;line-height:1.6;color:var(--text-dim);margin:0}
+.go{display:inline-block;margin-top:24px;background:var(--accent-dark);color:#fff!important;font-size:16px;font-weight:700;padding:13px 22px;border-radius:10px;transition:background .25s}.go:hover{background:var(--accent)}
+.abm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 64px;align-items:start}.abm h2{font-size:var(--h-sub);line-height:1.12;margin:0}
+.reo{position:relative;background:#0a1626;overflow:hidden}.reo video{display:block;width:100%;aspect-ratio:16/9;max-height:min(82vh,860px);object-fit:cover;object-position:50% 40%}
+.reo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,rgba(8,18,32,0),rgba(8,18,32,.82));pointer-events:none}
+.reo-c{position:absolute;z-index:1;left:0;right:0;bottom:34px;max-width:calc(var(--col) + 96px);margin:0 auto;padding:0 130px 0 48px;color:#fff;display:grid}
+.reo-c div{grid-area:1/1;align-self:end;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s}.reo-c .on{opacity:1;transform:none}
+.reo-c b{display:block;font-size:clamp(40px,5vw,68px);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.reo-c .z b{color:#ff8b6e}
+.reo-c span{display:block;font-size:clamp(16px,1.5vw,20px);line-height:1.4;font-weight:600;margin-top:10px;color:#dfe8f3;max-width:640px}
+.reo-p{position:absolute;z-index:2;right:32px;bottom:34px;width:46px;height:46px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}.reo-p:hover{background:rgba(255,255,255,.28)}.reo-p:focus-visible{outline:2px solid #8dbbf0;outline-offset:3px}.reo-p svg{width:18px;height:18px;fill:currentColor}.reo-p .y{display:none}.reo-p.off .x{display:none}.reo-p.off .y{display:block}
+.reo-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}.reo-t small{display:block;font-size:14px;line-height:1.55;color:var(--text-dim);margin-top:22px}
+.tl{list-style:none;margin:6px 0 0;padding:0;border-top:2px solid var(--accent-dark)}.tl li{display:grid;grid-template-columns:76px minmax(0,.85fr) minmax(0,1.25fr);gap:4px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border)}.tl i{font-style:normal;font-size:15px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.tl b{font-size:17px;font-weight:700;letter-spacing:-.012em;line-height:1.35}.tl span{font-size:15.5px;line-height:1.5;color:var(--text-dim)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px}.tri h3{font-size:15px;font-weight:700;color:var(--text-dim);letter-spacing:0!important;padding-bottom:12px;border-bottom:2px solid var(--accent-dark);margin:0}.tri ul{list-style:none;margin:0;padding:0}.tri li{padding:14px 0;border-bottom:1px solid var(--border)}.tri b{display:block;font-size:17px;font-weight:700;letter-spacing:-.012em;line-height:1.35}.tri span{display:block;font-size:15px;line-height:1.5;color:var(--text-dim);margin-top:2px}
+.abk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px}.abk div{border-top:3px solid var(--accent-dark);padding-top:18px}.abk h3{font-size:var(--h-item);line-height:1.25;margin:0 0 8px}.abk p{font-size:15.5px;line-height:1.55;color:var(--text-dim);margin:0}
+.by{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px}.by h3{font-size:clamp(22px,2vw,26px);line-height:1.15;margin:0 0 10px}.by p{font-size:16.5px;line-height:1.6;color:var(--text-dim);margin:0}
+@media(max-width:1100px){.abk{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.abp,.abs,.abm,.reo-t,.by{grid-template-columns:1fr;gap:26px}.abp .ph{justify-self:start;width:100%;max-width:420px}.reo-t{gap:16px}.abm{gap:12px}.tri{grid-template-columns:1fr;gap:34px}
+.reo::after{display:none}.reo video{max-height:none;object-position:50% 50%}.reo-c{position:static;padding:18px 76px 22px 20px;min-height:132px}.reo-c div{align-self:start}.reo-p{right:16px;bottom:auto;top:auto;bottom:20px}}
+@media(max-width:640px){.tl li{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.tl span{grid-column:2}.abk{grid-template-columns:1fr;gap:26px}.abs p,.reo-t p,.abm p,.by p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.reo-c div{transition:none}}
+</style>
+<header class="hero small abp reveal" style="-webkit-mask-image:none;mask-image:none;background-image:none">
+  <div>
     <h1>About me</h1>
-    <p class="lead">I&rsquo;m a sophomore studying chemistry at Hamilton, on my way to chemical engineering at Columbia. This is the short version: what I&rsquo;ve worked on, what I&rsquo;m good at, and what I do outside the lab.</p>
+    <p class="lead">I&rsquo;m a sophomore studying chemistry at Hamilton, on my way to chemical engineering at Columbia. I design reactors.</p>
     <div class="hero-cta">
       <a class="link-btn magnet" href="assets/michael-ndiolo-resume.pdf" target="_blank" rel="noopener">Download resume &rarr;</a>
       <a class="link-btn magnet" href="#contact">Let&rsquo;s talk &rarr;</a>
     </div>
   </div>
-  <figure class="ab-photo">
-    <img src="assets/headshot.jpg" alt="Michael Ndiolo">
-    
-  </figure>
+  <figure class="ph"><img src="assets/headshot.jpg" alt="Michael Ndiolo"></figure>
 </header>
-<div class="ab-bar"><nav class="ab-jump" aria-label="On this page"><a href="#experience" aria-current="true">Experience</a><a href="#education">Education &amp; honors</a><a href="#skills-about">Skills</a><a href="#beyond">Beyond the lab</a></nav></div>
 
-<section id="experience">
+<section id="experience" class="alt-bg">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">Research &amp; experience</span><span class="sec-line"></span></div>
-    <div class="ab-feat reveal">
-      <div class="panel">
-        <p class="meta-t">2023 &ndash; present &middot; Self-directed</p>
-        <div class="p-big">Independent researcher, OlivAir</div>
-        <p>Three reactors, designed from the chemistry up. The pulsed bed cleans acid mine water. The single-stage and two-stage fluidized beds store CO&#8322; in warm and cold sea water. Each has a 3D model, flow and chemistry simulations, and a cost model where every input is cited or flagged. It&rsquo;s all on a computer so far (TRL 2). Nothing is built yet.</p>
-        <a class="ul ab-more-link" href="olivair.html">See the three reactors &rarr;</a>
-      </div>
-      <div class="panel">
-        <p class="meta-t">Sep 2026 &ndash; present &middot; Hamilton College</p>
-        <div class="p-big">Research with Dr. Mike McCormick</div>
-        <p>Weekly meetings since mid-September in Biology &amp; Environmental Engineering: working through the olivine-dissolution literature, answering his technical critiques of my designs, and preparing bench work. Lab safety training is complete.</p>
-      </div>
-    </div>
-    <div class="newvessel reveal" id="hackathon" style="grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);margin-top:18px">
-      <div class="nv-img" style="padding:0;overflow:hidden;background:#0b1522;align-self:center"><video src="assets/reon-dashboard-demo.mp4" poster="assets/reon-dashboard-poster.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" style="display:block;width:100%;height:auto"></video></div>
+    <div class="abs reveal">
+      <figure><img src="assets/still-tank.webp" alt="A simple model of the pulsed-bed reactor: a round tank with a bed of stone lifted by water"></figure>
       <div>
-        <div class="nv-kicker">MIT Energy &amp; Climate Hack &middot; Nov 2026 &middot; Semifinalist</div>
-        <h3>A battery decision dashboard in a weekend</h3>
-        <p class="nv-lead">For REON, a sodium-ion battery company: one failed cell can take down a whole string, so my teammate Aaryan Jain and I built a dashboard comparing a plain string with cell-level control.</p>
-        <a class="link-btn magnet" href="https://reon-core-ax9kgvvagqjtncpoz6rlgj.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard &rarr;</a>
+        <h2>OlivAir</h2>
+        <p>Three reactors I design on my own, since 2023. One cleans acid mine water. Two store CO&#8322; in sea water. All of it is on a computer so far (TRL 2). Nothing is built yet.</p>
+        <a class="go" href="olivair.html">See the three reactors</a>
       </div>
     </div>
-    <div class="stat-strip reveal" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
-      <div class="stat"><div class="stat-num">8.4 h</div><div class="stat-label">Backup from a plain string at 5 kW</div></div>
-      <div class="stat"><div class="stat-num">9.4 h</div><div class="stat-label">Backup with cell-level control</div></div>
-      <div class="stat"><div class="stat-num">0 kWh</div><div class="stat-label">From the plain string once a cell fails. With five cells failed, cell-level control still had 46 kWh.</div></div>
+  </div>
+</section>
+
+<section id="mccormick">
+  <div class="wrap">
+    <div class="abm reveal">
+      <h2>Research with Dr.&nbsp;Mike&nbsp;McCormick</h2>
+      <p>Every week since mid-September 2026, in Biology and Environmental Engineering at Hamilton. We work through the olivine papers, he critiques my designs, and I&rsquo;m getting ready for bench work. Lab safety training is done.</p>
     </div>
-    <p class="aims-note reveal">Every figure is a simulation on assumed sodium-ion behavior, not REON data. We built it during the hack on a toolkit prepared beforehand, which the organizers allowed.</p>
-    <div class="ab-more reveal">
-      <ul class="ab-list">
-        <li><div class="ab-w">Aug 2026 &ndash; present</div><div><b>Recreation Equipment Hub Staff</b><span>Hamilton College. I manage and issue recreational and athletic equipment for the college community.</span></div></li>
-      </ul>
-      <ul class="ab-list">
-        <li><div class="ab-w">Aug 2026 &ndash; present</div><div><b>National Society of Black Engineers</b><span>Hamilton chapter member.</span></div></li>
-        <li><div class="ab-w">2026 &ndash; present</div><div><b>AIChE undergraduate member</b><span>Working through the SAChE process-safety certificate program.</span></div></li>
-      </ul>
+  </div>
+</section>
+
+<div class="reo" id="hackathon">
+  <video src="assets/reon-dashboard-hd.mp4" poster="assets/reon-dashboard-hd.jpg" muted loop playsinline disablepictureinpicture preload="metadata" aria-label="A battery of 250 cells keeping a shop lit during a power cut. One cell fails and the shop goes dark. With cell-level control, the current goes around the failed cell and the shop stays lit."></video>
+  <div class="reo-c" aria-hidden="true">
+    <div class="on" data-t="0"><b>8.4 h</b><span>The grid is down. This battery keeps the shop on.</span></div>
+    <div class="z" data-t="5.2"><b>0 h</b><span>One of its 250 cells fails, and everything stops.</span></div>
+    <div data-t="10.7"><b>9.3 h</b><span>With cell-level control, the current goes around it.</span></div>
+    <div data-t="15"><b>9.2 h</b><span>Five cells down. The lights stay on.</span></div>
+  </div>
+  <button type="button" class="reo-p" aria-label="Pause the video"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="y" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+</div>
+<section id="reon">
+  <div class="wrap">
+    <div class="reo-t reveal">
+      <div><p class="meta-t" style="font-size:15px;margin-bottom:8px">MIT Energy &amp; Climate Hack &middot; Nov 2026 &middot; Semifinalist</p><h2>A battery dashboard, built in a weekend</h2></div>
+      <div><p>For REON, a sodium-ion battery company. My teammate Aaryan Jain and I compared a plain string of cells with one that can go around a bad cell.</p>
+      <a class="go" href="https://reon-core-ax9kgvvagqjtncpoz6rlgj.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard</a>
+      <small>Hours are for a 5 kW load. Every figure is a simulation on assumed sodium-ion behavior, not REON data. The video is our dashboard&rsquo;s 3D view, drawn again in high definition. We built on a toolkit prepared beforehand, which the organizers allowed.</small></div>
     </div>
   </div>
 </section>
 
 <section id="education" class="alt-bg">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">Education, certifications &amp; honors</span><span class="sec-line"></span></div>
-    <div class="ab-trio reveal">
-      <div>
-        <h3 class="it">Education</h3>
-        <ul class="ab-list">
-          <li><div><b>Columbia University</b><span>B.S. Chemical Engineering, 2028 &ndash; 2030 (planned). The engineering half of the 3-2 program.</span></div></li>
-          <li><div><b>Hamilton College</b><span>B.A. Chemistry, 2025 &ndash; 2028, in the 3-2 dual-degree program.</span></div></li>
-          <li><div><b>Miami Southridge Senior High</b><span>Diploma, 2023 &ndash; 2025. Where the first version of OlivAir was built.</span></div></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="it">Certifications</h3>
-        <ul class="ab-list">
-          <li><div><b>Thermodynamics and Phase Equilibria</b><span>Stanford Online</span></div></li>
-          <li><div><b>ELA950: Introduction to Process Safety</b><span>AIChE SAChE, Sept 2026</span></div></li>
-          <li><div><b>General Laboratory Safety Training</b><span>Hamilton College, Fall 2026. Required for bench work.</span></div></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="it">Honors</h3>
-        <ul class="ab-list">
-          <li><div><b>Gates Scholar</b><span>Hamilton College, full-ride scholarship</span></div></li>
-          <li><div><b>QuestBridge Scholar</b><span>Hamilton College, National College Match</span></div></li>
-          <li><div><b>MIT Energy &amp; Climate Hack, semifinalist</b><span>Nov 6&ndash;8, 2026, with Aaryan Jain</span></div></li>
-          <li><div><b>Frost Science STEM Challenge, 2nd place</b><span>May 2025. The first version of OlivAir: a passive, solar-driven olivine device.</span></div></li>
-          <li><div><b>Posse Miami finalist</b><span>Davidson College cohort</span></div></li>
-        </ul>
-      </div>
-    </div>
+    <div class="sec-head reveal"><span class="sec-title">School</span><span class="sec-line"></span></div>
+    <ol class="tl reveal">
+      <li><i>2023</i><b>Miami Southridge Senior High</b><span>Diploma, 2023 to 2025. Where I built the first version of OlivAir.</span></li>
+      <li><i>2025</i><b>Hamilton College</b><span>B.A. Chemistry, 2025 to 2028. The first half of a 3-2 dual degree.</span></li>
+      <li><i>2028</i><b>Columbia University</b><span>B.S. Chemical Engineering, 2028 to 2030 (planned). The second half.</span></li>
+    </ol>
   </div>
 </section>
 
-<section id="skills-about">
+<section id="honors">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-title">Skills</span><span class="sec-line"></span></div>
-    <div class="ab-skills reveal">
-      <div><h3 class="it">Chemical engineering</h3><p>Reactor and process design, mass and energy balances, cost modeling.</p><span>In practice: the three OlivAir reactors and their cost models</span></div>
-      <div><h3 class="it">Hazardous waste management</h3><p>Trace metal mobility, discharge compliance, characterizing acidic and alkaline industrial waste.</p><span>In practice: discharge limits in all three designs</span></div>
-      <div><h3 class="it">Marine conservation</h3><p>Carbonate equilibria and alkalinity, the chemistry behind ocean-alkalinity work.</p><span>In practice: the two CO&#8322; reactors in OlivAir</span></div>
-      <div><h3 class="it">Technical writing</h3><p>From governing equations to cost analysis, for technical and non-technical readers.</p><span>In practice: the design documents and test plans</span></div>
+    <div class="tri reveal">
+      <div><h3>Honors</h3><ul>
+        <li><b>Gates Scholar</b><span>Full-ride scholarship, Hamilton</span></li>
+        <li><b>QuestBridge Scholar</b><span>National College Match, Hamilton</span></li>
+        <li><b>MIT Energy &amp; Climate Hack</b><span>Semifinalist, Nov 6&ndash;8, 2026, with Aaryan Jain</span></li>
+        <li><b>Frost Science STEM Challenge</b><span>2nd place, May 2025. The first OlivAir: a passive, solar-driven olivine device.</span></li>
+        <li><b>Posse Miami finalist</b><span>Davidson College cohort</span></li>
+      </ul></div>
+      <div><h3>Certifications</h3><ul>
+        <li><b>Thermodynamics and Phase Equilibria</b><span>Stanford Online</span></li>
+        <li><b>Introduction to Process Safety</b><span>ELA950, AIChE SAChE, Sept 2026</span></li>
+        <li><b>General Laboratory Safety</b><span>Hamilton, Fall 2026. Required for bench work.</span></li>
+      </ul></div>
+      <div><h3>On campus</h3><ul>
+        <li><b>National Society of Black Engineers</b><span>Hamilton chapter member, since Aug 2026</span></li>
+        <li><b>AIChE undergraduate member</b><span>Since 2026. Working through the SAChE process-safety certificates.</span></li>
+        <li><b>Recreation Equipment Hub Staff</b><span>Since Aug 2026. I manage and issue sports equipment.</span></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<section id="beyond" class="alt-bg">
+<section id="skills-about" class="alt-bg">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-title">What I&rsquo;m good at</span><span class="sec-line"></span></div>
+    <div class="abk reveal">
+      <div><h3>Chemical engineering</h3><p>Reactor and process design, mass and energy balances, cost models.</p></div>
+      <div><h3>Hazardous waste</h3><p>How metals move in water, discharge limits, acidic and alkaline industrial waste.</p></div>
+      <div><h3>Ocean chemistry</h3><p>Carbonate and alkalinity, the chemistry behind storing CO&#8322; in the sea.</p></div>
+      <div><h3>Technical writing</h3><p>From equations to costs, for engineers and for everyone else.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-title">Beyond the lab</span><span class="sec-line"></span></div>
-    <div class="duo reveal" style="margin-top:0">
-      <div class="panel"><p class="meta-t">Hamilton College &middot; NCAA</p><div class="p-big">Soccer, then football</div><p>Goalkeeper for soccer in my freshman year (2025&ndash;26). Wide receiver for football in my sophomore year (2026).</p></div>
-      <div class="panel"><p class="meta-t">VITAS Healthcare &middot; Miami, FL</p><div class="p-big">Hospice care intern</div><p>Sep 2024 &ndash; Mar 2025. I supported healthcare professionals in patient-centered care for patients and families.</p></div>
+    <div class="by reveal">
+      <div><h3>Soccer, then football</h3><p>Goalkeeper for soccer in my freshman year (2025&ndash;26). Wide receiver for football in my sophomore year (2026). Both for Hamilton, in the NCAA.</p></div>
+      <div><h3>Hospice care intern</h3><p>VITAS Healthcare in Miami, Sep 2024 to Mar 2025. I helped the care team look after patients and their families.</p></div>
     </div>
   </div>
 </section>
-
-
 
   <section id="contact">
     <div class="wrap" style="max-width:100%">
@@ -232,8 +254,14 @@
   </footer>
 </div>
 
-<script src="script.js?v=20261229b"></script>
+<script src="script.js?v=20261229c"></script>
 
-<script>(function(){var n=document.querySelector('.ab-jump'),a=[].slice.call(n.querySelectorAll('a')),s=a.map(function(x){return document.querySelector(x.getAttribute('href'))}),c=0;function f(){var k=0,y=n.getBoundingClientRect().bottom+90;s.forEach(function(e,i){if(e.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=s.length-1;if(k===c)return;a[c].removeAttribute('aria-current');a[k].setAttribute('aria-current','true');c=k;n.scrollLeft=a[k].offsetLeft-20}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()</script>
+<script>(function(){var r=document.querySelector('.reo'),v=r.querySelector('video'),b=r.querySelector('.reo-p'),c=[].slice.call(r.querySelectorAll('.reo-c div')),k=0,held=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(){var n=0,t=v.currentTime;c.forEach(function(e,i){if(t>=+e.dataset.t)n=i});if(n!==k){c[k].classList.remove('on');c[n].classList.add('on');k=n}}
+function tick(){show();if(!v.paused)requestAnimationFrame(tick)}
+function lab(){var p=v.paused;b.classList.toggle('off',p);b.setAttribute('aria-label',p?'Play the video':'Pause the video')}
+v.addEventListener('play',function(){lab();tick()});v.addEventListener('pause',lab);v.addEventListener('seeked',show);
+b.addEventListener('click',function(){if(v.paused){held=false;v.play()}else{held=true;v.pause()}});
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!held){var p=v.play();p&&p.catch(lab)}}else v.pause()},{threshold:.25}).observe(r);lab()})()</script>
 </body>
 </html>
