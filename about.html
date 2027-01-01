@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229g">
+<link rel="stylesheet" href="style.css?v=20270101a">
 <script data-goatcounter="https://michaelndiolo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>.alt-bg .viewer .vbar,.alt-bg .viewer{background:transparent}.subnav a small,.mnav-list a small{display:block;font-size:11px;font-weight:500;line-height:1.35;color:var(--text-faint);letter-spacing:0}.subnav a{line-height:1.25}</style></head>
 <body class="">
@@ -119,6 +119,13 @@
 @media(max-width:640px){.tl li{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.tl span{grid-column:2}.abk{grid-template-columns:1fr;gap:26px}.abs p,.reo-t p,.abm p,.by p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.reo-c div{transition:none}}
 </style>
+<style id="ab4">
+.abf{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 64px;align-items:center}.abf h2{font-size:var(--h-show);line-height:1.08;margin:0 0 14px}.abf p{font-size:17px;line-height:1.6;color:var(--text-dim);margin:0 0 18px}.abf figure{margin:0;border-radius:18px;overflow:hidden;justify-self:end;width:100%;max-width:560px}.abf img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.reo-s{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:30px 56px;align-items:center}.reo-s .reo{border-radius:18px}.reo-s .reo video{max-height:none;aspect-ratio:16/10}.reo-s .reo-c{padding:0 76px 0 26px;bottom:22px}.reo-s .reo-c b{font-size:clamp(30px,3vw,42px)}.reo-s .reo-c span{font-size:15px;margin-top:6px}.reo-s .reo-p{right:18px;bottom:20px;width:42px;height:42px}.reo-s .reo-t{display:block}.reo-s .reo-t h2{font-size:clamp(25px,2.3vw,33px)}.reo-s .reo-t small{font-size:13px;margin-top:18px}.reo-s .go{margin-top:18px}
+.tri li b a{color:inherit;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1.5px no-repeat;padding-bottom:1px}.tri li b a::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.34em;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9.500 2.500M4 2.500h5.500V8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9.500 2.500M4 2.500h5.500V8'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s}.tri li b a:hover{color:var(--accent)}.tri li b a:hover::after{transform:translate(2px,-2px)}
+.byp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 64px;align-items:center}.byp figure{margin:0}.byp img{display:block;width:100%;height:auto;border-radius:18px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}.byp figcaption{font-size:14px;color:var(--text-dim);margin-top:10px}.byp>div>div+div{margin-top:30px;padding-top:30px;border-top:1px solid var(--border)}.byp h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;margin:0 0 8px}.byp p{font-size:17px;line-height:1.6;color:var(--text-dim);margin:0;max-width:560px}
+@media(max-width:900px){.abf,.reo-s,.byp{grid-template-columns:1fr}.abf figure{justify-self:stretch;max-width:none}.byp figure{max-width:420px}.reo-s .reo-c{padding:0 70px 0 20px}}
+</style>
 <header class="hero small abp reveal" style="-webkit-mask-image:none;mask-image:none;background-image:none">
   <div>
     <h1>About me</h1>
@@ -137,14 +144,27 @@
       <figure><img src="assets/still-tank.webp" alt="A simple model of the pulsed-bed reactor: a round tank with a bed of stone lifted by water"></figure>
       <div>
         <h2>OlivAir</h2>
-        <p>Three reactors I design on my own, since 2023. One cleans acid mine water. Two store CO&#8322; in sea water. All of it is on a computer so far (TRL 2). Nothing is built yet.</p>
+        <p>Three reactors I design on my own. The idea started in 2023. One cleans acid mine water. Two store CO&#8322; in sea water. All of it is on a computer so far (TRL 2). Nothing is built yet.</p>
         <a class="go" href="olivair.html">See the three reactors</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="mccormick">
+<section id="start">
+  <div class="wrap">
+    <div class="abf reveal">
+      <div>
+        <h2>Where it started</h2>
+        <p>The first OlivAir was a small, sun-powered olivine device meant to catch CO&#8322;. My teammate and I took it to the Frost Science STEM Challenge in Miami in May 2025 and came second.</p>
+        <a class="ul" href="https://www.frostscience.org/past-stem-challenges/" target="_blank" rel="noopener">See the 2025 winners</a>
+      </div>
+      <figure><img src="assets/frost-2025.jpg" alt="Michael and his teammate explaining the first OlivAir to two visitors at the Frost Science STEM Challenge" width="830" height="622" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="mccormick" class="alt-bg">
   <div class="wrap">
     <div class="abm reveal">
       <h2>Research with Dr.&nbsp;Mike&nbsp;McCormick</h2>
@@ -153,7 +173,10 @@
   </div>
 </section>
 
-<div class="reo" id="hackathon">
+<section id="reon">
+  <div class="wrap">
+    <div class="reo-s reveal">
+      <div class="reo" id="hackathon">
   <video src="assets/reon-dashboard-hd.mp4" poster="assets/reon-dashboard-hd.jpg" muted loop playsinline disablepictureinpicture preload="metadata" aria-label="A battery of 250 cells keeping a shop lit during a power cut. One cell fails and the shop goes dark. With cell-level control, the current goes around the failed cell and the shop stays lit."></video>
   <div class="reo-c" aria-hidden="true">
     <div class="on" data-t="0"><b>8.4 h</b><span>The grid is down. This battery keeps the shop on.</span></div>
@@ -163,11 +186,7 @@
   </div>
   <button type="button" class="reo-p" aria-label="Pause the video"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="y" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
 </div>
-<section id="reon">
-  <div class="wrap">
-    <div class="reo-t reveal">
-      <div><p class="meta-t" style="font-size:15px;margin-bottom:8px">MIT Energy &amp; Climate Hack &middot; Nov 2026 &middot; Semifinalist</p><h2>A battery dashboard, built in a weekend</h2></div>
-      <div><p>For REON, a sodium-ion battery company. My teammate Aaryan Jain and I compared a plain string of cells with one that can go around a bad cell.</p>
+      <div class="reo-t"><p class="meta-t" style="font-size:15px;margin-bottom:8px">MIT Energy &amp; Climate Hack &middot; Nov 2026 &middot; Semifinalist</p><h2>A battery dashboard, built in a weekend</h2><p>For REON, a sodium-ion battery company. My teammate Aaryan Jain and I compared a plain string of cells with one that can go around a bad cell.</p>
       <a class="go" href="https://reon-core-ax9kgvvagqjtncpoz6rlgj.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard</a>
       <small>Hours are for a 5 kW load. Every figure is a simulation on assumed sodium-ion behavior, not REON data. The video is our dashboard&rsquo;s 3D view, drawn again in high definition. We built on a toolkit prepared beforehand, which the organizers allowed.</small></div>
     </div>
@@ -192,12 +211,13 @@
         <li><b>Gates Scholar</b><span>Full-ride scholarship, Hamilton</span></li>
         <li><b>QuestBridge Scholar</b><span>National College Match, Hamilton</span></li>
         <li><b>MIT Energy &amp; Climate Hack</b><span>Semifinalist, Nov 6&ndash;8, 2026, with Aaryan Jain</span></li>
-        <li><b>Frost Science STEM Challenge</b><span>2nd place, May 2025. The first OlivAir: a passive, solar-driven olivine device.</span></li>
+        <li><b><a href="https://www.frostscience.org/past-stem-challenges/" target="_blank" rel="noopener">Frost Science STEM Challenge</a></b><span>2nd place, May 2025. The first OlivAir: a passive, solar-driven olivine device.</span></li>
         <li><b>Posse Miami finalist</b><span>Davidson College cohort</span></li>
       </ul></div>
       <div><h3>Certifications</h3><ul>
-        <li><b>Thermodynamics and Phase Equilibria</b><span>Stanford Online</span></li>
-        <li><b>Introduction to Process Safety</b><span>ELA950, AIChE SAChE, Sept 2026</span></li>
+        <li><b><a href="https://courses.edx.org/certificates/9a3ce1ace3234414bf26b9d2b4af8bd6" target="_blank" rel="noopener">Thermodynamics and Phase Equilibria</a></b><span>Stanford Online, June 2026</span></li>
+        <li><b><a href="assets/matlab-onramp-certificate.pdf" target="_blank" rel="noopener">MATLAB Onramp</a></b><span>MathWorks, Dec 2026</span></li>
+        <li><b><a href="https://www.aiche.org/ili/academy/courses/ela950/sacher-introduction-process-safety" target="_blank" rel="noopener">Introduction to Process Safety</a></b><span>ELA950, AIChE SAChE, Sept 2026</span></li>
         <li><b>General Laboratory Safety</b><span>Hamilton, Fall 2026. Required for bench work.</span></li>
       </ul></div>
       <div><h3>On campus</h3><ul>
@@ -224,9 +244,12 @@
 <section id="beyond">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-title">Beyond the lab</span><span class="sec-line"></span></div>
-    <div class="by reveal">
-      <div><h3>Soccer, then football</h3><p>Goalkeeper for soccer in my freshman year (2025&ndash;26). Wide receiver for football in my sophomore year (2026). Both for Hamilton, in the NCAA.</p></div>
-      <div><h3>Hospice care intern</h3><p>VITAS Healthcare in Miami, Sep 2024 to Mar 2025. I helped the care team look after patients and their families.</p></div>
+    <div class="byp reveal">
+      <figure><img src="assets/football-sideline.jpg" alt="Two Hamilton football players on the sideline in blue hooded capes" width="1000" height="1280" loading="lazy"><figcaption>Hamilton football, sophomore year</figcaption></figure>
+      <div>
+        <div><h3>Soccer, then football</h3><p>Goalkeeper for soccer in my freshman year (2025&ndash;26). Wide receiver for football in my sophomore year (2026). Both for Hamilton, in the NCAA.</p></div>
+        <div><h3>Hospice care intern</h3><p>VITAS Healthcare in Miami, Sep 2024 to Mar 2025. I helped the care team look after patients and their families.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -254,7 +277,7 @@
   </footer>
 </div>
 
-<script src="script.js?v=20261229g"></script>
+<script src="script.js?v=20270101a"></script>
 
 <script>(function(){var r=document.querySelector('.reo'),v=r.querySelector('video'),b=r.querySelector('.reo-p'),c=[].slice.call(r.querySelectorAll('.reo-c div')),k=0,held=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(){var n=0,t=v.currentTime;c.forEach(function(e,i){if(t>=+e.dataset.t)n=i});if(n!==k){c[k].classList.remove('on');c[n].classList.add('on');k=n}}
